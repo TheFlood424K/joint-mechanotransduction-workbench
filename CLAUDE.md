@@ -264,3 +264,17 @@ The project is feature-complete for the Honors Global Symposium deliverable. Fut
 3. **Advanced visualizations** - Interactive pathway explorer with Cytoscape.js in frontend
 4. **Symposium rehearsal mode** - Timed presentation with speaker notes overlay
 5. **Export formats** - PDF, PowerPoint export for presentation
+---
+
+## Honors modules (added 2026-11-30)
+
+New package `mechanotransduction_workbench/honors/` producing the BIOL-240 honors contract artifacts (the pre-existing phases above remain untouched):
+
+- `prisma.py` — PRISMA 2020 store (JSON, default `data/honors/prisma.json`): search records, screening decisions, `flow_counts()` / `flow_diagram_data()`, text + SVG flow rendering; `seed_data.json` holds the real 2026-11-30 PubMed searches (1,797 / 86 / 274 hits) and the drafted Scopus string.
+- `geo.py` — GEO series-matrix + platform-annotation download/parse (NCBI FTP, cached), probe mapping, and `cytokine_table()` (log2(x+1) transform; per-group means + log2FC). Verified against GSE55235/GPL96: IL1B/IL6/TNF group means match ground truth.
+- `pathways.py` — STRING network/enrichment and Enrichr clients (httpx; network failures raise, never fabricate).
+- `sources.py` — Bibliography source manager (JSON store) with contract stats (>=30 sources, >=70% peer-reviewed) and APA 7 reference formatting / bibliography export.
+- `scaffold.py` — APA paper outline only (headings, word targets summing to ~1,750 body words, figure/table slots, prompts; no drafted prose).
+- `checklist.py` — Pure `contract_checklist(state)` evaluation of the contract requirements.
+
+CLI: `mechano honors` sub-app (`prisma-seed`, `prisma-flow`, `geo-cytokines`, `pathway-string`, `pathway-enrichr`, `sources-stats`, `scaffold`, `checklist`). Tests: `tests/test_honors.py` (offline; httpx mocked).

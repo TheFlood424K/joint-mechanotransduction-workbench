@@ -766,5 +766,205 @@ def trace_pathway(
         db.close()
 
 
+# Honors project commands (BIOL-240 contract deliverables)
+honors_app = typer.Typer(name="honors", help="Honors project: PRISMA, GEO, pathways, sources")
+app.add_typer(honors_app)
+
+
+@honors_app.command("prisma-seed")
+def honors_prisma_seed(
+    store_path: Path = typer.Option(Path("data/honors/prisma.json"), "--store", help="PRISMA store path"),
+):
+    """Load the recorded honors searches into the PRISMA store."""
+    from mechanotransduction_workbench.honors.prisma import PrismaStore, load_seed
+
+    store = PrismaStore(store_path)
+    loaded = load_seed(store)
+    console.print(f"[green]Seeded {loaded} new searches[/green] ({len(store.searches)} total in {store_path})")
+
+
+@honors_app.command("prisma-flow")
+def honors_prisma_flow(
+    store_path: Path = typer.Option(Path("data/honors/prisma.json"), "--store", help="PRISMA store path"),
+):
+    """Print the PRISMA 2020 flow counts from the store."""
+    from mechanotransduction_workbench.honors.prisma import PrismaStore
+
+    store = PrismaStore(store_path)
+    counts = store.flow_counts()
+
+    table = Table(title="PRISMA 2020 Flow")
+    table.add_column("Stage", style="cyan")
+    table.add_column("Count", style="white")
+    table.add_row("Records identified", str(counts["identified"]))
+    table.add_row("Duplicates removed", str(counts["duplicates_removed"]))
+    table.add_row("Records screened", str(counts["records_screened"]))
+    table.add_row("Records excluded at screening", str(counts["records_excluded_screening"]))
+    table.add_row("Reports sought", str(counts["reports_sought"]))
+    table.add_row("Reports not retrieved", str(counts["reports_not_retrieved"]))
+    table.add_row("Reports assessed", str(counts["reports_assessed"]))
+    table.add_row("Reports excluded at full text", str(counts["reports_excluded_fulltext"]))
+    table.add_row("Studies included", str(counts["studies_included"]))
+    console.print(table)
+
+    if counts["exclusion_reasons"]:
+        console.print("[bold]Full-text exclusion reasons:[/bold]")
+        for reason, n in counts["exclusion_reasons"].items():
+            console.print(f"  • {reason}: {n}")
+
+    console.print("\n" + store.render_flow_text())
+
+
+@honors_app.command("geo-cytokines")
+def honors_geo_cytokines(
+    matrix: Path = typer.Argument(..., help="GEO series matrix file (.txt or .txt.gz)"),
+    annot: Path = typer.Argument(..., help="GEO platform annotation file (.annot or .annot.gz)"),
+    genes: List[str] = typer.Option(["IL1B", "IL6", "TNF"], "--gene", "-g", help="Genes to summarise (can repeat)"),
+    output: Optional[Path] = typer.Option(None, "--output", "-o", help="Also write the table to this CSV file"),
+):
+    """Print the per-group cytokine expression table for a GEO dataset."""
+    from mechanotransduction_workbench.honors.geo import (
+        cytokine_table, table_to_csv, table_to_markdown,
+    )
+
+    df = cytokine_table(matrix, annot, genes=genes)
+    if df.empty:
+        console.print("[red]No cytokine data produced[/red]")
+        return
+    console.print(table_to_markdown(df))
+    if output:
+        table_to_csv(df, output)
+        console.print(f"\n[green]Table saved to {output}[/green]")
+
+
+@honors_app.command("pathway-string")
+def honors_pathway_string(
+    genes: List[str] = typer.Argument(..., help="Gene symbols, e.g. IL1B IL6 TNF NFKB1"),
+):
+    """Fetch the STRING interaction network for a gene list."""
+    from mechanotransduction_workbench.honors.pathways import string_network
+
+    try:
+        interactions = string_network(genes)
+    except RuntimeError as exc:
+        console.print(f"[red]{exc}[/red]")
+        raise typer.Exit(code=1)
+
+    console.print(f"[green]{len(interactions)} interactions among {len(genes)} genes[/green]")
+    table = Table(title="STRING Network (first 20)")
+    table.add_column("A", style="cyan")
+    table.add_column("B", style="cyan")
+    table.add_column("Score", style="white")
+    for row in interactions[:20]:
+        table.add_row(
+            row.get("preferredName_A", ""),
+            row.get("preferredName_B", ""),
+            row.get("score", ""),
+        )
+    console.print(table)
+
+
+@honors_app.command("pathway-enrichr")
+def honors_pathway_enrichr(
+    genes: List[str] = typer.Argument(..., help="Gene symbols, e.g. IL1B IL6 TNF NFKB1"),
+    library: str = typer.Option("KEGG_2021_Human", "--library", "-l", help="Enrichr gene-set library"),
+    top: int = typer.Option(10, "--top", "-n", help="Number of top terms to show"),
+):
+    """Run Enrichr enrichment for a gene list and print the top terms."""
+    from mechanotransduction_workbench.honors.pathways import enrich
+
+    try:
+        terms = enrich(genes, library=library, top=top)
+    except RuntimeError as exc:
+        console.print(f"[red]{exc}[/red]")
+        raise typer.Exit(code=1)
+
+    table = Table(title=f"Enrichr: {library}")
+    table.add_column("Term", style="cyan", max_width=50)
+    table.add_column("P-value", style="white")
+    table.add_column("Adj. P", style="white")
+    table.add_column("Genes", style="yellow", max_width=40)
+    for term in terms:
+        table.add_row(
+            term["term"],
+            f"{term['p_value']:.2e}",
+            f"{term['adjusted_p_value']:.2e}" if term["adjusted_p_value"] is not None else "n/a",
+            ", ".join(term["genes"]),
+        )
+    console.print(table)
+
+
+@honors_app.command("sources-stats")
+def honors_sources_stats(
+    store_path: Path = typer.Option(Path("data/honors/sources.json"), "--store", help="Sources store path"),
+):
+    """Show bibliography progress against the contract requirements."""
+    from mechanotransduction_workbench.honors.sources import SourceStore
+
+    store = SourceStore(store_path)
+    stats = store.stats()
+    table = Table(title="Bibliography Progress")
+    table.add_column("Metric", style="cyan")
+    table.add_column("Value", style="white")
+    table.add_row("Total sources", str(stats["total"]))
+    table.add_row("Peer-reviewed", str(stats["peer_reviewed"]))
+    table.add_row("Peer-reviewed %", f"{stats['peer_reviewed_pct']:.1f}%")
+    table.add_row("Meets >= 30 sources", "Yes" if stats["meets_30"] else "No")
+    table.add_row("Meets >= 70% peer-reviewed", "Yes" if stats["meets_peer_reviewed"] else "No")
+    console.print(table)
+
+
+@honors_app.command("scaffold")
+def honors_scaffold():
+    """Print the APA paper scaffold (outline only)."""
+    from mechanotransduction_workbench.honors.scaffold import scaffold_markdown
+
+    console.print(scaffold_markdown())
+
+
+@honors_app.command("checklist")
+def honors_checklist(
+    prisma_path: Path = typer.Option(Path("data/honors/prisma.json"), "--prisma-store", help="PRISMA store path"),
+    sources_path: Path = typer.Option(Path("data/honors/sources.json"), "--sources-store", help="Sources store path"),
+    cytokine_table_done: bool = typer.Option(False, "--geo", help="GEO cytokine table has been produced"),
+    string_done: bool = typer.Option(False, "--string", help="STRING network has been retrieved"),
+    enrichr_done: bool = typer.Option(False, "--enrichr", help="Enrichr enrichment has been retrieved"),
+):
+    """Print the honors contract checklist against the current stores."""
+    from mechanotransduction_workbench.honors.checklist import contract_checklist
+    from mechanotransduction_workbench.honors.prisma import PrismaStore
+    from mechanotransduction_workbench.honors.sources import SourceStore
+
+    prisma = PrismaStore(prisma_path)
+    sources = SourceStore(sources_path)
+    source_stats = sources.stats()
+    state = {
+        "sources_total": source_stats["total"],
+        "peer_reviewed_pct": source_stats["peer_reviewed_pct"] if source_stats["total"] else None,
+        "searches_recorded": len(prisma.searches),
+        "screening_records": len(prisma.records),
+        "flow_counts": prisma.flow_counts() if prisma.searches else None,
+        "cytokine_table": cytokine_table_done,
+        "string_network": string_done,
+        "enrichr_enrichment": enrichr_done,
+        "scaffold": True,
+    }
+    items = contract_checklist(state)
+
+    table = Table(title="BIOL-240 Honors Contract Checklist")
+    table.add_column("Requirement", style="cyan", max_width=44)
+    table.add_column("Artifact", style="yellow", max_width=36)
+    table.add_column("Done", style="white")
+    table.add_column("Detail", style="white", max_width=44)
+    for item in items:
+        table.add_row(
+            item["requirement"],
+            item["artifact"],
+            "[green]Yes[/green]" if item["done"] else "[red]No[/red]",
+            item["detail"],
+        )
+    console.print(table)
+
+
 if __name__ == "__main__":
     app()

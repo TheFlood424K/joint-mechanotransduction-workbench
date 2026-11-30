@@ -1,0 +1,359 @@
+"""Offline unit tests for the honors package (no network access)."""
+
+from __future__ import annotations
+
+import gzip
+from pathlib import Path
+
+import httpx
+import pytest
+
+from mechanotransduction_workbench.honors import pathways
+from mechanotransduction_workbench.honors.checklist import contract_checklist
+from mechanotransduction_workbench.honors.geo import (
+    assign_groups,
+    cytokine_table,
+    parse_series_matrix,
+    platform_annot_url,
+    probe_map,
+    series_matrix_url,
+)
+from mechanotransduction_workbench.honors.prisma import (
+    PrismaStore,
+    ScreeningRecord,
+    SearchRecord,
+    load_seed,
+)
+from mechanotransduction_workbench.honors.scaffold import paper_scaffold, scaffold_markdown
+from mechanotransduction_workbench.honors.sources import Source, SourceStore, apa_reference
+
+# ---------------------------------------------------------------------------
+# Fixtures
+# ---------------------------------------------------------------------------
+
+MATRIX_TEXT = """\
+!Sample_title\t"Healthy sample 1"\t"Healthy sample 2"\t"RA sample 1"\t"RA sample 2"
+!Sample_geo_accession\t"GSM1"\t"GSM2"\t"GSM3"\t"GSM4"
+!Sample_source_name_ch1\t"synovial tissue"\t"synovial tissue"\t"synovial tissue"\t"synovial tissue"
+!Sample_characteristics_ch1\t"disease state: healthy control"\t"disease state: healthy control"\t"disease state: rheumatoid arthritis"\t"disease state: rheumatoid arthritis"
+!series_matrix_table_begin
+"ID_REF"\t"GSM1"\t"GSM2"\t"GSM3"\t"GSM4"
+"p1"\t7\t15\t3\t3
+"p2"\t1\t1\t31\t31
+!series_matrix_table_end
+"""
+
+ANNOT_TEXT = """\
+#ID = ID from Platform data table
+#Gene symbol = Entrez Gene symbol
+!platform_table_begin
+ID\tGene title\tGene symbol\tGene ID
+p1\tgene one\tGENE1\t111
+p2\tgene two\tGENE2\t222
+p3\tother gene\tOTHER\t333
+!platform_table_end
+"""
+
+GROUP_RULES = {"Healthy": ["healthy"], "RA": ["rheumatoid"]}
+
+
+@pytest.fixture()
+def matrix_path(tmp_path: Path) -> Path:
+    path = tmp_path / "mini_series_matrix.txt.gz"
+    with gzip.open(path, "wt") as fh:
+        fh.write(MATRIX_TEXT)
+    return path
+
+
+@pytest.fixture()
+def annot_path(tmp_path: Path) -> Path:
+    path = tmp_path / "mini.annot.gz"
+    with gzip.open(path, "wt") as fh:
+        fh.write(ANNOT_TEXT)
+    return path
+
+
+# ---------------------------------------------------------------------------
+# PRISMA
+# ---------------------------------------------------------------------------
+
+
+def _record(rid: str, screening: str, fulltext: str = "not_assessed", reason=None):
+    return ScreeningRecord(
+        record_id=rid,
+        title=f"Record {rid}",
+        screening_decision=screening,
+        fulltext_decision=fulltext,
+        exclusion_reason=reason,
+    )
+
+
+def test_prisma_flow_math(tmp_path: Path):
+    store = PrismaStore(tmp_path / "prisma.json")
+    store.add_search(SearchRecord(database="PubMed", query="q1", date_run="2026-11-30", hits=100))
+    store.add_search(SearchRecord(database="Scopus", query="q2", date_run="2026-11-30", hits=50))
+    for i in range(3):
+        store.add_record(_record(f"dup{i}", "duplicate"))
+    for i in range(10):
+        store.add_record(_record(f"ex{i}", "exclude"))
+    store.add_record(_record("in1", "include", "include"))
+    store.add_record(_record("in2", "include", "include"))
+    store.add_record(_record("fx1", "include", "exclude", "Wrong population"))
+    store.add_record(_record("fx2", "include", "exclude", "Wrong population"))
+    store.add_record(_record("pend", "include"))
+
+    counts = store.flow_counts()
+    assert counts["identified"] == 150
+    assert counts["duplicates_removed"] == 3
+    assert counts["records_screened"] == 15
+    assert counts["records_excluded_screening"] == 10
+    assert counts["reports_sought"] == 5
+    assert counts["reports_assessed"] == 4
+    assert counts["reports_not_retrieved"] == 1
+    assert counts["reports_excluded_fulltext"] == 2
+    assert counts["exclusion_reasons"] == {"Wrong population": 2}
+    assert counts["studies_included"] == 2
+
+    data = store.flow_diagram_data()
+    assert data["counts"] == counts
+    assert data["boxes"][-1]["count"] == 2
+    assert "Studies included in review: 2" in store.render_flow_text()
+    assert "<svg" in store.render_flow_svg()
+
+
+def test_prisma_seed_loads_real_searches(tmp_path: Path):
+    store = PrismaStore(tmp_path / "prisma.json")
+    loaded = load_seed(store)
+    assert loaded == 4
+    assert len(store.searches) == 4
+    assert store.flow_counts()["identified"] == 1797 + 86 + 274
+    scopus = [s for s in store.searches if s.database == "Scopus"]
+    assert scopus and scopus[0].hits is None
+    # Idempotent
+    assert load_seed(store) == 0
+
+
+def test_prisma_store_roundtrip(tmp_path: Path):
+    path = tmp_path / "prisma.json"
+    store = PrismaStore(path)
+    store.add_search(SearchRecord(database="PubMed", query="q", date_run="2026-11-30", hits=7))
+    store.add_record(_record("r1", "include", "include"))
+    store.save()
+    reloaded = PrismaStore(path)
+    assert len(reloaded.searches) == 1
+    assert reloaded.flow_counts()["studies_included"] == 1
+
+
+# ---------------------------------------------------------------------------
+# GEO
+# ---------------------------------------------------------------------------
+
+
+def test_geo_url_builders():
+    assert series_matrix_url("GSE55235").endswith(
+        "series/GSE55nnn/GSE55235/matrix/GSE55235_series_matrix.txt.gz"
+    )
+    assert "platforms/GPLnnn/GPL96/annot/GPL96.annot.gz" in platform_annot_url("GPL96")
+
+
+def test_parse_series_matrix(matrix_path: Path):
+    expression, metadata = parse_series_matrix(matrix_path)
+    assert expression.shape == (2, 4)
+    assert expression.loc["p1", "GSM1"] == 7.0
+    assert metadata.loc["GSM3", "title"] == "RA sample 1"
+    groups = assign_groups(metadata, GROUP_RULES)
+    assert groups["GSM1"] == "Healthy"
+    assert groups["GSM4"] == "RA"
+
+
+def test_probe_map(annot_path: Path):
+    mapping = probe_map(annot_path, ["GENE1", "GENE2", "MISSING"])
+    assert mapping == {"GENE1": ["p1"], "GENE2": ["p2"], "MISSING": []}
+
+
+def test_cytokine_table_hand_computed(matrix_path: Path, annot_path: Path):
+    df = cytokine_table(matrix_path, annot_path, genes=["GENE1", "GENE2"], group_rules=GROUP_RULES)
+    probe_rows = df[df["level"] == "probe"].set_index("probe")
+    # log2(x+1): GENE1 Healthy mean of log2(8), log2(16) = (3+4)/2 = 3.5
+    assert probe_rows.loc["p1", "mean_Healthy"] == pytest.approx(3.5)
+    # RA: log2(4), log2(4) = 2.0
+    assert probe_rows.loc["p1", "mean_RA"] == pytest.approx(2.0)
+    assert probe_rows.loc["p1", "log2fc_RA_vs_Healthy"] == pytest.approx(-1.5)
+    # GENE2: Healthy log2(2)=1; RA log2(32)=5
+    assert probe_rows.loc["p2", "mean_Healthy"] == pytest.approx(1.0)
+    assert probe_rows.loc["p2", "mean_RA"] == pytest.approx(5.0)
+    assert probe_rows.loc["p2", "log2fc_RA_vs_Healthy"] == pytest.approx(4.0)
+    # Single-probe genes: gene row equals probe row
+    gene_rows = df[df["level"] == "gene"].set_index("gene")
+    assert gene_rows.loc["GENE1", "mean_Healthy"] == pytest.approx(3.5)
+
+
+# ---------------------------------------------------------------------------
+# Pathways (mocked httpx)
+# ---------------------------------------------------------------------------
+
+
+class _FakeResponse:
+    def __init__(self, text: str = "", payload=None):
+        self.text = text
+        self._payload = payload
+
+    def raise_for_status(self) -> None:
+        return None
+
+    def json(self):
+        return self._payload
+
+
+def test_string_network_parsing(monkeypatch):
+    tsv = (
+        "stringId_A\tstringId_B\tpreferredName_A\tpreferredName_B\tscore\n"
+        "9606.E1\t9606.E2\tIL1B\tIL6\t0.9\n"
+        "9606.E1\t9606.E3\tIL1B\tTNF\t0.7\n"
+    )
+    monkeypatch.setattr(pathways.httpx, "get", lambda url, params, timeout: _FakeResponse(text=tsv))
+    interactions = pathways.string_network(["IL1B", "IL6", "TNF"])
+    assert len(interactions) == 2
+    assert interactions[0]["preferredName_A"] == "IL1B"
+    assert interactions[1]["score"] == "0.7"
+
+
+def test_string_enrichment_parsing(monkeypatch):
+    payload = [{"category": "Process", "term": "GO:0006954", "p_value": 0.001}]
+    monkeypatch.setattr(
+        pathways.httpx, "get", lambda url, params, timeout: _FakeResponse(payload=payload)
+    )
+    assert pathways.string_enrichment(["IL1B"])[0]["term"] == "GO:0006954"
+
+
+def test_enrichr_enrich_top_terms(monkeypatch):
+    monkeypatch.setattr(
+        pathways.httpx,
+        "post",
+        lambda url, data, timeout: _FakeResponse(payload={"userListId": 42, "shortId": "x"}),
+    )
+    rows = [[1, "Term A", 0.001, -2.0, -13.8, ["IL1B", "IL6"], 0.01]]
+    monkeypatch.setattr(
+        pathways.httpx,
+        "get",
+        lambda url, params, timeout: _FakeResponse(payload={"KEGG_2021_Human": rows}),
+    )
+    terms = pathways.enrich(["IL1B", "IL6"])
+    assert terms[0]["term"] == "Term A"
+    assert terms[0]["adjusted_p_value"] == 0.01
+    assert terms[0]["genes"] == ["IL1B", "IL6"]
+
+
+def test_pathways_network_failure_raises(monkeypatch):
+    def _boom(url, params, timeout):
+        raise httpx.HTTPError("connection failed")
+
+    monkeypatch.setattr(pathways.httpx, "get", _boom)
+    with pytest.raises(RuntimeError, match="failed"):
+        pathways.string_network(["IL1B"])
+
+
+# ---------------------------------------------------------------------------
+# Sources / APA
+# ---------------------------------------------------------------------------
+
+
+def test_apa_reference_basic():
+    source = Source(
+        authors=["John A. Smith"],
+        year=2020,
+        title="Barometric Pressure and Joint Pain: A Review",
+        venue="Journal of Rheumatology",
+        doi="10.1234/xyz",
+        peer_reviewed=True,
+    )
+    assert apa_reference(source) == (
+        "Smith, J. A. (2020). Barometric pressure and joint pain: A review. "
+        "*Journal of Rheumatology*. https://doi.org/10.1234/xyz"
+    )
+
+
+def test_apa_reference_two_authors_and_acronym():
+    source = Source(
+        authors=["Jane Doe", "John Smith"],
+        year=2023,
+        title="TRPV4 Channels in Synovial Fibroblasts",
+        venue="Arthritis Research and Therapy",
+        url="https://example.org/paper",
+    )
+    ref = apa_reference(source)
+    assert ref.startswith("Doe, J., & Smith, J. (2023). TRPV4 channels in synovial fibroblasts.")
+    assert "*Arthritis Research and Therapy*" in ref
+    assert ref.endswith("https://example.org/paper")
+
+
+def test_sources_stats_thresholds(tmp_path: Path):
+    store = SourceStore(tmp_path / "sources.json")
+    for i in range(30):
+        store.add(
+            Source(
+                authors=[f"Author{i} Surname{i}"],
+                year=2020,
+                title=f"Paper {i}",
+                venue="Some Journal",
+                peer_reviewed=i < 21,
+            )
+        )
+    stats = store.stats()
+    assert stats["total"] == 30
+    assert stats["peer_reviewed_pct"] == 70.0
+    assert stats["meets_30"] is True
+    assert stats["meets_peer_reviewed"] is True
+
+    small = SourceStore(tmp_path / "small.json")
+    small.add(Source(authors=["A B"], year=2020, title="T", peer_reviewed=True))
+    small_stats = small.stats()
+    assert small_stats["meets_30"] is False
+    assert small_stats["meets_peer_reviewed"] is True  # 100% of 1
+
+    bibliography = store.export_bibliography()
+    assert bibliography.count("(2020)") == 30
+
+
+# ---------------------------------------------------------------------------
+# Scaffold & checklist
+# ---------------------------------------------------------------------------
+
+
+def test_scaffold_word_targets():
+    scaffold = paper_scaffold()
+    assert 1600 <= scaffold["total_body_words"] <= 1900
+    names = [s["name"] for s in scaffold["sections"]]
+    assert names[0] == "Title page"
+    assert "Methods" in names and "Results" in names and "References" in names
+    methods = next(s for s in scaffold["sections"] if s["name"] == "Methods")
+    assert len(methods["subsections"]) == 3
+    results = next(s for s in scaffold["sections"] if s["name"] == "Results")
+    assert len(results["figure_slots"]) == 4
+    markdown = scaffold_markdown(scaffold)
+    assert "PRISMA 2020 flow diagram" in markdown
+
+
+def test_checklist_all_done():
+    state = {
+        "sources_total": 32,
+        "peer_reviewed_pct": 75.0,
+        "searches_recorded": 4,
+        "screening_records": 200,
+        "flow_counts": {"identified": 2157, "studies_included": 25},
+        "cytokine_table": True,
+        "string_network": True,
+        "enrichr_enrichment": True,
+        "scaffold": True,
+    }
+    items = contract_checklist(state)
+    assert len(items) == 9
+    assert all(item["done"] for item in items)
+
+
+def test_checklist_empty_state():
+    items = contract_checklist({})
+    assert len(items) == 9
+    assert not any(item["done"] for item in items)
+    by_requirement = {i["requirement"]: i for i in items}
+    assert "0 sources recorded" in by_requirement["At least 30 sources"]["detail"]
