@@ -1,0 +1,106 @@
+<UserControl x:Class="Mechanotransduction.Workbench.Desktop.Views.OverviewPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="700" d:DesignWidth="1100">
+    <Grid Background="{StaticResource FluentBrush-BodyBackground}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Page Header -->
+        <Border Grid.Row="0" Padding="24,24,24,0">
+            <StackPanel Orientation="Vertical">
+                <TextBlock Text="Timeline &amp; Progress"
+                           Style="{StaticResource FluentTextBlock-Title}"
+                           Foreground="{StaticResource FluentBrush-TextPrimary}" />
+                <TextBlock Text="Overview of mechanotransduction research data and causal chains"
+                           Style="{StaticResource FluentTextBlock-Body}"
+                           Foreground="{StaticResource FluentBrush-TextSecondary}"
+                           Margin="0,8,0,0" />
+            </StackPanel>
+        </Border>
+
+        <!-- Stats Cards -->
+        <Border Grid.Row="1" Padding="24">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Total Papers -->
+                <Border Grid.Column="0" Style="{StaticResource FluentCard}" Padding="16" Margin="0,0,8,0">
+                    <StackPanel Orientation="Vertical">
+                        <TextBlock Text="Total Papers" Style="{StaticResource FluentTextBlock-Caption}"
+                                   Foreground="{StaticResource FluentBrush-TextMuted}" />
+                        <TextBlock x:Name="TxtTotalPapers" Text="--" Style="{StaticResource FluentTextBlock-Title}"
+                                   Foreground="{StaticResource FluentBrush-TextPrimary}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Total Chains -->
+                <Border Grid.Column="1" Style="{StaticResource FluentCard}" Padding="16" Margin="8,0,8,0">
+                    <StackPanel Orientation="Vertical">
+                        <TextBlock Text="Causal Chains" Style="{StaticResource FluentTextBlock-Caption}"
+                                   Foreground="{StaticResource FluentBrush-TextMuted}" />
+                        <TextBlock x:Name="TxtTotalChains" Text="--" Style="{StaticResource FluentTextBlock-Title}"
+                                   Foreground="{StaticResource FluentBrush-TextPrimary}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <!-- PIEZO1 -->
+                <Border Grid.Column="2" Style="{StaticResource FluentCard}" Padding="16" Margin="8,0,8,0">
+                    <StackPanel Orientation="Vertical">
+                        <TextBlock Text="PIEZO1 Studies" Style="{StaticResource FluentTextBlock-Caption}"
+                                   Foreground="{StaticResource FluentBrush-TextMuted}" />
+                        <TextBlock x:Name="TxtPiezo1" Text="--" Style="{StaticResource FluentTextBlock-Title}"
+                                   Foreground="{StaticResource FluentBrush-Piezo1}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <!-- TRPV4 -->
+                <Border Grid.Column="3" Style="{StaticResource FluentCard}" Padding="16" Margin="8,0,0,0">
+                    <StackPanel Orientation="Vertical">
+                        <TextBlock Text="TRPV4 Studies" Style="{StaticResource FluentTextBlock-Caption}"
+                                   Foreground="{StaticResource FluentBrush-TextMuted}" />
+                        <TextBlock x:Name="TxtTrpv4" Text="--" Style="{StaticResource FluentTextBlock-Title}"
+                                   Foreground="{StaticResource FluentBrush-Trpv4}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Refresh + Status -->
+        <Border Grid.Row="1" Padding="24" VerticalAlignment="Top" Margin="0,200,0,0">
+            <StackPanel Orientation="Vertical">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <Button Content="Refresh"
+                                    Style="{StaticResource FluentButton-Secondary}"
+                                    Width="100" HorizontalAlignment="Left"
+                                    Click="RefreshButton_Click" />
+                            <TextBlock x:Name="TxtLoadStatus" Text="Ready"
+                                       Style="{StaticResource FluentTextBlock-Caption}"
+                                       Foreground="{StaticResource FluentBrush-TextMuted}"
+                                       Margin="12,4,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                <TextBlock Text="Recent Activity" Style="{StaticResource FluentTextBlock-Subtitle}"
+                           Foreground="{StaticResource FluentBrush-TextPrimary}" />
+                        <TextBlock x:Name="TxtRecentActivity" Text="No recent activity."
+                           Style="{StaticResource FluentTextBlock-Body}"
+                           Foreground="{StaticResource FluentBrush-TextSecondary}"
+                           Margin="0,8,0,0" />
+                        <TextBlock x:Name="TxtError" Text=""
+                                   Style="{StaticResource FluentTextBlock-Body}"
+                                   Foreground="#FFEF5350"
+                                   Margin="0,8,0,0"
+                                   Visibility="Collapsed" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

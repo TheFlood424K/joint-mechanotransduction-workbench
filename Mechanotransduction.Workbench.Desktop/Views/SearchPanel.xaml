@@ -1,0 +1,54 @@
+<UserControl x:Class="Mechanotransduction.Workbench.Desktop.Views.SearchPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="700" d:DesignWidth="1100">
+    <Grid Background="{StaticResource FluentBrush-BodyBackground}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Page Header -->
+        <Border Grid.Row="0" Padding="24,24,24,0">
+            <StackPanel Orientation="Vertical">
+                <TextBlock Text="Phase II: Expression Matrix"
+                           Style="{StaticResource FluentTextBlock-Title}"
+                           Foreground="{StaticResource FluentBrush-TextPrimary}" />
+                <TextBlock Text="Vector search and discovery across mechanotransduction literature"
+                           Style="{StaticResource FluentTextBlock-Body}"
+                           Foreground="{StaticResource FluentBrush-TextSecondary}"
+                           Margin="0,8,0,0" />
+            </StackPanel>
+        </Border>
+
+        <!-- Search Controls -->
+        <Border Grid.Row="1" Padding="24">
+            <StackPanel Orientation="Vertical">
+                <TextBlock Text="Semantic Search" Style="{StaticResource FluentTextBlock-Subtitle}"
+                           Foreground="{StaticResource FluentBrush-TextPrimary}" />
+
+                <Border Style="{StaticResource FluentCard}" Padding="16" Margin="0,12,0,0">
+                    <StackPanel Orientation="Vertical">
+                        <TextBlock Text="Search Query" Style="{StaticResource FluentTextBlock-Caption}"
+                                   Foreground="{StaticResource FluentBrush-TextMuted}" Margin="0,0,0,8" />
+                        <TextBox x:Name="TxtSearchQuery" Style="{StaticResource FluentTextBox}"
+                                 Width="400" HorizontalAlignment="Left" Margin="0,0,0,12" />
+                        <Button Content="Search"
+                                                        x:Name="BtnSearch"
+                                Style="{StaticResource FluentButton-Primary}"
+                                                        Width="120" HorizontalAlignment="Left"
+                                                        Click="BtnSearch_Click" />
+                    </StackPanel>
+                </Border>
+
+                <TextBlock x:Name="TxtSearchResults" Text="Enter a query to search papers and causal chains."
+                           Style="{StaticResource FluentTextBlock-Body}"
+                           Foreground="{StaticResource FluentBrush-TextSecondary}"
+                           Margin="0,16,0,0" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

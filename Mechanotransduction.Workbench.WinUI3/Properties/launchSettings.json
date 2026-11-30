@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Mechanotransduction.Workbench.WinUI3 (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Mechanotransduction.Workbench.WinUI3 (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

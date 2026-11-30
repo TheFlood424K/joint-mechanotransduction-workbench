@@ -1,0 +1,139 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e7]:
+      - heading "Joint Mechanotransduction Workbench" [level=1] [ref=e8]
+      - paragraph [ref=e9]:
+        - generic [ref=e10]: Project Baseline Reference Status
+        - generic [ref=e11]: "Active Phase I: Initialization"
+    - generic [ref=e12]:
+      - generic [ref=e13]: "Current Date: Wednesday, November 18, 2026"
+      - generic [ref=e14]: Analytical Review Submission Roadmap
+  - generic [ref=e16]:
+    - generic [ref=e17]: Command palette search
+    - generic [ref=e18]:
+      - textbox "Command palette" [ref=e21]:
+        - /placeholder: Type a command or search...
+      - generic [ref=e22]: âŒ˜K
+  - generic [ref=e24]:
+    - complementary [ref=e25]:
+      - generic [ref=e26]:
+        - generic [ref=e27]:
+          - generic [ref=e28]: Navigation Panels
+          - navigation [ref=e29]:
+            - button "Timeline & Progress" [ref=e30] [cursor=pointer]
+            - 'button "Phase I: Lit Tools" [ref=e31] [cursor=pointer]'
+            - 'button "Phase II: Profiling Matrix" [ref=e32] [cursor=pointer]'
+            - 'button "Phase III: Kinetic Simulator" [ref=e33] [cursor=pointer]'
+            - 'button "Phase IV: Manuscript Hub" [ref=e34] [cursor=pointer]'
+            - button "Loopback AI Copilot" [ref=e35] [cursor=pointer]
+        - generic [ref=e36]:
+          - generic [ref=e37]: Workspace Metrics
+          - generic [ref=e38]:
+            - generic [ref=e39]:
+              - generic [ref=e40]: "Curated Library:"
+              - generic [ref=e41]: 0 / 30+ Studies
+            - generic [ref=e42]:
+              - generic [ref=e43]: "Endpoint Status:"
+              - generic [ref=e44]: Configuring
+            - generic [ref=e45]:
+              - generic [ref=e46]: "Calculated Slopes:"
+              - generic [ref=e47]: Hill Model Loaded
+            - generic [ref=e48]:
+              - generic [ref=e49]: "Project Progress:"
+              - generic [ref=e50]: 0%
+      - generic [ref=e51]:
+        - generic [ref=e52]: Biomedical Research AI Suite
+        - generic [ref=e53]: Computation Sandbox Active
+    - main [ref=e54]:
+      - generic [ref=e57]:
+        - generic [ref=e58]:
+          - heading "Timeline & Progress" [level=2] [ref=e59]
+          - paragraph [ref=e60]: "Honors project roadmap: 4 milestones over 8 weeks"
+        - generic [ref=e61]:
+          - heading "Roadmap Milestones" [level=3] [ref=e62]
+          - generic [ref=e63]:
+            - generic [ref=e64]:
+              - generic [ref=e65]: "1"
+              - generic [ref=e66]:
+                - generic [ref=e67]:
+                  - heading "Foundation & Literature Mining" [level=4] [ref=e68]
+                  - generic [ref=e69]: In Progress
+                - paragraph [ref=e70]: "Target: Oct 23 • 6 tasks"
+                - progressbar [ref=e71]
+            - generic [ref=e72]:
+              - generic [ref=e73]: "2"
+              - generic [ref=e74]:
+                - generic [ref=e75]:
+                  - heading "Data Extraction & Target Profiling" [level=4] [ref=e76]
+                  - generic [ref=e77]: Pending
+                - paragraph [ref=e78]: "Target: Nov 6 • 3 tasks"
+                - progressbar [ref=e79]
+            - generic [ref=e80]:
+              - generic [ref=e81]: "3"
+              - generic [ref=e82]:
+                - generic [ref=e83]:
+                  - heading "Computational Pathway Analysis" [level=4] [ref=e84]
+                  - generic [ref=e85]: Pending
+                - paragraph [ref=e86]: "Target: Nov 20 • 3 tasks"
+                - progressbar [ref=e87]
+            - generic [ref=e88]:
+              - generic [ref=e89]: "4"
+              - generic [ref=e90]:
+                - generic [ref=e91]:
+                  - heading "Synthesis & Symposium Presentation" [level=4] [ref=e92]
+                  - generic [ref=e93]: Pending
+                - paragraph [ref=e94]: "Target: Nov 30 • 2 tasks"
+                - progressbar [ref=e95]
+        - generic [ref=e96]:
+          - generic [ref=e97]:
+            - heading "Current Phase" [level=3] [ref=e98]
+            - generic [ref=e99]: "Phase 1: Foundation & Literature Mining"
+          - generic [ref=e100]:
+            - generic [ref=e101]:
+              - generic [ref=e102]:
+                - generic [ref=e103]: Phase 1 Progress
+                - generic [ref=e104]: 0%
+              - progressbar [ref=e105]
+            - generic [ref=e106]:
+              - generic [ref=e107]:
+                - heading "Week 1-2 Targets (by Oct 23)" [level=4] [ref=e108]
+                - list [ref=e109]:
+                  - listitem [ref=e110]:
+                    - generic [ref=e113]: Academic integrity verification layer
+                  - listitem [ref=e114]:
+                    - generic [ref=e117]: Local Qwen extraction pipeline
+                  - listitem [ref=e118]:
+                    - generic [ref=e121]: Pipeline orchestration
+                  - listitem [ref=e122]:
+                    - generic [ref=e125]: FastAPI backend + web dashboard
+                  - listitem [ref=e126]:
+                    - generic [ref=e129]: Literature collection (30+ studies)
+                  - listitem [ref=e130]:
+                    - generic [ref=e133]: Initial 500-word review layout
+              - generic [ref=e134]:
+                - heading "Next Steps" [level=4] [ref=e135]
+                - list [ref=e136]:
+                  - listitem [ref=e137]:
+                    - generic [ref=e140]: Run Pipeline Controller to collect literature
+                  - listitem [ref=e141]:
+                    - generic [ref=e144]: Use Vector Search to explore papers
+                  - listitem [ref=e145]:
+                    - generic [ref=e148]: Build causal chains in Tracer panel
+                  - listitem [ref=e149]:
+                    - generic [ref=e152]: Generate comparison tables in Synthesis
+        - generic [ref=e153]:
+          - generic [ref=e154]:
+            - generic [ref=e155]: "0"
+            - generic [ref=e156]: Papers in Library
+          - generic [ref=e157]:
+            - generic [ref=e158]: "0"
+            - generic [ref=e159]: Causal Chains
+          - generic [ref=e160]:
+            - generic [ref=e161]: "0"
+            - generic [ref=e162]: Channels Covered
+          - generic [ref=e163]:
+            - generic [ref=e164]: "0"
+            - generic [ref=e165]: Cytokines Tracked
+        - generic [ref=e166]:
+          - heading "Recent Activity" [level=3] [ref=e167]
+          - paragraph [ref=e170]: No activity yet. Run the pipeline to get started.

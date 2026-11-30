@@ -1,0 +1,770 @@
+"""CLI for Mechanotransduction Workbench."""
+
+from __future__ import annotations
+from typing import Optional, List
+from pathlib import Path
+import asyncio
+import typer
+from rich.console import Console
+from rich.table import Table
+from rich.progress import Progress, SpinnerColumn, TextColumn
+from rich.panel import Panel
+from loguru import logger
+
+from mechanotransduction_workbench.core.config import settings
+from mechanotransduction_workbench.core.database import (
+    init_db, CausalChainORM, TransducerORM, CytokineOutputORM,
+)
+from mechanotransduction_workbench.core.models import (
+    PaperMetadata, ChannelType, Cytokine, StimulusType,
+)
+from mechanotransduction_workbench.ai.pubmed_client import PubMedClient
+from mechanotransduction_workbench.ai.semantic_scholar_client import SemanticScholarClient
+from mechanotransduction_workbench.ai.pdf_ingest import ingest_pdf_directory
+from mechanotransduction_workbench.ai.orchestration import (
+    run_full_pipeline, create_literature_pipeline, DEFAULT_QUERIES
+)
+from mechanotransduction_workbench.ai.synthesis import (
+    generate_comparison_table, detect_contradictions,
+    generate_literature_review, export_review_markdown,
+    LiteratureReviewSection
+)
+
+
+app = typer.Typer(
+    name="mechano",
+    help="Mechanotransduction Workbench - AI-powered research workspace",
+    add_completion=False,
+)
+console = Console()
+
+
+# Initialize database on startup
+@app.callback()
+def callback():
+    """Initialize database."""
+    init_db()
+
+
+# Literature commands
+lit_app = typer.Typer(name="lit", help="Literature search and management")
+app.add_typer(lit_app)
+
+
+@lit_app.command("search")
+def lit_search(
+    query: str = typer.Argument(..., help="Search query"),
+    max_results: int = typer.Option(20, "--max", "-m", help="Maximum results"),
+    source: str = typer.Option("both", "--source", "-s", help="Source: pubmed, semantic_scholar, both"),
+    output: Optional[Path] = typer.Option(None, "--output", "-o", help="Output JSON file"),
+):
+    """Search PubMed and/or Semantic Scholar."""
+
+    async def _search():
+        papers = []
+
+        with Progress(
+            SpinnerColumn(),
+            TextColumn("[progress.description]{task.description}"),
+            console=console,
+        ) as progress:
+            task = progress.add_task("Searching...", total=None)
+
+            if source in ["pubmed", "both"]:
+                progress.update(task, description="Searching PubMed...")
+                async with PubMedClient() as client:
+                    pmids = await client.search(query, max_results=max_results)
+                    pubmed_papers = await client.fetch_details(pmids)
+                    papers.extend(pubmed_papers)
+
+            if source in ["semantic_scholar", "both"]:
+                progress.update(task, description="Searching Semantic Scholar...")
+                async with SemanticScholarClient() as client:
+                    scholar_papers = await client.search(query, max_results=max_results)
+                    papers.extend(scholar_papers)
+
+        # Deduplicate
+        seen = set()
+        unique = []
+        for p in papers:
+            key = p.pmid or p.doi or p.title[:50]
+            if key not in seen:
+                seen.add(key)
+                unique.append(p)
+
+        console.print(f"[green]Found {len(unique)} unique papers[/green]")
+
+        # Display results
+        table = Table(title=f"Search Results: {query}")
+        table.add_column("PMID/DOI", style="cyan")
+        table.add_column("Title", style="white", max_width=60)
+        table.add_column("Journal", style="yellow", max_width=30)
+        table.add_column("Year", style="magenta")
+        table.add_column("Source", style="green")
+
+        for p in unique[:20]:
+            identifier = p.pmid or p.doi or "N/A"
+            table.add_row(
+                identifier,
+                p.title[:60],
+                p.journal or "N/A",
+                str(p.publication_year) if p.publication_year else "N/A",
+                "PubMed" if p.pmid else "Semantic Scholar",
+            )
+
+        console.print(table)
+
+        if output:
+            import json
+            data = [
+                {
+                    "id": str(p.id),
+                    "pmid": p.pmid,
+                    "doi": p.doi,
+                    "title": p.title,
+                    "authors": p.authors,
+                    "journal": p.journal,
+                    "year": p.publication_year,
+                    "abstract": p.abstract,
+                }
+                for p in unique
+            ]
+            output.write_text(json.dumps(data, indent=2))
+            console.print(f"[green]Results saved to {output}[/green]")
+
+    asyncio.run(_search())
+
+
+@lit_app.command("import-pdfs")
+def lit_import_pdfs(
+    pdf_dir: Path = typer.Argument(..., help="Directory containing PDFs"),
+    pattern: str = typer.Option("*.pdf", "--pattern", "-p", help="File pattern"),
+    output: Optional[Path] = typer.Option(None, "--output", "-o", help="Output JSON file"),
+):
+    """Import papers from local PDF files."""
+
+    with Progress(
+        SpinnerColumn(),
+        TextColumn("[progress.description]{task.description}"),
+        console=console,
+    ) as progress:
+        task = progress.add_task("Importing PDFs...", total=None)
+        results = ingest_pdf_directory(pdf_dir, pattern)
+
+    console.print(f"[green]Processed {len(results)} PDFs[/green]")
+
+    if output:
+        import json
+        output.write_text(json.dumps(results, indent=2, default=str))
+        console.print(f"[green]Results saved to {output}[/green]")
+
+
+# Pipeline commands
+pipeline_app = typer.Typer(name="pipeline", help="Extraction pipelines")
+app.add_typer(pipeline_app)
+
+
+@pipeline_app.command("run")
+def pipeline_run(
+    queries: Optional[List[str]] = typer.Option(None, "--query", "-q", help="Search queries (can repeat)"),
+    max_results: int = typer.Option(50, "--max", "-m", help="Max results per query"),
+    pdf_dir: Optional[Path] = typer.Option(None, "--pdf-dir", help="Directory with PDFs to import"),
+    sync: bool = typer.Option(False, "--sync", help="Run synchronously (wait for completion)"),
+):
+    """Run the full literature extraction pipeline."""
+
+    query_list = queries or DEFAULT_QUERIES
+    pdf_dir_path = pdf_dir if pdf_dir else None
+
+    console.print(Panel.fit(
+        f"[bold]Running Literature Pipeline[/bold]\n"
+        f"Queries: {len(query_list)}\n"
+        f"Max results/query: {max_results}\n"
+        f"PDF dir: {pdf_dir_path or 'None'}\n"
+        f"Mode: {'Synchronous' if sync else 'Background'}",
+        title="Pipeline Configuration"
+    ))
+
+    async def _run():
+        if sync:
+            with Progress(
+                SpinnerColumn(),
+                TextColumn("[progress.description]{task.description}"),
+                console=console,
+            ) as progress:
+                task = progress.add_task("Running pipeline...", total=None)
+                result = await run_full_pipeline(query_list, max_results, pdf_dir_path)
+        else:
+            # For background, we'd need a task queue - simplified here
+            result = await run_full_pipeline(query_list, max_results, pdf_dir_path)
+
+        stats = result["stats"]
+        console.print("\n[bold green]Pipeline Complete![/bold green]")
+
+        stats_table = Table(title="Pipeline Statistics")
+        stats_table.add_column("Metric", style="cyan")
+        stats_table.add_column("Value", style="white")
+
+        stats_table.add_row("Papers Found", str(stats.papers_found))
+        stats_table.add_row("Papers Processed", str(stats.papers_processed))
+        stats_table.add_row("Papers Failed", str(stats.papers_failed))
+        stats_table.add_row("Chains Extracted", str(stats.chains_extracted))
+        stats_table.add_row("Chains Stored", str(stats.chains_stored))
+        stats_table.add_row("Duration (s)", f"{stats.duration_seconds():.1f}")
+
+        console.print(stats_table)
+
+        if result.get("errors"):
+            console.print("\n[bold red]Errors:[/bold red]")
+            for err in result["errors"]:
+                console.print(f"  • {err}")
+
+    asyncio.run(_run())
+
+
+# Database commands
+db_app = typer.Typer(name="db", help="Database operations")
+app.add_typer(db_app)
+
+
+@db_app.command("init")
+def db_init():
+    """Initialize database tables."""
+    init_db()
+    console.print("[green]Database initialized[/green]")
+
+
+@db_app.command("stats")
+def db_stats():
+    """Show database statistics."""
+    from mechanotransduction_workbench.core.database import get_db, PaperORM, CausalChainORM
+
+    db = next(get_db())
+    try:
+        paper_count = db.query(PaperORM).count()
+        chain_count = db.query(CausalChainORM).count()
+
+        # Channel distribution
+        from sqlalchemy import func
+        channel_stats = db.query(
+            CausalChainORM.transducers.any().label("has_transducers")
+        ).count()
+
+        # More detailed stats
+        from mechanotransduction_workbench.core.database import TransducerORM
+        channel_dist = db.query(
+            TransducerORM.channel, func.count(TransducerORM.id)
+        ).group_by(TransducerORM.channel).all()
+
+        console.print(Panel.fit(
+            f"[bold]Database Statistics[/bold]\n"
+            f"Papers: {paper_count}\n"
+            f"Causal Chains: {chain_count}",
+            title="Database Stats"
+        ))
+
+        if channel_dist:
+            table = Table(title="Channel Distribution")
+            table.add_column("Channel", style="cyan")
+            table.add_column("Count", style="white")
+            for channel, count in channel_dist:
+                table.add_row(channel.value, str(count))
+            console.print(table)
+
+    finally:
+        db.close()
+
+
+# Synthesis commands
+synth_app = typer.Typer(name="synth", help="Synthesis and analysis tools")
+app.add_typer(synth_app)
+
+
+@synth_app.command("compare")
+def synth_compare(
+    paper_ids: Optional[List[str]] = typer.Option(None, "--id", help="Paper IDs to compare (default: all)"),
+    focus_channels: Optional[List[str]] = typer.Option(None, "--channel", "-c", help="Focus channels"),
+    focus_cytokines: Optional[List[str]] = typer.Option(None, "--cytokine", "-k", help="Focus cytokines"),
+    output: Optional[Path] = typer.Option(None, "--output", "-o", help="Output Markdown file"),
+):
+    """Generate comparative table across papers."""
+
+    async def _compare():
+        from mechanotransduction_workbench.core.database import get_db, PaperORM, orm_to_paper
+
+        db = next(get_db())
+        try:
+            query = db.query(PaperORM)
+            if paper_ids:
+                query = query.filter(PaperORM.id.in_(paper_ids))
+            papers_orm = query.all()
+            papers = [orm_to_paper(p) for p in papers_orm]
+        finally:
+            db.close()
+
+        if not papers:
+            console.print("[red]No papers found[/red]")
+            return
+
+        console.print(f"Generating comparison table for {len(papers)} papers...")
+
+        fc = [ChannelType(c) for c in focus_channels] if focus_channels else None
+        fk = [Cytokine(c) for c in focus_cytokines] if focus_cytokines else None
+
+        table_md = await generate_comparison_table(papers, fc, fk)
+
+        console.print(table_md)
+
+        if output:
+            output.write_text(table_md)
+            console.print(f"\n[green]Table saved to {output}[/green]")
+
+    asyncio.run(_compare())
+
+
+@synth_app.command("contradictions")
+def synth_contradictions(
+    paper_ids: Optional[List[str]] = typer.Option(None, "--id", help="Paper IDs (default: all)"),
+    output: Optional[Path] = typer.Option(None, "--output", "-o", help="Output JSON file"),
+):
+    """Detect contradictions across papers."""
+
+    async def _contradictions():
+        from mechanotransduction_workbench.core.database import get_db, PaperORM, orm_to_paper
+
+        db = next(get_db())
+        try:
+            query = db.query(PaperORM)
+            if paper_ids:
+                query = query.filter(PaperORM.id.in_(paper_ids))
+            papers_orm = query.all()
+            papers = [orm_to_paper(p) for p in papers_orm]
+        finally:
+            db.close()
+
+        if not papers:
+            console.print("[red]No papers found[/red]")
+            return
+
+        console.print(f"Analyzing {len(papers)} papers for contradictions...")
+
+        contradictions = await detect_contradictions(papers)
+
+        if not contradictions:
+            console.print("[green]No contradictions detected[/green]")
+            return
+
+        console.print(f"\n[bold red]Found {len(contradictions)} potential contradictions:[/bold red]\n")
+
+        for i, c in enumerate(contradictions, 1):
+            severity_color = "red" if c.severity == "high" else "yellow" if c.severity == "medium" else "blue"
+            console.print(Panel(
+                f"[bold]{c.description}[/bold]\n\n"
+                f"Channel: {c.channel or 'N/A'}\n"
+                f"Cytokine: {c.cytokine or 'N/A'}\n"
+                f"Condition: {c.condition or 'N/A'}\n"
+                f"Severity: [{severity_color}]{c.severity.upper()}[/{severity_color}]\n"
+                f"Papers: {', '.join(c.papers_involved[:5])}{'...' if len(c.papers_involved) > 5 else ''}",
+                title=f"Contradiction {i}",
+                border_style=severity_color,
+            ))
+
+        if output:
+            import json
+            data = [
+                {
+                    "description": c.description,
+                    "papers_involved": c.papers_involved,
+                    "channel": c.channel,
+                    "cytokine": c.cytokine,
+                    "condition": c.condition,
+                    "severity": c.severity,
+                    "details": c.details,
+                }
+                for c in contradictions
+            ]
+            output.write_text(json.dumps(data, indent=2))
+            console.print(f"\n[green]Results saved to {output}[/green]")
+
+    asyncio.run(_contradictions())
+
+
+@synth_app.command("review")
+def synth_review(
+    paper_ids: Optional[List[str]] = typer.Option(None, "--id", help="Paper IDs (default: all)"),
+    topic: str = typer.Option("Mechanosensitive Ion Channels in Rheumatic Conditions", "--topic", "-t", help="Review topic"),
+    sections: Optional[List[str]] = typer.Option(None, "--section", "-s", help="Specific sections to generate"),
+    output: Optional[Path] = typer.Option(None, "--output", "-o", help="Output Markdown file"),
+):
+    """Generate a literature review."""
+
+    async def _review():
+        from mechanotransduction_workbench.core.database import get_db, PaperORM, orm_to_paper
+
+        db = next(get_db())
+        try:
+            query = db.query(PaperORM)
+            if paper_ids:
+                query = query.filter(PaperORM.id.in_(paper_ids))
+            papers_orm = query.all()
+            papers = [orm_to_paper(p) for p in papers_orm]
+        finally:
+            db.close()
+
+        if not papers:
+            console.print("[red]No papers found[/red]")
+            return
+
+        console.print(f"Generating literature review for {len(papers)} papers...")
+        console.print(f"Topic: {topic}")
+
+        with Progress(
+            SpinnerColumn(),
+            TextColumn("[progress.description]{task.description}"),
+            console=console,
+        ) as progress:
+            task = progress.add_task("Generating review sections...", total=None)
+            review_sections = await generate_literature_review(papers, topic, sections)
+
+        console.print(f"\n[green]Generated {len(review_sections)} sections[/green]")
+
+        # Show summary
+        table = Table(title="Review Sections")
+        table.add_column("Section", style="cyan")
+        table.add_column("Words", style="white")
+        table.add_column("Citations", style="yellow")
+
+        total_words = 0
+        for s in review_sections:
+            table.add_row(s.title, str(s.word_count), str(len(s.citations)))
+            total_words += s.word_count
+
+        console.print(table)
+        console.print(f"\nTotal words: {total_words}")
+
+        if output:
+            # Export full markdown
+            markdown = await export_review_markdown(
+                review_sections, topic, ["Researcher"], "", papers
+            )
+            output.write_text(markdown)
+            console.print(f"\n[green]Review saved to {output}[/green]")
+
+    asyncio.run(_review())
+
+
+# Phase 4: Presentation & Compilation Commands
+@app.command("presentation")
+def presentation(
+    paper_ids: Optional[List[str]] = typer.Option(None, "--id", help="Paper IDs (default: all)"),
+    output: Path = typer.Option("./output/presentation.html", "--output", "-o", help="Output HTML file"),
+    title: str = typer.Option("Mechanotransduction Workbench: Pressure-Mediated Joint Pathology", "--title", "-t", help="Presentation title"),
+    authors: Optional[List[str]] = typer.Option(None, "--author", "-a", help="Author names"),
+):
+    """Generate a symposium presentation (Phase 4)."""
+
+    async def _presentation():
+        from mechanotransduction_workbench.core.database import get_db, PaperORM, orm_to_paper
+        from mechanotransduction_workbench.ai.presentation import (
+            generate_symposium_presentation, PresentationConfig,
+        )
+
+        db = next(get_db())
+        try:
+            query = db.query(PaperORM)
+            if paper_ids:
+                query = query.filter(PaperORM.id.in_(paper_ids))
+            papers_orm = query.all()
+            papers = [orm_to_paper(p) for p in papers_orm]
+        finally:
+            db.close()
+
+        if not papers:
+            console.print("[red]No papers found[/red]")
+            return
+
+        console.print(f"[bold]Generating symposium presentation for {len(papers)} papers...[/bold]")
+
+        with Progress(
+            SpinnerColumn(),
+            TextColumn("[progress.description]{task.description}"),
+            console=console,
+        ) as progress:
+            task = progress.add_task("Compiling presentation...", total=None)
+            result = await generate_symposium_presentation(
+                papers=papers,
+                output_path=str(output),
+                title=title,
+                authors=authors or ["Undergraduate Research Team"],
+                verify_integrity=True,
+            )
+
+        console.print(f"\n[green]Presentation generated: {len(result.slides)} slides[/green]")
+        console.print(f"Integrity verified: {result.integrity_verified}")
+        if result.warnings:
+            console.print(f"[yellow]Warnings: {len(result.warnings)}[/yellow]")
+        console.print(f"[green]Saved to: {output}[/green]")
+
+    asyncio.run(_presentation())
+
+
+@app.command("compile")
+def compile_review(
+    paper_ids: Optional[List[str]] = typer.Option(None, "--id", help="Paper IDs (default: all)"),
+    output: Path = typer.Option("./output/main_review.md", "--output", "-o", help="Output Markdown file"),
+    topic: str = typer.Option("Mechanosensitive Ion Channels in Rheumatic Conditions", "--topic", "-t", help="Review topic"),
+    strict: bool = typer.Option(True, "--strict/--no-strict", help="Strict integrity verification"),
+):
+    """Compile core text with integrity verification (Phase 4)."""
+
+    async def _compile():
+        from mechanotransduction_workbench.core.database import get_db, PaperORM, orm_to_paper
+        from mechanotransduction_workbench.ai.compilation import compile_review_with_integrity
+
+        db = next(get_db())
+        try:
+            query = db.query(PaperORM)
+            if paper_ids:
+                query = query.filter(PaperORM.id.in_(paper_ids))
+            papers_orm = query.all()
+            papers = [orm_to_paper(p) for p in papers_orm]
+        finally:
+            db.close()
+
+        if not papers:
+            console.print("[red]No papers found[/red]")
+            return
+
+        console.print(f"[bold]Compiling core text for {len(papers)} papers...[/bold]")
+        console.print(f"Topic: {topic}")
+
+        with Progress(
+            SpinnerColumn(),
+            TextColumn("[progress.description]{task.description}"),
+            console=console,
+        ) as progress:
+            task = progress.add_task("Compiling text...", total=None)
+            result = await compile_review_with_integrity(
+                papers=papers,
+                topic=topic,
+                output_path=str(output),
+                strict=strict,
+            )
+
+        console.print(f"\n[green]Compilation complete![/green]")
+        console.print(f"  Words: {result.word_count}")
+        console.print(f"  Sections: {result.section_count}")
+        console.print(f"  Integrity: {result.integrity_report.get('status', 'unknown')}")
+        if result.errors:
+            console.print(f"[red]  Errors: {len(result.errors)}[/red]")
+        if result.warnings:
+            console.print(f"[yellow]  Warnings: {len(result.warnings)}[/yellow]")
+        console.print(f"  Saved to: {output}")
+
+    asyncio.run(_compile())
+
+
+@app.command("report")
+def full_report(
+    output_dir: Path = typer.Option("./output", "--output", "-o", help="Output directory"),
+    topic: str = typer.Option("Mechanosensitive Ion Channels in Rheumatic Conditions", "--topic", "-t", help="Review topic"),
+):
+    """Generate the complete final report package (Phase 4)."""
+
+    async def _report():
+        from mechanotransduction_workbench.core.database import get_db, PaperORM, orm_to_paper
+        from mechanotransduction_workbench.ai.compilation import generate_final_report
+
+        db = next(get_db())
+        try:
+            papers_orm = db.query(PaperORM).all()
+            papers = [orm_to_paper(p) for p in papers_orm]
+        finally:
+            db.close()
+
+        if not papers:
+            console.print("[red]No papers found in database[/red]")
+            return
+
+        console.print(f"[bold]Generating final report package for {len(papers)} papers...[/bold]")
+
+        with Progress(
+            SpinnerColumn(),
+            TextColumn("[progress.description]{task.description}"),
+            console=console,
+        ) as progress:
+            task = progress.add_task("Generating report package...", total=None)
+            paths = await generate_final_report(
+                papers=papers,
+                output_dir=str(output_dir),
+                topic=topic,
+            )
+
+        console.print(f"\n[green]Report package generated in {output_dir}[/green]")
+        for name, path in paths.items():
+            console.print(f"  {name}: {path}")
+
+    asyncio.run(_report())
+
+
+# Server command
+@app.command("serve")
+def serve(
+    host: str = typer.Option("127.0.0.1", "--host", help="Host to bind"),
+    port: int = typer.Option(8000, "--port", "-p", help="Port to bind"),
+    reload: bool = typer.Option(False, "--reload", help="Enable auto-reload"),
+):
+    """Start the FastAPI server."""
+    import uvicorn
+
+    console.print(f"[green]Starting server on http://{host}:{port}[/green]")
+    uvicorn.run(
+        "src.interface.main:app",
+        host=host,
+        port=port,
+        reload=reload,
+    )
+
+
+# Vector search command
+@app.command("search")
+def search(
+    query: str = typer.Argument(..., help="Search query"),
+    type: str = typer.Option("papers", "--type", "-t", help="Search type: papers or chains"),
+    k: int = typer.Option(10, "--top", "-k", help="Number of results"),
+):
+    """Semantic search using vector embeddings."""
+
+    from mechanotransduction_workbench.core.vector_store import get_vector_store
+    from mechanotransduction_workbench.core.database import get_db, PaperORM, CausalChainORM
+
+    vector_store = get_vector_store()
+    db = next(get_db())
+
+    try:
+        if type == "papers":
+            results = vector_store.search_papers(query, k=k)
+            console.print(f"[bold]Paper search results for:[/bold] {query}\n")
+
+            table = Table()
+            table.add_column("Similarity", style="cyan")
+            table.add_column("Title", style="white", max_width=70)
+            table.add_column("PMID", style="yellow")
+            table.add_column("Year", style="magenta")
+
+            for paper_id, distance in results:
+                paper = db.query(PaperORM).filter(PaperORM.id == paper_id).first()
+                if paper:
+                    sim = 1.0 - distance
+                    table.add_row(
+                        f"{sim:.3f}",
+                        paper.title[:70],
+                        paper.pmid or "N/A",
+                        str(paper.publication_year) if paper.publication_year else "N/A",
+                    )
+            console.print(table)
+
+        elif type == "chains":
+            results = vector_store.search_chains(query, k=k)
+            console.print(f"[bold]Chain search results for:[/bold] {query}\n")
+
+            table = Table()
+            table.add_column("Similarity", style="cyan")
+            table.add_column("Stimulus", style="white", max_width=40)
+            table.add_column("Channels", style="yellow")
+            table.add_column("Cytokines", style="magenta")
+
+            for chain_id, distance in results:
+                chain = db.query(CausalChainORM).filter(CausalChainORM.id == chain_id).first()
+                if chain:
+                    sim = 1.0 - distance
+                    channels = ", ".join(t.channel.value for t in chain.transducers[:3])
+                    cytokines = ", ".join(c.cytokine.value for c in chain.cytokine_outputs[:3])
+                    table.add_row(
+                        f"{sim:.3f}",
+                        f"{chain.stimulus_type.value} ({chain.stimulus_magnitude} {chain.stimulus_unit})",
+                        channels,
+                        cytokines,
+                    )
+            console.print(table)
+
+        else:
+            console.print(f"[red]Unknown search type: {type}[/red]")
+
+    finally:
+        db.close()
+        vector_store.close()
+
+
+# Pathway tracing command
+@app.command("trace")
+def trace_pathway(
+    stimulus_type: str = typer.Argument(..., help="Stimulus type (e.g., fluid_shear_stress)"),
+    channel: str = typer.Argument(..., help="Channel (e.g., PIEZO1)"),
+    cytokine: str = typer.Argument(..., help="Target cytokine (e.g., IL-6)"),
+):
+    """Trace a causal pathway from stimulus to cytokine."""
+    from mechanotransduction_workbench.core.database import get_db, CausalChainORM
+    from mechanotransduction_workbench.core.models import StimulusType, ChannelType, Cytokine
+
+    db = next(get_db())
+    try:
+        # Find chains matching the criteria
+        query = db.query(CausalChainORM)
+
+        try:
+            stim_enum = StimulusType(stimulus_type)
+            query = query.filter(CausalChainORM.stimulus_type == stim_enum)
+        except ValueError:
+            console.print(f"[red]Invalid stimulus type. Valid: {[s.value for s in StimulusType]}[/red]")
+            return
+
+        try:
+            chan_enum = ChannelType(channel)
+            query = query.filter(CausalChainORM.transducers.any(
+                TransducerORM.channel == chan_enum
+            ))
+        except ValueError:
+            console.print(f"[red]Invalid channel. Valid: {[c.value for c in ChannelType]}[/red]")
+            return
+
+        try:
+            cyt_enum = Cytokine(cytokine)
+            query = query.filter(CausalChainORM.cytokine_outputs.any(
+                CytokineOutputORM.cytokine == cyt_enum
+            ))
+        except ValueError:
+            console.print(f"[red]Invalid cytokine. Valid: {[c.value for c in Cytokine]}[/red]")
+            return
+
+        chains = query.all()
+
+        if not chains:
+            console.print("[yellow]No matching chains found[/yellow]")
+            return
+
+        console.print(f"[green]Found {len(chains)} matching pathway(s)[/green]\n")
+
+        for i, chain in enumerate(chains, 1):
+            console.print(Panel(
+                "\n".join([
+                    f"[bold]Stimulus:[/bold] {chain.stimulus_type.value} ({chain.stimulus_magnitude} {chain.stimulus_unit})",
+                    f"[bold]Cell Type:[/bold] {chain.cell_type.value if chain.cell_type else 'Unknown'}",
+                    f"[bold]Disease Context:[/bold] {chain.disease_context.value if chain.disease_context else 'Unknown'}",
+                    f"[bold]Validated:[/bold] {'Yes' if chain.is_validated else 'No'}",
+                    "",
+                    *[f"  → {t.channel.value}" + (f" [{t.pharmacological_modulation or t.genetic_modulation}]" if t.pharmacological_modulation or t.genetic_modulation else "") for t in chain.transducers],
+                    *[f"  → {s.signal_type}" for s in chain.signals],
+                    *[f"  → {tf.factor.value}" + (f" ({tf.fold_change:.1f}x)" if tf.fold_change else "") for tf in chain.transcription_factors],
+                    *[f"  → {c.cytokine.value}" + (f" ({c.fold_change:.1f}x)" if c.fold_change else "") for c in chain.cytokine_outputs],
+                ]),
+                title=f"Pathway {i} (Paper: {chain.paper_id[:8]})",
+                border_style="cyan",
+            ))
+
+    finally:
+        db.close()
+
+
+if __name__ == "__main__":
+    app()

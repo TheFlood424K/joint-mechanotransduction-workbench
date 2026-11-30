@@ -1,0 +1,23 @@
+<Application x:Class="Mechanotransduction.Workbench.Desktop.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Mechanotransduction.Workbench.Desktop"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/Mechanotransduction.Workbench.Desktop;component/Styles/FluentColors.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/Mechanotransduction.Workbench.Desktop;component/Styles/FluentTypography.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/Mechanotransduction.Workbench.Desktop;component/Styles/FluentControls.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Application-level brushes -->
+            <SolidColorBrush x:Key="BackgroundBrush" Color="{DynamicResource FluentColor-BodyBackground}" />
+            <SolidColorBrush x:Key="SurfaceBrush" Color="{DynamicResource FluentColor-CardBackground}" />
+            <SolidColorBrush x:Key="TextPrimaryBrush" Color="{DynamicResource FluentColor-TextPrimary}" />
+            <SolidColorBrush x:Key="TextSecondaryBrush" Color="{DynamicResource FluentColor-TextSecondary}" />
+            <SolidColorBrush x:Key="AccentBrush" Color="{DynamicResource FluentColor-AccentDefault}" />
+            <SolidColorBrush x:Key="BorderBrush" Color="{DynamicResource FluentColor-Border}" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

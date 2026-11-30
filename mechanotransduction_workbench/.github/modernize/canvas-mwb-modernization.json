@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "language": "auto",
+  "source": ".",
+  "goal": "modernize this application for Azure",
+  "upgradeTarget": "",
+  "planName": "modernization-plan",
+  "delegate": "local",
+  "steps": {
+    "assess": {
+      "status": "active",
+      "updatedAt": "2026-11-21T19:58:36.358Z"
+    },
+    "plan": {
+      "status": "complete",
+      "updatedAt": "2026-11-21T19:59:15.020Z"
+    },
+    "execute": {
+      "status": "pending",
+      "updatedAt": "2026-11-21T19:59:25.575Z"
+    }
+  },
+  "updatedAt": "2026-11-21T19:59:54.085Z"
+}
