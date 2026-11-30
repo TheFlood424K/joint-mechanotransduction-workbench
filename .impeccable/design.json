@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-18T11:37:41-05:00",
+  "title": "Design System: Mechanotransduction Workbench",
+  "extensions": {
+    "colorMeta": {
+      "bg-primary": {
+        "role": "neutral",
+        "displayName": "Deep Slate",
+        "canonical": "oklch(15% 0.005 240)",
+        "tonalRamp": ["#020617", "#050a13", "#0a101d", "#121a2c", "#1e293b", "#2d3a52", "#3d4c6d", "#4d5e84"]
+      },
+      "bg-secondary": {
+        "role": "neutral",
+        "displayName": "Slate-900",
+        "canonical": "oklch(22% 0.01 240)",
+        "tonalRamp": ["#0f172a", "#172238", "#202e4a", "#2c3b60", "#3a4c78", "#495d90", "#5970aa", "#6a83c2"]
+      },
+      "bg-tertiary": {
+        "role": "neutral",
+        "displayName": "Slate-800",
+        "canonical": "oklch(32% 0.015 240)",
+        "tonalRamp": ["#1e293b", "#2a374d", "#384663", "#47567c", "#586796", "#6a7ab0", "#7e8eca", "#94a2e4"]
+      },
+      "border-primary": {
+        "role": "neutral",
+        "displayName": "Slate-600",
+        "canonical": "oklch(45% 0.02 240)",
+        "tonalRamp": ["#334155", "#405068", "#4e617e", "#5e7296", "#7085b0", "#849acc", "#9ab1e6", "#b2c8ff"]
+      },
+      "border-secondary": {
+        "role": "neutral",
+        "displayName": "Slate-500",
+        "canonical": "oklch(55% 0.02 240)",
+        "tonalRamp": ["#475569", "#566680", "#66799a", "#788eb6", "#8ca4d2", "#a0bbec", "#b6d2f6", "#cee8ff"]
+      },
+      "text-primary": {
+        "role": "neutral",
+        "displayName": "Slate-100",
+        "canonical": "oklch(93% 0.005 240)",
+        "tonalRamp": ["#f1f5f9", "#e8ecf3", "#e1e5ee", "#dadee9", "#d3d7e4", "#cbd0df", "#c4c9da", "#bcc2d5"]
+      },
+      "text-secondary": {
+        "role": "neutral",
+        "displayName": "Slate-400",
+        "canonical": "oklch(70% 0.02 240)",
+        "tonalRamp": ["#94a3b8", "#a0b0c0", "#aebdc8", "#bccad0", "#cad7d8", "#d8e4e0", "#e6f1e8", "#f4fef0"]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Slate-500",
+        "canonical": "oklch(55% 0.02 240)",
+        "tonalRamp": ["#64748b", "#748298", "#8492a8", "#94a2b8", "#a4b2c8", "#b4c2d8", "#c4d2e8", "#d4e2f8"]
+      },
+      "accent-cyan": {
+        "role": "primary",
+        "displayName": "Cyan-500",
+        "canonical": "oklch(75% 0.22 195)",
+        "tonalRamp": ["#06b6d4", "#08c7e5", "#0ad8f6", "#0ce9ff", "#10faff", "#34fcff", "#58feff", "#7cfeff"]
+      },
+      "accent-cyan-dim": {
+        "role": "primary",
+        "displayName": "Cyan-600",
+        "canonical": "oklch(65% 0.22 195)",
+        "tonalRamp": ["#0891b2", "#0aa2c4", "#0cb3d6", "#0ec4e8", "#10d5fa", "#34e6ff", "#58f2ff", "#7cfeff"]
+      },
+      "accent-amber": {
+        "role": "tertiary",
+        "displayName": "Amber-500",
+        "canonical": "oklch(75% 0.18 80)",
+        "tonalRamp": ["#f59e0b", "#f6aa1e", "#f7bb32", "#f8cc46", "#f9dd5a", "#faee6e", "#fbff82", "#fcff96"]
+      },
+      "accent-purple": {
+        "role": "tertiary",
+        "displayName": "Purple-500",
+        "canonical": "oklch(70% 0.22 300)",
+        "tonalRamp": ["#a855f7", "#b166f8", "#ba77f9", "#c388fa", "#cc99fb", "#d5aafc", "#debbfd", "#e7ccfe"]
+      },
+      "accent-green": {
+        "role": "tertiary",
+        "displayName": "Emerald-500",
+        "canonical": "oklch(70% 0.18 160)",
+        "tonalRamp": ["#10b981", "#14ca8c", "#18db97", "#1ceca2", "#20fdad", "#34feb8", "#48fec3", "#5cfecf"]
+      },
+      "accent-red": {
+        "role": "tertiary",
+        "displayName": "Red-500",
+        "canonical": "oklch(68% 0.22 25)",
+        "tonalRamp": ["#ef4444", "#f05555", "#f26666", "#f47777", "#f68888", "#f89999", "#faaaaa", "#fcbbbb"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles and section headings"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Primary reading text; 16px minimum"
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Code, data values, timestamps, terminal output"
+      }
+    },
+    "shadows": [
+      {
+        "name": "pathway-hover",
+        "value": "0 8px 24px rgba(6, 182, 212, 0.15)",
+        "purpose": "Lifted glow under pathway nodes on hover"
+      },
+      {
+        "name": "card-hover",
+        "value": "0 4px 12px rgba(0, 0, 0, 0.2)",
+        "purpose": "Subtle hover shadow for cards and containers"
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Default easing for state transitions"
+      },
+      {
+        "name": "pulse-subtle",
+        "value": "3s infinite ease-in-out",
+        "purpose": "Gentle pulsing for active pathway nodes and connecting status dots"
+      },
+      {
+        "name": "fade-in",
+        "value": "0.3s ease-out",
+        "purpose": "View transitions and toast appearances"
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "All animation collapsed when prefers-reduced-motion is active"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "lg",
+        "value": "1024px",
+        "purpose": "Sidebar transition from full-height to side panel"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary call-to-action button with cyan background and white text.",
+      "html": "<button class=\"ds-btn-primary\">Save Changes</button>",
+      "css": ".ds-btn-primary { background: #06b6d4; color: #ffffff; padding: 12px 24px; border-radius: 8px; border: none; min-height: 48px; min-width: 48px; font-family: 'Inter', sans-serif; font-weight: 500; cursor: pointer; transition: background 0.2s cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-primary:hover { background: #0891b2; } .ds-btn-primary:focus-visible { outline: 2px solid #06b6d4; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary action button with transparent background and slate text.",
+      "html": "<button class=\"ds-btn-secondary\">Cancel</button>",
+      "css": ".ds-btn-secondary { color: #94a3b8; background: transparent; padding: 12px 24px; border-radius: 8px; border: none; min-height: 48px; min-width: 48px; font-family: 'Inter', sans-serif; font-weight: 500; cursor: pointer; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-secondary:hover { background: #1e293b; color: #f1f5f9; } .ds-btn-secondary:focus-visible { outline: 2px solid #06b6d4; outline-offset: 2px; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Contained surface with slate-900 background, subtle border, and optional hover shadow.",
+      "html": "<div class=\"ds-card\"><h3 class=\"ds-card-title\">Card Title</h3><p class=\"ds-card-body\">Card content goes here.</p></div>",
+      "css": ".ds-card { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 16px; transition: all 0.2s ease; } .ds-card:hover { border-color: #475569; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); } .ds-card-title { font-family: 'Inter', sans-serif; font-weight: 600; color: #f1f5f9; font-size: 1rem; margin: 0 0 0.5rem 0; } .ds-card-body { font-family: 'Inter', sans-serif; font-weight: 400; color: #94a3b8; font-size: 0.875rem; line-height: 1.7; margin: 0; }"
+    },
+    {
+      "name": "Pathway Node",
+      "kind": "custom",
+      "refersTo": "pathway-node",
+      "description": "Interactive node in the causal chain tracer; shows connection state via border and shadow.",
+      "html": "<div class=\"ds-pathway-node\" role=\"button\" tabindex=\"0\">PIEZO1</div>",
+      "css": ".ds-pathway-node { border: 1px solid #334155; border-radius: 8px; padding: 12px; font-family: 'Inter', sans-serif; font-weight: 500; color: #f1f5f9; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; } .ds-pathway-node:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(6, 182, 212, 0.15); border-color: #06b6d4; } .ds-pathway-node:focus-visible { outline: 2px solid #06b6d4; outline-offset: 2px; } .ds-pathway-node.validated { border-color: #10b981; background: rgba(16, 185, 129, 0.1); } .ds-pathway-node.missing { border-color: #ef4444; background: rgba(239, 68, 68, 0.1); opacity: 0.6; }"
+    },
+    {
+      "name": "Progress Bar",
+      "kind": "custom",
+      "refersTo": "progress-bar",
+      "description": "Full-radius progress bar with cyan-to-purple gradient fill.",
+      "html": "<div class=\"ds-progress-bar\"><div class=\"ds-progress-fill\" style=\"width: 65%\"></div></div>",
+      "css": ".ds-progress-bar { background: #1e293b; border-radius: 9999px; overflow: hidden; height: 8px; width: 100%; } .ds-progress-fill { background: linear-gradient(90deg, #06b6d4, #a855f7); height: 100%; border-radius: 9999px; transition: width 0.3s ease-out; }"
+    },
+    {
+      "name": "Toast Notification",
+      "kind": "custom",
+      "refersTo": "toast",
+      "description": "Fixed top-right notification with slide-in entrance.",
+      "html": "<div class=\"ds-toast ds-toast-info\"><span class=\"ds-toast-message\">Operation completed successfully</span></div>",
+      "css": ".ds-toast { position: fixed; top: 16px; right: 16px; z-index: 50; pointer-events: auto; animation: slide-in 0.3s ease-out; padding: 12px 16px; border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 0.875rem; font-weight: 500; color: #f1f5f9; border: 1px solid #334155; } .ds-toast-info { background: #0f172a; border-color: #06b6d4; color: #06b6d4; } .ds-toast-success { background: #0f172a; border-color: #10b981; color: #10b981; } .ds-toast-warning { background: #0f172a; border-color: #f59e0b; color: #f59e0b; } .ds-toast-error { background: #0f172a; border-color: #ef4444; color: #ef4444; }"
+    },
+    {
+      "name": "Status Dot",
+      "kind": "custom",
+      "refersTo": "status-dot",
+      "description": "8px status indicator with semantic color and optional glow or pulse.",
+      "html": "<div class=\"ds-status-dot ds-status-connected\"></div>",
+      "css": ".ds-status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 8px; } .ds-status-connected { background: #10b981; box-shadow: 0 0 8px #10b981; } .ds-status-connecting { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; animation: pulse-subtle 1.5s infinite; } .ds-status-disconnected { background: #ef4444; }"
+    },
+    {
+      "name": "Sidebar Navigation Item",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Left sidebar navigation button with active/inactive states.",
+      "html": "<button class=\"ds-nav-item ds-nav-active\">Timeline & Progress</button>",
+      "css": ".ds-nav-item { width: 100%; text-align: left; padding: 10px 12px; border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 0.875rem; font-weight: 500; color: #94a3b8; background: transparent; border: none; cursor: pointer; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); } .ds-nav-item:hover { background: rgba(30, 41, 59, 0.5); color: #f1f5f9; } .ds-nav-item:focus-visible { outline: 2px solid #06b6d4; outline-offset: 2px; } .ds-nav-item.ds-nav-active { background: #1e293b; color: #06b6d4; border: 1px dashed rgba(6, 182, 212, 0.6); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Steady Bench",
+    "overview": "A calm, low-stimulation laboratory workspace for biomedical research. The design prioritizes predictability, scanability, and accessibility over expression: dark slate surfaces, a single cyan accent used sparingly, Inter for legibility, and JetBrains Mono for data. Every interaction is keyboard-drivable, touch targets meet a 44px minimum, and motion is restrained to respect prefers-reduced-motion. The system rejects bright saturated palettes, hover-only affordances, and decorative animation.",
+    "keyCharacteristics": [
+      "Calm muted palette: dark slate backgrounds with desaturated text",
+      "Single accent color (cyan) used on ≤10% of any given screen",
+      "Inter body text at 16px minimum, JetBrains Mono for code/data",
+      "44px minimum touch targets, 48px for primary actions",
+      "Full keyboard navigation with visible focus rings (2px cyan)",
+      "WCAG AA contrast throughout"
+    ],
+    "rules": [
+      { "name": "The One Voice Rule", "body": "The cyan accent is used on ≤10% of any given screen. Its rarity is the point — when everything competes for attention, nothing does.", "section": "colors" },
+      { "name": "The Legibility Rule", "body": "Body text never drops below 16px. Line length is constrained to ~65–75 characters for readable scientific prose.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "Surfaces are flat at rest. Shadows appear only as a response to state (hover, elevation, focus).", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use cyan (#06b6d4) as the single accent, on ≤10% of any screen.",
+      "Do keep body text at 16px minimum with Inter; use JetBrains Mono for data and code.",
+      "Do provide 44px minimum touch targets (48px for primary actions).",
+      "Do show visible 2px cyan focus rings on all interactive elements.",
+      "Do respect prefers-reduced-motion by collapsing all animation to 0.01ms.",
+      "Do use tonal layering (slate-950 → slate-900 → slate-800) for depth instead of shadows."
+    ],
+    "donts": [
+      "Don't add a second saturated accent color; cyan is the only voice.",
+      "Don't use hover-only affordances — all critical actions must be keyboard-reachable.",
+      "Don't use decorative animation; motion is functional only (fade-in, slide-in, pulse-subtle for status).",
+      "Don't drop below WCAG AA contrast on text-over-background pairs."
+    ]
+  }
+}

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mechanotransduction Joint Research Workspace</title>
+<link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600&family=Consolas&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/styles.css">
+<style>
+body{font-family:var(--fluent-font-sans);}.mono{font-family:var(--fluent-font-mono);}
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-track{background:var(--fluent-bg-body);}
+::-webkit-scrollbar-thumb{background:var(--fluent-neutral-d3);border-radius:var(--fluent-radius-full);}
+::-webkit-scrollbar-thumb:hover{background:var(--fluent-neutral-d2);}
+.pathway-node{transition:transform .3s cubic-bezier(.4,0,.2,1);}
+@keyframes pulse-subtle{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.85;transform:scale(.98);}}
+.sim-active{animation:pulse-subtle 3s infinite ease-in-out;}
+.view-hidden { display: none; }
+.view-visible { display: block; animation: fade-in 0.2s ease-out; }
+@keyframes fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body class="fluent-bg-body fluent-text-neutral-l1 fluent-flex fluent-flex-col fluent-overflow-hidden" style="height: 100vh; min-height: 100vh;">
+<div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+<header class="fluent-command-bar shrink-0">
+<div class="fluent-flex fluent-items-center fluent-gap-20">
+<div class="fluent-flex fluent-items-center fluent-gap-10">
+<div class="fluent-bg-accent-light fluent-text-accent fluent-px-20 fluent-py-10 fluent-rounded-md border fluent-border-accent-light">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+</div>
+<div>
+<h1 class="fluent-text-h4 fluent-text-neutral-l1 mb-0">Mechanotransduction Workbench</h1>
+<p class="fluent-text-caption fluent-text-neutral-l3 flex fluent-items-center fluent-gap-10"><span class="fluent-text-neutral-l1">Domain: Mechanobiology Research</span><span id="global-status-badge" class="inline-flex fluent-items-center fluent-px-20 fluent-py-05 fluent-rounded-full fluent-text-[10px] font-medium fluent-bg-accent-light fluent-text-accent border fluent-border-accent-light">Ready</span><span id="focus-mode-indicator" class="view-hidden inline-flex fluent-items-center fluent-px-20 fluent-py-05 fluent-rounded-full fluent-text-[10px] font-medium fluent-bg-accent-light fluent-text-accent border fluent-border-accent-light" aria-live="polite">Focus Mode</span></p>
+</div>
+</div>
+<div class="fluent-flex fluent-items-center fluent-gap-20 ml-auto">
+<div class="fluent-text-right fluent-text-caption fluent-text-neutral-l3 fluent-bg-input fluent-px-20 fluent-py-10 fluent-rounded-md border fluent-border">
+<div class="fluent-text-neutral-l1">Current Date: <span class="fluent-text-body" id="current-date"></span></div><div class="fluent-text-accent fluent-text-[11px]" id="header-api-status" aria-label="API status" aria-live="polite" role="status">API: Checking…</div>
+</div>
+</div>
+</div>
+</header>
+
+<!-- Command Palette -->
+<div id="command-palette" class="view-hidden fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 pointer-events-none">
+<div class="pointer-events-auto w-full max-w-2xl fluent-bg-card border fluent-border fluent-rounded-lg fluent-shadow-32 overflow-hidden animate-fade-in">
+<div class="fluent-p-40 fluent-border-bottom">
+<label class="sr-only" for="command-palette-input">Command palette search</label>
+<div class="relative">
+<svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 fluent-text-neutral-l3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+<input type="text" id="command-palette-input" placeholder="Type a command or search..." class="w-full pl-10 pr-4 py-3 fluent-bg-input border fluent-border rounded-md fluent-text-neutral-l1 placeholder-fluent-text-neutral-l4 focus:border-fluent-accent-default focus:outline-none" aria-label="Command palette">
+<kbd class="absolute right-3 top-1/2 -translate-y-1/2 px-2 py-0.5 fluent-bg-input/80 rounded text-[10px] font-mono fluent-text-neutral-l4">⌘K</kbd>
+</div>
+</div>
+<div id="command-palette-list" class="max-h-96 overflow-y-auto p-2"></div>
+</div>
+</div>
+
+<!-- Focus Mode Toggle -->
+<button id="focus-mode-toggle" class="view-hidden fixed bottom-4 right-4 z-40 fluent-button fluent-button-secondary fluent-text-sm" aria-pressed="false" aria-label="Toggle focus mode">Enter Focus Mode</button>
+
+<div class="fluent-flex fluent-flex-1 fluent-overflow-hidden min-h-0" style="height: 100%; overflow: hidden;">
+<aside class="fluent-nav-rail shrink-0">
+<div class="fluent-flex fluent-flex-col fluent-space-y-10">
+<div>
+<span class="fluent-text-caption fluent-font-semibold uppercase tracking-wider fluent-text-neutral-l4 block fluent-px-40 fluent-mb-20">Navigation Panels</span>
+<nav class="space-y-1">
+<button onclick="switchTab('overview')" data-view="overview" class="nav-btn fluent-nav-item active w-full">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2zM4 10a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 10a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+<span class="fluent-nav-item-label">Timeline & Progress</span>
+</button>
+<button onclick="switchTab('phase1')" data-view="pipeline" class="nav-btn fluent-nav-item w-full">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+<span class="fluent-nav-item-label">Phase I: Lit Tools</span>
+</button>
+<button onclick="switchTab('phase2')" data-view="search" class="nav-btn fluent-nav-item w-full">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+<span class="fluent-nav-item-label">Phase II: Profiling Matrix</span>
+</button>
+<button onclick="switchTab('phase3')" data-view="tracer" class="nav-btn fluent-nav-item w-full">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+<span class="fluent-nav-item-label">Phase III: Kinetic Simulator</span>
+</button>
+<button onclick="switchTab('phase4')" data-view="synthesis" class="nav-btn fluent-nav-item w-full">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19H6l2 2-4-4m6 0l2-2 4 4m-6 0H6l2-2 4 4"/></svg>
+<span class="fluent-nav-item-label">Phase IV: Manuscript Hub</span>
+</button>
+<button onclick="switchTab('copilot')" data-view="settings" class="nav-btn fluent-nav-item w-full fluent-mt-20 fluent-text-neutral-l4 fluent-border fluent-border-dashed fluent-border-neutral-d4 fluent-bg-input/30">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066-2.573c-.94-1.543-.826-3.31-.237-2.37a1.724 1.724 0 00-2.573-1.066c-.426 1.756-1.756 2.924 0 3.35a1.724 1.724 0 002.573 1.066c1.543.94 3.31-.826 2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35zM3.325 4.317c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 01-1.066-2.573c.94-1.543 3.31-.826 2.37 2.37a1.724 1.724 0 01-1.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 011.066-2.573c-.94 1.543-.826 3.31.237 2.37a1.724 1.724 0 012.573 1.066c.426-1.756 1.756-2.924 0-3.35zM12 13a1 1 0 11-2 0 1 1 0 012 0z"/></svg>
+<span class="fluent-nav-item-label">Settings</span>
+</button>
+</nav>
+</div>
+<div class="fluent-border-top fluent-pt-40">
+<span class="fluent-text-caption fluent-font-semibold uppercase tracking-wider fluent-text-neutral-l4 block fluent-px-40 fluent-mb-20">Workspace Metrics</span>
+<div class="fluent-bg-input fluent-rounded-lg fluent-p-30 border fluent-border fluent-text-xs space-y-3">
+<div class="flex justify-between"><span class="fluent-text-neutral-l3">Curated Library:</span><span id="stat-studies-count" class="font-bold fluent-text-accent font-mono">0 / 30+ Studies</span></div>
+<div class="flex justify-between"><span class="fluent-text-neutral-l3">Endpoint Status:</span><span id="stat-endpoint-connected" class="font-bold fluent-text-warning font-mono">Configuring</span></div>
+<div class="flex justify-between"><span class="fluent-text-neutral-l3">Calculated Slopes:</span><span class="font-bold fluent-text-neutral-l1 font-mono">Hill Model Loaded</span></div>
+<div class="flex justify-between"><span class="fluent-text-neutral-l3">Project Progress:</span><span id="sidebar-progress-text" class="font-bold fluent-text-neutral-l1 font-mono">0%</span></div>
+</div>
+</div>
+<div class="fluent-bg-input/30 fluent-p-30 fluent-rounded-lg border fluent-border fluent-text-xs">
+<div class="font-medium fluent-text-neutral-l1">Mechanotransduction Workbench</div>
+<div class="fluent-text-xs fluent-text-neutral-l3">Local-first biomedical research interface</div>
+</div>
+</div>
+</aside>
+
+<main class="fluent-flex-1 fluent-overflow-y-auto fluent-p-40 lg:fluent-p-80 fluent-bg-body min-h-0" id="main-content">
+<!-- Overview View -->
+<div id="view-overview" class="view-visible" data-view-content="overview" style="position: relative;">
+<div class="space-y-6" id="overview-content"></div>
+</div>
+
+<!-- Pipeline View -->
+<div id="view-pipeline" class="view-hidden" data-view-content="pipeline">
+<div class="space-y-6" id="pipeline-content"></div>
+</div>
+
+<!-- Search View -->
+<div id="view-search" class="view-hidden" data-view-content="search">
+<div class="space-y-6" id="search-content"></div>
+</div>
+
+<!-- Tracer View -->
+<div id="view-tracer" class="view-hidden" data-view-content="tracer">
+<div class="space-y-6" id="tracer-content"></div>
+</div>
+
+<!-- Synthesis View -->
+<div id="view-synthesis" class="view-hidden" data-view-content="synthesis">
+<div class="space-y-6" id="synthesis-content"></div>
+</div>
+
+<!-- Settings View -->
+<div id="view-settings" class="view-hidden" data-view-content="settings">
+<div class="space-y-6" id="settings-content"></div>
+</div>
+</main>
+</div>
+
+<script>
+function switchTab(viewName) {
+const tabMap = {
+'overview': 'overview',
+'phase1': 'pipeline',
+'phase2': 'search',
+'phase3': 'tracer',
+'phase4': 'synthesis',
+'copilot': 'settings'
+};
+const panel = tabMap[viewName] || viewName;
+window.App && window.App.showView(panel);
+}
+</script>
+
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

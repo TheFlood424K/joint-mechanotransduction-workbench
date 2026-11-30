@@ -1,0 +1,57 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Segoe UI Font Family -->
+    <FontFamily x:Key="FluentFontFamily">Segoe UI</FontFamily>
+    <FontFamily x:Key="FluentFontFamilyMono">Consolas</FontFamily>
+
+    <!-- Fluent Type Scale -->
+    <sys:Double x:Key="FluentFontSize-Caption">11</sys:Double>
+    <sys:Double x:Key="FluentFontSize-Body">14</sys:Double>
+    <sys:Double x:Key="FluentFontSize-BodyStrong">14</sys:Double>
+    <sys:Double x:Key="FluentFontSize-Subtitle">20</sys:Double>
+    <sys:Double x:Key="FluentFontSize-Title">28</sys:Double>
+
+    <!-- TextBlock Styles -->
+    <Style x:Key="FluentTextBlock-Caption" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource FluentFontFamily}" />
+        <Setter Property="FontSize" Value="{StaticResource FluentFontSize-Caption}" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Foreground" Value="{StaticResource FluentBrush-TextSecondary}" />
+    </Style>
+
+    <Style x:Key="FluentTextBlock-Body" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource FluentFontFamily}" />
+        <Setter Property="FontSize" Value="{StaticResource FluentFontSize-Body}" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="Foreground" Value="{StaticResource FluentBrush-TextPrimary}" />
+    </Style>
+
+    <Style x:Key="FluentTextBlock-BodyStrong" TargetType="TextBlock" BasedOn="{StaticResource FluentTextBlock-Body}">
+        <Setter Property="FontWeight" Value="Medium" />
+    </Style>
+
+    <Style x:Key="FluentTextBlock-Subtitle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource FluentFontFamily}" />
+        <Setter Property="FontSize" Value="{StaticResource FluentFontSize-Subtitle}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource FluentBrush-TextPrimary}" />
+    </Style>
+
+    <Style x:Key="FluentTextBlock-Title" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource FluentFontFamily}" />
+        <Setter Property="FontSize" Value="{StaticResource FluentFontSize-Title}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource FluentBrush-TextPrimary}" />
+    </Style>
+
+    <!-- Label Style -->
+    <Style x:Key="FluentLabel" TargetType="Label">
+        <Setter Property="FontFamily" Value="{StaticResource FluentFontFamily}" />
+        <Setter Property="FontSize" Value="{StaticResource FluentFontSize-Body}" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Foreground" Value="{StaticResource FluentBrush-TextPrimary}" />
+    </Style>
+
+</ResourceDictionary>

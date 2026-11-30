@@ -1,0 +1,202 @@
+<Window x:Class="Mechanotransduction.Workbench.Desktop.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Settings - Mechanotransduction Workbench"
+        Height="700"
+        Width="900"
+        MinWidth="700"
+        MinHeight="500"
+        Background="{StaticResource FluentBrush-BodyBackground}"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False">
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Orientation="Vertical"  Margin="0,0,0,24">
+            <Path Data="M12 2L2 7l10 5 10-5-10-5zM2 17l10-5 10 5-10 5z"
+                  Width="24" Height="24"
+                  Stretch="Uniform"
+                  Fill="{StaticResource FluentBrush-AccentDefault}"
+                  HorizontalAlignment="Left" />
+            <TextBlock Text="Settings"
+                       Style="{StaticResource FluentTextBlock-Title}" />
+            <TextBlock Text="Configure AI model endpoints and application preferences"
+                       Style="{StaticResource FluentTextBlock-Caption}"
+                       Foreground="{StaticResource FluentBrush-TextMuted}" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Orientation="Vertical" >
+
+                <!-- AI Endpoint Section -->
+                <GroupBox Style="{StaticResource FluentGroupBox}">
+                    <GroupBox.Header>
+                        <TextBlock Text="AI Model Endpoint" FontWeight="SemiBold" Foreground="{StaticResource FluentBrush-TextPrimary}" />
+                    </GroupBox.Header>
+                    <StackPanel Orientation="Vertical" >
+
+                        <!-- Endpoint URL -->
+                        <StackPanel Orientation="Vertical" >
+                            <TextBlock Text="OpenAI-Compatible Endpoint URL"
+                                       Style="{StaticResource FluentTextBlock-BodyStrong}" />
+                            <TextBlock Text="The base URL for your OpenAI-compatible API (e.g., http://127.0.0.1:50191/v1)"
+                                       Style="{StaticResource FluentTextBlock-Caption}"
+                                       Foreground="{StaticResource FluentBrush-TextMuted}" />
+                            <TextBox x:Name="TxtEndpointUrl"
+                                     Style="{StaticResource FluentTextBox}"
+                                     Text="http://127.0.0.1:50191/v1"
+                                     MinWidth="400" />
+                        </StackPanel>
+
+                        <!-- Model ID -->
+                        <StackPanel Orientation="Vertical" >
+                            <TextBlock Text="Model ID"
+                                       Style="{StaticResource FluentTextBlock-BodyStrong}" />
+                            <TextBlock Text="The model identifier used by the endpoint (e.g., qwen2.5-1.5b-instruct-qnn-npu)"
+                                       Style="{StaticResource FluentTextBlock-Caption}"
+                                       Foreground="{StaticResource FluentBrush-TextMuted}" />
+                            <TextBox x:Name="TxtModelId"
+                                     Style="{StaticResource FluentTextBox}"
+                                     Text="qwen2.5-1.5b-instruct-qnn-npu"
+                                     MinWidth="400" />
+                        </StackPanel>
+
+                        <!-- API Key -->
+                        <StackPanel Orientation="Vertical" >
+                            <TextBlock Text="API Key"
+                                       Style="{StaticResource FluentTextBlock-BodyStrong}" />
+                            <TextBlock Text="Authentication key for the endpoint (leave blank if not required)"
+                                       Style="{StaticResource FluentTextBlock-Caption}"
+                                       Foreground="{StaticResource FluentBrush-TextMuted}" />
+                            <TextBox x:Name="TxtApiKey"
+                                     Style="{StaticResource FluentTextBox}"
+                                     MinWidth="400" />
+                        </StackPanel>
+
+                        <!-- Enable/Disable AI -->
+                        <CheckBox x:Name="ChkEnableAI"
+                                  Content="Enable AI-powered extraction"
+                                  Style="{StaticResource FluentCheckBox}"
+                                  IsChecked="True" />
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Application Section -->
+                <GroupBox Style="{StaticResource FluentGroupBox}">
+                    <GroupBox.Header>
+                        <TextBlock Text="Application" FontWeight="SemiBold" Foreground="{StaticResource FluentBrush-TextPrimary}" />
+                    </GroupBox.Header>
+                    <StackPanel Orientation="Vertical" >
+
+                        <StackPanel Orientation="Vertical" >
+                            <TextBlock Text="Theme"
+                                       Style="{StaticResource FluentTextBlock-BodyStrong}" />
+                            <TextBlock Text="Select the application color theme"
+                                       Style="{StaticResource FluentTextBlock-Caption}"
+                                       Foreground="{StaticResource FluentBrush-TextMuted}" />
+                            <ComboBox x:Name="CmbTheme"
+                                      Style="{StaticResource FluentComboBox}"
+                                      MinWidth="200">
+                                <ComboBoxItem Content="Dark (Fluent)" IsSelected="True" />
+                                <ComboBoxItem Content="Light" />
+                            </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Vertical" >
+                            <TextBlock Text="Auto-connect to server"
+                                       Style="{StaticResource FluentTextBlock-BodyStrong}" />
+                            <TextBlock Text="Automatically connect to the workbench server on startup"
+                                       Style="{StaticResource FluentTextBlock-Caption}"
+                                       Foreground="{StaticResource FluentBrush-TextMuted}" />
+                            <CheckBox x:Name="ChkAutoConnect"
+                                      Content="Auto-connect"
+                                      Style="{StaticResource FluentCheckBox}"
+                                      IsChecked="True" />
+                        </StackPanel>
+
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- Database Section -->
+                <GroupBox Style="{StaticResource FluentGroupBox}">
+                    <GroupBox.Header>
+                        <TextBlock Text="Database" FontWeight="SemiBold" Foreground="{StaticResource FluentBrush-TextPrimary}" />
+                    </GroupBox.Header>
+                    <StackPanel Orientation="Vertical" >
+
+                        <StackPanel Orientation="Vertical" >
+                            <TextBlock Text="Database Path"
+                                       Style="{StaticResource FluentTextBlock-BodyStrong}" />
+                            <TextBlock Text="Location of the SQLite database file"
+                                       Style="{StaticResource FluentTextBlock-Caption}"
+                                       Foreground="{StaticResource FluentBrush-TextMuted}" />
+                            <TextBox x:Name="TxtDbPath"
+                                     Style="{StaticResource FluentTextBox}"
+                                     Text="./data/mechanotransduction.db"
+                                     MinWidth="400" />
+                        </StackPanel>
+
+                        <StackPanel Orientation="Vertical" >
+                            <TextBlock Text="Vector Database Path"
+                                       Style="{StaticResource FluentTextBlock-BodyStrong}" />
+                            <TextBlock Text="Location of the sqlite-vec vector database"
+                                       Style="{StaticResource FluentTextBlock-Caption}"
+                                       Foreground="{StaticResource FluentBrush-TextMuted}" />
+                            <TextBox x:Name="TxtVectorDbPath"
+                                     Style="{StaticResource FluentTextBox}"
+                                     Text="./data/vectors.db"
+                                     MinWidth="400" />
+                        </StackPanel>
+
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- About Section -->
+                <GroupBox Style="{StaticResource FluentGroupBox}">
+                    <GroupBox.Header>
+                        <TextBlock Text="About" FontWeight="SemiBold" Foreground="{StaticResource FluentBrush-TextPrimary}" />
+                    </GroupBox.Header>
+                    <StackPanel Orientation="Vertical" >
+                        <TextBlock Text="Mechanotransduction Workbench v0.1.0"
+                                   Style="{StaticResource FluentTextBlock-BodyStrong}" />
+                        <TextBlock Text="Local-first biomedical research interface for studying mechanotransduction in joint disease"
+                                   Style="{StaticResource FluentTextBlock-Body}"
+                                   Foreground="{StaticResource FluentBrush-TextSecondary}" />
+                        <TextBlock Text="Pressure → NF-κB → IL1B/IL6/TNF/PTGS2 pathway analysis"
+                                   Style="{StaticResource FluentTextBlock-Caption}"
+                                   Foreground="{StaticResource FluentBrush-TextMuted}" />
+                    </StackPanel>
+                </GroupBox>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Footer Buttons -->
+        <Border Grid.Row="2"
+                Background="{StaticResource FluentBrush-CardBackground}"
+                BorderBrush="{StaticResource FluentBrush-Border}"
+                BorderThickness="0,1,0,0"
+                Padding="16,16,16,24">
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" >
+                <Button Content="Cancel"
+                        Style="{StaticResource FluentButton-Secondary}"
+                        Click="Cancel_Click"
+                        MinWidth="100" />
+                <Button Content="Save Changes"
+                        Style="{StaticResource FluentButton-Primary}"
+                        Click="Save_Click"
+                        MinWidth="120" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

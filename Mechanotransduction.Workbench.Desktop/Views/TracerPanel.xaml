@@ -1,0 +1,76 @@
+<UserControl x:Class="Mechanotransduction.Workbench.Desktop.Views.TracerPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="700" d:DesignWidth="1100">
+    <Grid Background="{StaticResource FluentBrush-BodyBackground}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Page Header -->
+        <Border Grid.Row="0" Padding="24,24,24,0">
+            <StackPanel Orientation="Vertical">
+                <TextBlock Text="Phase III: Kinetic Simulator"
+                           Style="{StaticResource FluentTextBlock-Title}"
+                           Foreground="{StaticResource FluentBrush-TextPrimary}" />
+                <TextBlock Text="Causal chain tracing and pathway analysis"
+                           Style="{StaticResource FluentTextBlock-Body}"
+                           Foreground="{StaticResource FluentBrush-TextSecondary}"
+                           Margin="0,8,0,0" />
+            </StackPanel>
+        </Border>
+
+        <!-- Tracer Controls -->
+        <Border Grid.Row="1" Padding="24">
+            <StackPanel Orientation="Vertical">
+                <TextBlock Text="Pathway Tracer" Style="{StaticResource FluentTextBlock-Subtitle}"
+                           Foreground="{StaticResource FluentBrush-TextPrimary}" />
+
+                <Border Style="{StaticResource FluentCard}" Padding="16" Margin="0,12,0,0">
+                    <StackPanel Orientation="Vertical">
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Text="Stimulus" Grid.Column="0" Style="{StaticResource FluentTextBlock-Caption}"
+                                       Foreground="{StaticResource FluentBrush-TextMuted}" Margin="0,0,8,0" />
+                            <TextBox x:Name="TxtStimulus" Grid.Column="1" Style="{StaticResource FluentTextBox}"
+                                     Text="barometric_pressure_drop" Margin="0,0,16,0" />
+
+                            <TextBlock Text="Transducer" Grid.Column="2" Style="{StaticResource FluentTextBlock-Caption}"
+                                       Foreground="{StaticResource FluentBrush-TextMuted}" Margin="0,0,8,0" />
+                            <TextBox x:Name="TxtTransducer" Grid.Column="3" Style="{StaticResource FluentTextBox}"
+                                     Text="PIEZO1" Margin="0,0,16,0" />
+
+                            <TextBlock Text="Cytokine" Grid.Column="4" Style="{StaticResource FluentTextBlock-Caption}"
+                                       Foreground="{StaticResource FluentBrush-TextMuted}" Margin="0,0,8,0" />
+                            <TextBox x:Name="TxtCytokine" Grid.Column="5" Style="{StaticResource FluentTextBox}"
+                                     Text="IL-6" />
+                        </Grid>
+
+                        <Button Content="Trace Pathway"
+                                                        x:Name="BtnTrace"
+                                Style="{StaticResource FluentButton-Primary}"
+                                                        Width="140" HorizontalAlignment="Left" Margin="0,8,0,0"
+                                                        Click="BtnTrace_Click" />
+                    </StackPanel>
+                </Border>
+
+                <TextBlock x:Name="TxtTraceResults" Text="Configure inputs and trace a pathway from stimulus to cytokine response."
+                           Style="{StaticResource FluentTextBlock-Body}"
+                           Foreground="{StaticResource FluentBrush-TextSecondary}"
+                           Margin="0,16,0,0" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

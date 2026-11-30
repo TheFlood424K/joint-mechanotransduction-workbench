@@ -1,0 +1,6 @@
+{
+  "apiEndpoint": "http://127.0.0.1:8000",
+  "model": "qwen2.5-1.5b",
+  "voiceEnabled": true,
+  "autoSave": false
+}

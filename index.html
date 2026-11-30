@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mechanotransduction Joint Research Workspace</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/styles.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+body{font-family:'Inter',sans-serif;}.mono{font-family:'JetBrains Mono',monospace;}
+::-webkit-scrollbar{width:6px;height:6px;}::-webkit-scrollbar-track{background:#0f172a;}::-webkit-scrollbar-thumb{background:#334155;border-radius:4px;}::-webkit-scrollbar-thumb:hover{background:#475569;}
+.pathway-node{transition:all .5s cubic-bezier(.4,0,.2,1);}
+@keyframes pulse-subtle{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.85;transform:scale(.98);}}
+.sim-active{animation:pulse-subtle 3s infinite ease-in-out;}
+.view-hidden { display: none; }
+.view-visible { display: block; }
+</style>
+</head>
+<body class="bg-slate-950 text-slate-100 flex flex-col overflow-hidden" style="height: 100vh;">
+<div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+<header class="bg-slate-900 border-b border-slate-800 px-6 py-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-cyan-500/10 text-cyan-400 rounded-lg border border-cyan-500/20">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+</div>
+<div>
+<h1 class="text-lg font-bold tracking-tight text-slate-100">Joint Mechanotransduction Workbench</h1>
+<p class="text-xs text-slate-400 flex items-center gap-2"><span>Project Baseline Reference Status</span><span id="global-status-badge" class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-cyan-400/10 text-cyan-400 border border-cyan-400/20 animate-pulse">Active Phase I: Initialization</span></p>
+</div>
+</div>
+<div class="text-right text-xs text-slate-400 font-medium bg-slate-950/60 px-4 py-2 rounded-lg border border-slate-800/80"><div>Current Date: <span class="text-slate-200" id="current-date"></span></div><div class="text-[11px] text-cyan-400">Analytical Review Submission Roadmap</div></div>
+</header>
+
+<!-- Command Palette -->
+<div id="command-palette" class="view-hidden fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 pointer-events-none">
+<div class="pointer-events-auto w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-xl shadow-2xl overflow-hidden animate-fade-in">
+<div class="p-4 border-b border-slate-700">
+<label class="sr-only" for="command-palette-input">Command palette search</label>
+<div class="relative">
+<svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+<input type="text" id="command-palette-input" placeholder="Type a command or search..." class="w-full pl-10 pr-4 py-3 bg-slate-800 border border-slate-700 rounded-lg text-slate-100 placeholder-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400" aria-label="Command palette">
+<kbd class="absolute right-3 top-1/2 -translate-y-1/2 px-2 py-0.5 bg-slate-700 rounded text-[10px] font-mono text-slate-400">⌘K</kbd>
+</div>
+</div>
+<div id="command-palette-list" class="max-h-96 overflow-y-auto p-2"></div>
+</div>
+</div>
+
+<!-- Focus Mode Toggle -->
+<button id="focus-mode-toggle" class="view-hidden fixed bottom-4 right-4 z-40 px-4 py-2 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/30 rounded-lg transition-colors text-sm font-medium" aria-pressed="false">Enter Focus Mode</button>
+
+<div class="flex flex-1 flex-col lg:flex-row overflow-hidden min-h-0" style="overflow: hidden; height: 100%;">
+<aside class="w-full lg:w-64 bg-slate-900 border-r border-slate-800 p-4 flex flex-col justify-between shrink-0">
+<div class="space-y-6">
+<div>
+<span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 block px-3 mb-2">Navigation Panels</span>
+<nav class="space-y-1">
+<button onclick="switchTab('overview')" data-view="overview" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg flex items-center gap-3 transition-colors bg-slate-800 text-cyan-400 font-medium text-sm">Timeline & Progress</button>
+<button onclick="switchTab('phase1')" data-view="pipeline" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg flex items-center gap-3 transition-colors text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 text-sm">Phase I: Lit Tools</button>
+<button onclick="switchTab('phase2')" data-view="search" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg flex items-center gap-3 transition-colors text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 text-sm">Phase II: Profiling Matrix</button>
+<button onclick="switchTab('phase3')" data-view="tracer" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg flex items-center gap-3 transition-colors text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 text-sm">Phase III: Kinetic Simulator</button>
+<button onclick="switchTab('phase4')" data-view="synthesis" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg flex items-center gap-3 transition-colors text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 text-sm">Phase IV: Manuscript Hub</button>
+<button onclick="switchTab('copilot')" data-view="settings" class="nav-btn w-full text-left px-3 py-2.5 rounded-lg flex items-center gap-3 transition-colors text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 text-sm font-semibold border border-dashed border-slate-700/60 mt-2 bg-slate-950/40">Loopback AI Copilot</button>
+</nav>
+</div>
+<div class="border-t border-slate-800 pt-4">
+<span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 block px-3 mb-2">Workspace Metrics</span>
+<div class="bg-slate-950/50 rounded-lg p-3 border border-slate-800 text-xs space-y-2">
+<div class="flex justify-between"><span class="text-slate-400">Curated Library:</span><span id="stat-studies-count" class="font-bold text-cyan-400">0 / 30+ Studies</span></div>
+<div class="flex justify-between"><span class="text-slate-400">Endpoint Status:</span><span id="stat-endpoint-connected" class="font-bold text-amber-500">Configuring</span></div>
+<div class="flex justify-between"><span class="text-slate-400">Calculated Slopes:</span><span class="font-bold text-purple-400 font-mono">Hill Model Loaded</span></div>
+<div class="flex justify-between"><span class="text-slate-400">Project Progress:</span><span id="sidebar-progress-text" class="font-bold text-slate-400">0%</span></div>
+</div>
+</div>
+</div>
+<div class="bg-slate-950/60 p-3 rounded-lg border border-slate-800/60 text-xs">
+<div class="font-medium text-slate-300">Biomedical Research AI Suite</div>
+<div class="text-slate-500 text-[11px]">Computation Sandbox Active</div>
+</div>
+</aside>
+
+<main class="flex-1 overflow-y-auto p-6 bg-slate-950 min-h-0" id="main-content" style="padding-top: 0; overflow-anchor: none;">
+<!-- Overview View -->
+<div id="view-overview" class="view-visible" data-view-content="overview" style="position: relative;">
+<div class="space-y-6" id="overview-content"></div>
+</div>
+
+<!-- Pipeline View -->
+<div id="view-pipeline" class="view-hidden" data-view-content="pipeline">
+<div class="space-y-6" id="pipeline-content"></div>
+</div>
+
+<!-- Search View -->
+<div id="view-search" class="view-hidden" data-view-content="search">
+<div class="space-y-6" id="search-content"></div>
+</div>
+
+<!-- Tracer View -->
+<div id="view-tracer" class="view-hidden" data-view-content="tracer">
+<div class="space-y-6" id="tracer-content"></div>
+</div>
+
+<!-- Synthesis View -->
+<div id="view-synthesis" class="view-hidden" data-view-content="synthesis">
+<div class="space-y-6" id="synthesis-content"></div>
+</div>
+
+<!-- Settings View -->
+<div id="view-settings" class="view-hidden" data-view-content="settings">
+<div class="space-y-6" id="settings-content"></div>
+</div>
+</main>
+</div>
+
+<script>
+function switchTab(viewName) {
+const tabMap = {
+'overview': 'overview',
+'phase1': 'pipeline',
+'phase2': 'search',
+'phase3': 'tracer',
+'phase4': 'synthesis',
+'copilot': 'settings'
+};
+const panel = tabMap[viewName] || viewName;
+window.App && window.App.showView(panel);
+}
+</script>
+
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

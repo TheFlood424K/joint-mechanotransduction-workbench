@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "language": "auto",
+  "source": "C:\\Users\\malex\\joint-mechanotransduction-workbench",
+  "goal": "Modernize the Mechanotransduction Workbench",
+  "upgradeTarget": "latest",
+  "planName": "modernize-assess-plan-execute",
+  "delegate": "local",
+  "steps": {
+    "assess": {
+      "status": "active",
+      "updatedAt": "2026-11-22T17:28:00.512Z"
+    },
+    "plan": {
+      "status": "pending",
+      "updatedAt": null
+    },
+    "execute": {
+      "status": "pending",
+      "updatedAt": null
+    }
+  },
+  "updatedAt": "2026-11-22T17:28:00.512Z"
+}

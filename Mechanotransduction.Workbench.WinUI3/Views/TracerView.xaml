@@ -1,0 +1,84 @@
+<UserControl DataContext="{Binding RelativeSource={RelativeSource Mode=Self}}"
+    x:Class="Mechanotransduction_Workbench_WinUI3.Views.TracerView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:Mechanotransduction_Workbench_WinUI3"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <ScrollViewer VerticalScrollMode="Auto" VerticalScrollBarVisibility="Auto">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Page Header -->
+            <Border Grid.Row="0" Padding="24,24,24,0">
+                <StackPanel Orientation="Vertical" Spacing="4">
+                    <TextBlock Text="Phase III: Kinetic Simulator"
+                               Style="{StaticResource TitleTextBlockStyle}" />
+                    <TextBlock Text="Causal chain tracing and pathway analysis"
+                               Style="{StaticResource BodyTextBlockStyle}"
+                               Foreground="{StaticResource FgMutedBrush}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Tracer Controls -->
+            <Border Grid.Row="1" Padding="24" Style="{StaticResource SubtleCardStyle}">
+                <StackPanel Orientation="Vertical" Spacing="16">
+                    <TextBlock Text="Pathway Tracer"
+                               Style="{StaticResource SectionHeaderText}" />
+
+                    <Border Style="{StaticResource CardStyle}" Margin="0,8,0,0">
+                        <StackPanel Orientation="Vertical" Spacing="12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="Stimulus" Grid.Column="0" Style="{StaticResource FieldLabelText}"
+                                           Margin="0,0,8,0" VerticalAlignment="Center" />
+                                <TextBox x:Name="StimulusTextBox"
+                                         Grid.Column="1"
+                                         Text="{Binding ViewModel.Stimulus, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                         Margin="0,0,16,0" />
+
+                                <TextBlock Text="Transducer" Grid.Column="2" Style="{StaticResource FieldLabelText}"
+                                           Margin="0,0,8,0" VerticalAlignment="Center" />
+                                <TextBox x:Name="TransducerTextBox"
+                                         Grid.Column="3"
+                                         Text="{Binding ViewModel.Transducer, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                         Margin="0,0,16,0" />
+
+                                <TextBlock Text="Cytokine" Grid.Column="4" Style="{StaticResource FieldLabelText}"
+                                           Margin="0,0,8,0" VerticalAlignment="Center" />
+                                <TextBox x:Name="CytokineTextBox"
+                                         Grid.Column="5"
+                                         Text="{Binding ViewModel.Cytokine, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            </Grid>
+
+                            <Button Content="Trace Pathway"
+                                    Command="{Binding ViewModel.TraceCommand}"
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    HorizontalAlignment="Left" Margin="0,8,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Text="{Binding ViewModel.ResultsText, Mode=OneWay}"
+                               Style="{StaticResource ValueText}"
+                               Foreground="{Binding ViewModel.ResultsForeground, Mode=OneWay}"
+                               Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>
+

@@ -1,0 +1,10 @@
+{
+  "EndpointUrl": "http://127.0.0.1:8082/v1",
+  "ModelId": "anthropic/open_router/openrouter/free",
+  "ApiKey": "",
+  "EnableAI": true,
+  "Theme": "Dark",
+  "AutoConnect": true,
+  "DatabasePath": "./data/mechanotransduction.db",
+  "VectorDbPath": "./data/vectors.db"
+}
