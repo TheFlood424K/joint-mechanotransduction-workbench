@@ -7,24 +7,21 @@ parameter exports.
 """
 
 from __future__ import annotations
-from typing import List, Dict, Any, Optional, Set, Tuple
-from dataclasses import dataclass, field, asdict
-from collections import defaultdict
-from datetime import datetime, UTC
-from loguru import logger
+
 import json
+from collections import defaultdict
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from typing import Any
 
-from mechanotransduction_workbench.core.models import (
-    CausalChain, Stimulus, Transducer, IntracellularSignal,
-    TranscriptionFactorActivation, CytokineOutput,
-    ChannelType, Cytokine, TranscriptionFactor, StimulusType,
-    CellType, DiseaseContext,
-)
+from loguru import logger
+
 from mechanotransduction_workbench.ai.pathway_tracer import (
-    MechanotransductionPathway, PathwayTrace, TraceResult,
-    PressurePathwayTracer,
+    TraceResult,
 )
-
+from mechanotransduction_workbench.core.models import (
+    CausalChain,
+)
 
 # ─── Data models for exports ──────────────────────────────────────────────────
 
@@ -34,13 +31,13 @@ class PathwayNodeData:
     id: str
     label: str
     type: str  # stimulus, channel, signal, tf, cytokine
-    x: Optional[float] = None  # position (for layout)
-    y: Optional[float] = None
+    x: float | None = None  # position (for layout)
+    y: float | None = None
     size: float = 1.0
     count: int = 1
-    fold_change: Optional[float] = None
-    p_value: Optional[float] = None
-    metadata: Dict[str, Any] = field(default_factory=dict)
+    fold_change: float | None = None
+    p_value: float | None = None
+    metadata: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass
@@ -50,32 +47,32 @@ class PathwayEdgeData:
     target: str
     type: str  # interaction type
     weight: float = 1.0
-    probability: Optional[float] = None
+    probability: float | None = None
     evidence_count: int = 0
-    metadata: Dict[str, Any] = field(default_factory=dict)
+    metadata: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass
 class TimeSeriesDataPoint:
     """Time series data point for signal progression."""
     timepoint_hours: float
-    fold_change: Optional[float] = None
-    absolute_value: Optional[float] = None
+    fold_change: float | None = None
+    absolute_value: float | None = None
     component: str = ""
     component_type: str = ""
-    condition: Optional[str] = None
-    p_value: Optional[float] = None
-    sample_size: Optional[str] = None
+    condition: str | None = None
+    p_value: float | None = None
+    sample_size: str | None = None
 
 
 @dataclass
 class ModelParameters:
     """Mathematical model parameters for pathway analysis."""
     channel: str
-    amplification_factors: Dict[str, float]  # signal_type -> amplification factor
-    transition_probabilities: Dict[str, float]  # edge -> probability
-    hill_coefficients: Dict[str, float]  # channel -> Hill coefficient
-    kinetic_constants: Dict[str, float]  # channel -> k_on, k_off, etc.
+    amplification_factors: dict[str, float]  # signal_type -> amplification factor
+    transition_probabilities: dict[str, float]  # edge -> probability
+    hill_coefficients: dict[str, float]  # channel -> Hill coefficient
+    kinetic_constants: dict[str, float]  # channel -> k_on, k_off, etc.
 
 
 # ─── Export format: JSON pathway trace ────────────────────────────────────────
@@ -84,7 +81,7 @@ class PathwayJSONExporter:
     """Export causal chains to structured JSON for visualization."""
 
     @staticmethod
-    def export_chain(chain: CausalChain) -> Dict[str, Any]:
+    def export_chain(chain: CausalChain) -> dict[str, Any]:
         """Export a single chain to JSON-serializable dict."""
         return {
             "id": str(chain.id),
@@ -150,7 +147,7 @@ class PathwayJSONExporter:
         }
 
     @staticmethod
-    def export_chains(chains: List[CausalChain]) -> Dict[str, Any]:
+    def export_chains(chains: list[CausalChain]) -> dict[str, Any]:
         """Export multiple chains to a structured JSON bundle."""
         return {
             "export_type": "causal_chains",
@@ -161,7 +158,7 @@ class PathwayJSONExporter:
         }
 
     @staticmethod
-    def export_pathway_trace_result(result: TraceResult) -> Dict[str, Any]:
+    def export_pathway_trace_result(result: TraceResult) -> dict[str, Any]:
         """Export a TraceResult to JSON."""
         return {
             "export_type": "pathway_trace",
@@ -177,7 +174,7 @@ class PathwayJSONExporter:
         }
 
     @staticmethod
-    def export_to_file(data: Dict[str, Any], filepath: str) -> str:
+    def export_to_file(data: dict[str, Any], filepath: str) -> str:
         """Export data to a JSON file."""
         with open(filepath, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2, ensure_ascii=False)
@@ -200,7 +197,7 @@ class CytoscapeExporter:
     }
 
     @staticmethod
-    def export_chains(chains: List[CausalChain], min_edge_weight: int = 1) -> Dict[str, Any]:
+    def export_chains(chains: list[CausalChain], min_edge_weight: int = 1) -> dict[str, Any]:
         """Export chains as a Cytoscape.js network."""
         nodes = []
         edges = []
@@ -323,7 +320,7 @@ class TimeSeriesExporter:
     """Export time-course data for signal progression visualization."""
 
     @staticmethod
-    def export_time_course(chains: List[CausalChain]) -> Dict[str, Any]:
+    def export_time_course(chains: list[CausalChain]) -> dict[str, Any]:
         """Export time-series data for TF activation and cytokine output."""
         # Group by component and collect timepoints
         timepoints = defaultdict(lambda: defaultdict(list))
@@ -384,7 +381,7 @@ class SankeyExporter:
     """Export pathway flow as Sankey diagram data."""
 
     @staticmethod
-    def export_sankey(chains: List[CausalChain], min_flow: int = 2) -> Dict[str, Any]:
+    def export_sankey(chains: list[CausalChain], min_flow: int = 2) -> dict[str, Any]:
         """Export Sankey data from causal chains."""
         node_set = set()
         flow_counts = defaultdict(int)
@@ -531,7 +528,7 @@ class ModelParameterExporter:
         )
 
     @staticmethod
-    def export_all_parameters() -> Dict[str, Any]:
+    def export_all_parameters() -> dict[str, Any]:
         """Export all channel model parameters."""
         return {
             "export_type": "model_parameters",
@@ -550,40 +547,40 @@ class ModelParameterExporter:
 
 # ─── Convenience functions ───────────────────────────────────────────────────
 
-def export_chain_json(chain: CausalChain) -> Dict[str, Any]:
+def export_chain_json(chain: CausalChain) -> dict[str, Any]:
     """Export a single causal chain as JSON."""
     return PathwayJSONExporter.export_chain(chain)
 
 
-def export_chains_json(chains: List[CausalChain]) -> Dict[str, Any]:
+def export_chains_json(chains: list[CausalChain]) -> dict[str, Any]:
     """Export multiple causal chains as JSON."""
     return PathwayJSONExporter.export_chains(chains)
 
 
-def export_cytoscape_network(chains: List[CausalChain], min_edge_weight: int = 1) -> Dict[str, Any]:
+def export_cytoscape_network(chains: list[CausalChain], min_edge_weight: int = 1) -> dict[str, Any]:
     """Export chains as Cytoscape.js network."""
     return CytoscapeExporter.export_chains(chains, min_edge_weight)
 
 
-def export_time_course_data(chains: List[CausalChain]) -> Dict[str, Any]:
+def export_time_course_data(chains: list[CausalChain]) -> dict[str, Any]:
     """Export time-course data for visualization."""
     return TimeSeriesExporter.export_time_course(chains)
 
 
-def export_sankey_data(chains: List[CausalChain], min_flow: int = 2) -> Dict[str, Any]:
+def export_sankey_data(chains: list[CausalChain], min_flow: int = 2) -> dict[str, Any]:
     """Export Sankey diagram data."""
     return SankeyExporter.export_sankey(chains, min_flow)
 
 
-def export_model_parameters() -> Dict[str, Any]:
+def export_model_parameters() -> dict[str, Any]:
     """Export all model parameters."""
     return ModelParameterExporter.export_all_parameters()
 
 
 def export_comprehensive(
-    chains: List[CausalChain],
-    pathways: Optional[List[TraceResult]] = None,
-) -> Dict[str, Any]:
+    chains: list[CausalChain],
+    pathways: list[TraceResult] | None = None,
+) -> dict[str, Any]:
     """Export all visualization formats in a single bundle."""
     return {
         "chains_json": export_chains_json(chains),

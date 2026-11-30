@@ -1,38 +1,49 @@
 """Tests for Phase 4 features: presentation generation, core text compilation, integrity verification."""
 
-import pytest
-import asyncio
-from datetime import datetime
 from pathlib import Path
-from mechanotransduction_workbench.ai.presentation import (
-    Slide, SlideBuilder, PresentationConfig, PresentationGenerator,
-    SymposiumPresentationBuilder, PresentationResult,
-    generate_symposium_presentation, save_presentation_html,
-    generate_presentation_from_review,
-)
+
+import pytest
+
 from mechanotransduction_workbench.ai.compilation import (
-    CoreTextCompiler, CompilationConfig, CompilationResult,
-    compile_review_with_integrity, generate_final_report,
+    CompilationConfig,
+    CompilationResult,
+    compile_review_with_integrity,
+    generate_final_report,
+)
+from mechanotransduction_workbench.ai.presentation import (
+    PresentationConfig,
+    PresentationGenerator,
+    PresentationResult,
+    Slide,
+    SlideBuilder,
+    SymposiumPresentationBuilder,
+    generate_presentation_from_review,
+    generate_symposium_presentation,
+    save_presentation_html,
 )
 from mechanotransduction_workbench.ai.synthesis import (
-    LiteratureReviewSection, SynthesisAgent,
+    LiteratureReviewSection,
 )
 from mechanotransduction_workbench.core.integrity import (
-    DirectMatchVectorFilter, IntegrityConfig, build_integrity_index,
-    verify_generated_text, check_citation_coverage,
+    build_integrity_index,
+    check_citation_coverage,
+    verify_generated_text,
 )
 from mechanotransduction_workbench.core.models import (
-    PaperMetadata, CausalChain, Stimulus, Transducer, IntracellularSignal,
-    TranscriptionFactorActivation, CytokineOutput,
-    StimulusType, ChannelType, CellType, TranscriptionFactor, Cytokine, DiseaseContext
+    CausalChain,
+    CellType,
+    ChannelType,
+    Cytokine,
+    CytokineOutput,
+    DiseaseContext,
+    IntracellularSignal,
+    PaperMetadata,
+    Stimulus,
+    StimulusType,
+    TranscriptionFactor,
+    TranscriptionFactorActivation,
+    Transducer,
 )
-from mechanotransduction_workbench.ai.pathway_tracer import (
-    MechanotransductionPathway, PressurePathwayTracer,
-)
-from mechanotransduction_workbench.ai.hif_isolation import (
-    HIFIsolationCalculator, IsolationResult,
-)
-
 
 # ─── Fixtures ────────────────────────────────────────────────────────────────
 
@@ -254,7 +265,6 @@ class TestSlideBuilder:
 
     def test_build_references_slide(self, sample_papers):
         """Test references slide."""
-        config = PresentationConfig()
         slide = SlideBuilder.build_references_slide(
             ["11111111", "22222222"], sample_papers
         )
@@ -695,9 +705,6 @@ class TestCoreTextCompiler:
                 word_count=10,
             ),
         ]
-        additional = {
-            "custom_source_1": "This is some additional source text for integrity checking.",
-        }
         result = await compile_review_with_integrity(
             papers=sample_papers,
             output_path=str(tmp_path / "review.md"),

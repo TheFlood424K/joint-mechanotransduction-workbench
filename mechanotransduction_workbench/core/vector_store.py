@@ -1,15 +1,17 @@
 """Vector search and embeddings for paper similarity and retrieval."""
 
 from __future__ import annotations
-from typing import List, Optional, Dict, Any, Tuple
-from pathlib import Path
+
 import json
-import numpy as np
 import sqlite3
+from pathlib import Path
+from typing import Any
+
+import numpy as np
 from loguru import logger
 
 from mechanotransduction_workbench.core.config import settings
-from mechanotransduction_workbench.core.models import PaperMetadata, CausalChain
+from mechanotransduction_workbench.core.models import CausalChain, PaperMetadata
 
 # Optional sqlite-vec
 try:
@@ -23,7 +25,7 @@ except ImportError:
 class VectorStore:
     """Vector database for paper and chain embeddings using sqlite-vec."""
 
-    def __init__(self, db_path: Optional[str] = None):
+    def __init__(self, db_path: str | None = None):
         self.db_path = db_path or settings.vector_db_path
         self.model = None
         self._model_loaded = False
@@ -131,8 +133,8 @@ class VectorStore:
         self,
         query: str,
         k: int = 10,
-        filter_dict: Optional[Dict[str, Any]] = None
-    ) -> List[Tuple[str, float]]:
+        filter_dict: dict[str, Any] | None = None
+    ) -> list[tuple[str, float]]:
         """Search papers by semantic similarity."""
         query_embedding = self.embed_text(query)
 
@@ -176,7 +178,7 @@ class VectorStore:
         self,
         query: str,
         k: int = 10
-    ) -> List[Tuple[str, float]]:
+    ) -> list[tuple[str, float]]:
         """Search causal chains by semantic similarity."""
         query_embedding = self.embed_text(query)
 
@@ -214,7 +216,7 @@ class VectorStore:
         results = [(row[0], row[1]) for row in cursor.fetchall()]
         return results
 
-    def get_paper_embedding(self, paper_id: str) -> Optional[np.ndarray]:
+    def get_paper_embedding(self, paper_id: str) -> np.ndarray | None:
         """Get paper embedding by ID."""
         cursor = self.conn.execute(
             "SELECT embedding FROM paper_embeddings WHERE paper_id = ?",
@@ -230,7 +232,7 @@ class VectorStore:
             return np.array(json.loads(emb_data), dtype=np.float32)
         return None
 
-    def get_chain_embedding(self, chain_id: str) -> Optional[np.ndarray]:
+    def get_chain_embedding(self, chain_id: str) -> np.ndarray | None:
         """Get chain embedding by ID."""
         cursor = self.conn.execute(
             "SELECT embedding FROM chain_embeddings WHERE chain_id = ?",
@@ -268,7 +270,7 @@ class VectorStore:
 
 
 # Global vector store instance
-_vector_store: Optional[VectorStore] = None
+_vector_store: VectorStore | None = None
 
 
 def get_vector_store() -> VectorStore:

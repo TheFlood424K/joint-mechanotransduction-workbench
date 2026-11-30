@@ -1,14 +1,24 @@
 """Tests for synthesis agent."""
 
 import pytest
+
 from mechanotransduction_workbench.ai.synthesis import (
-    SynthesisAgent, ComparisonTableRow, Contradiction,
-    LiteratureReviewSection
+    SynthesisAgent,
 )
 from mechanotransduction_workbench.core.models import (
-    PaperMetadata, CausalChain, Stimulus, Transducer, IntracellularSignal,
-    TranscriptionFactorActivation, CytokineOutput,
-    StimulusType, ChannelType, CellType, TranscriptionFactor, Cytokine, DiseaseContext
+    CausalChain,
+    CellType,
+    ChannelType,
+    Cytokine,
+    CytokineOutput,
+    DiseaseContext,
+    IntracellularSignal,
+    PaperMetadata,
+    Stimulus,
+    StimulusType,
+    TranscriptionFactor,
+    TranscriptionFactorActivation,
+    Transducer,
 )
 
 

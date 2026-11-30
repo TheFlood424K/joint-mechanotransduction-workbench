@@ -1,22 +1,42 @@
 """Database models and data access layer for the Mechanotransduction Workbench."""
 
 from __future__ import annotations
-from typing import Optional, List, Dict, Any, TYPE_CHECKING
-from sqlalchemy import (
-    create_engine, Column, String, Text, Integer, Float, Boolean,
-    DateTime, ForeignKey, Index, JSON, Enum as SQLEnum, select, func
-)
-from sqlalchemy.orm import declarative_base, relationship, sessionmaker, Session
-from sqlalchemy.dialects.sqlite import JSON as SQLiteJSON
+
 from datetime import datetime
-from uuid import UUID, uuid4
-import json
+from typing import TYPE_CHECKING
+from uuid import UUID
+
+from sqlalchemy import (
+    Boolean,
+    Column,
+    DateTime,
+    Float,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    Text,
+    create_engine,
+)
+from sqlalchemy import Enum as SQLEnum
+from sqlalchemy.dialects.sqlite import JSON as SQLiteJSON
+from sqlalchemy.orm import Session, declarative_base, relationship, sessionmaker
 
 from mechanotransduction_workbench.core.config import settings
 from mechanotransduction_workbench.core.models import (
-    StimulusType, ChannelType, CellType, TranscriptionFactor,
-    Cytokine, DiseaseContext, Stimulus, Transducer, IntracellularSignal,
-    TranscriptionFactorActivation, CytokineOutput, CausalChain, PaperMetadata
+    CausalChain,
+    CellType,
+    ChannelType,
+    Cytokine,
+    CytokineOutput,
+    DiseaseContext,
+    IntracellularSignal,
+    PaperMetadata,
+    Stimulus,
+    StimulusType,
+    TranscriptionFactor,
+    TranscriptionFactorActivation,
+    Transducer,
 )
 
 if TYPE_CHECKING:

@@ -1,35 +1,40 @@
 """CLI for Mechanotransduction Workbench."""
 
 from __future__ import annotations
-from typing import Optional, List
-from pathlib import Path
+
 import asyncio
+from pathlib import Path
+
 import typer
 from rich.console import Console
-from rich.table import Table
-from rich.progress import Progress, SpinnerColumn, TextColumn
 from rich.panel import Panel
-from loguru import logger
+from rich.progress import Progress, SpinnerColumn, TextColumn
+from rich.table import Table
 
-from mechanotransduction_workbench.core.config import settings
-from mechanotransduction_workbench.core.database import (
-    init_db, CausalChainORM, TransducerORM, CytokineOutputORM,
+from mechanotransduction_workbench.ai.orchestration import (
+    DEFAULT_QUERIES,
+    run_full_pipeline,
 )
-from mechanotransduction_workbench.core.models import (
-    PaperMetadata, ChannelType, Cytokine, StimulusType,
-)
+from mechanotransduction_workbench.ai.pdf_ingest import ingest_pdf_directory
 from mechanotransduction_workbench.ai.pubmed_client import PubMedClient
 from mechanotransduction_workbench.ai.semantic_scholar_client import SemanticScholarClient
-from mechanotransduction_workbench.ai.pdf_ingest import ingest_pdf_directory
-from mechanotransduction_workbench.ai.orchestration import (
-    run_full_pipeline, create_literature_pipeline, DEFAULT_QUERIES
-)
 from mechanotransduction_workbench.ai.synthesis import (
-    generate_comparison_table, detect_contradictions,
-    generate_literature_review, export_review_markdown,
-    LiteratureReviewSection
+    detect_contradictions,
+    export_review_markdown,
+    generate_comparison_table,
+    generate_literature_review,
 )
-
+from mechanotransduction_workbench.core.database import (
+    CausalChainORM,
+    CytokineOutputORM,
+    TransducerORM,
+    init_db,
+)
+from mechanotransduction_workbench.core.models import (
+    ChannelType,
+    Cytokine,
+    StimulusType,
+)
 
 app = typer.Typer(
     name="mechano",
@@ -56,7 +61,7 @@ def lit_search(
     query: str = typer.Argument(..., help="Search query"),
     max_results: int = typer.Option(20, "--max", "-m", help="Maximum results"),
     source: str = typer.Option("both", "--source", "-s", help="Source: pubmed, semantic_scholar, both"),
-    output: Optional[Path] = typer.Option(None, "--output", "-o", help="Output JSON file"),
+    output: Path | None = typer.Option(None, "--output", "-o", help="Output JSON file"),
 ):
     """Search PubMed and/or Semantic Scholar."""
 
@@ -139,7 +144,7 @@ def lit_search(
 def lit_import_pdfs(
     pdf_dir: Path = typer.Argument(..., help="Directory containing PDFs"),
     pattern: str = typer.Option("*.pdf", "--pattern", "-p", help="File pattern"),
-    output: Optional[Path] = typer.Option(None, "--output", "-o", help="Output JSON file"),
+    output: Path | None = typer.Option(None, "--output", "-o", help="Output JSON file"),
 ):
     """Import papers from local PDF files."""
 
@@ -148,7 +153,7 @@ def lit_import_pdfs(
         TextColumn("[progress.description]{task.description}"),
         console=console,
     ) as progress:
-        task = progress.add_task("Importing PDFs...", total=None)
+        progress.add_task("Importing PDFs...", total=None)
         results = ingest_pdf_directory(pdf_dir, pattern)
 
     console.print(f"[green]Processed {len(results)} PDFs[/green]")
@@ -166,9 +171,9 @@ app.add_typer(pipeline_app)
 
 @pipeline_app.command("run")
 def pipeline_run(
-    queries: Optional[List[str]] = typer.Option(None, "--query", "-q", help="Search queries (can repeat)"),
+    queries: list[str] | None = typer.Option(None, "--query", "-q", help="Search queries (can repeat)"),
     max_results: int = typer.Option(50, "--max", "-m", help="Max results per query"),
-    pdf_dir: Optional[Path] = typer.Option(None, "--pdf-dir", help="Directory with PDFs to import"),
+    pdf_dir: Path | None = typer.Option(None, "--pdf-dir", help="Directory with PDFs to import"),
     sync: bool = typer.Option(False, "--sync", help="Run synchronously (wait for completion)"),
 ):
     """Run the full literature extraction pipeline."""
@@ -192,7 +197,7 @@ def pipeline_run(
                 TextColumn("[progress.description]{task.description}"),
                 console=console,
             ) as progress:
-                task = progress.add_task("Running pipeline...", total=None)
+                progress.add_task("Running pipeline...", total=None)
                 result = await run_full_pipeline(query_list, max_results, pdf_dir_path)
         else:
             # For background, we'd need a task queue - simplified here
@@ -237,7 +242,7 @@ def db_init():
 @db_app.command("stats")
 def db_stats():
     """Show database statistics."""
-    from mechanotransduction_workbench.core.database import get_db, PaperORM, CausalChainORM
+    from mechanotransduction_workbench.core.database import PaperORM, get_db
 
     db = next(get_db())
     try:
@@ -246,7 +251,7 @@ def db_stats():
 
         # Channel distribution
         from sqlalchemy import func
-        channel_stats = db.query(
+        db.query(
             CausalChainORM.transducers.any().label("has_transducers")
         ).count()
 
@@ -282,15 +287,15 @@ app.add_typer(synth_app)
 
 @synth_app.command("compare")
 def synth_compare(
-    paper_ids: Optional[List[str]] = typer.Option(None, "--id", help="Paper IDs to compare (default: all)"),
-    focus_channels: Optional[List[str]] = typer.Option(None, "--channel", "-c", help="Focus channels"),
-    focus_cytokines: Optional[List[str]] = typer.Option(None, "--cytokine", "-k", help="Focus cytokines"),
-    output: Optional[Path] = typer.Option(None, "--output", "-o", help="Output Markdown file"),
+    paper_ids: list[str] | None = typer.Option(None, "--id", help="Paper IDs to compare (default: all)"),
+    focus_channels: list[str] | None = typer.Option(None, "--channel", "-c", help="Focus channels"),
+    focus_cytokines: list[str] | None = typer.Option(None, "--cytokine", "-k", help="Focus cytokines"),
+    output: Path | None = typer.Option(None, "--output", "-o", help="Output Markdown file"),
 ):
     """Generate comparative table across papers."""
 
     async def _compare():
-        from mechanotransduction_workbench.core.database import get_db, PaperORM, orm_to_paper
+        from mechanotransduction_workbench.core.database import PaperORM, get_db, orm_to_paper
 
         db = next(get_db())
         try:
@@ -324,13 +329,13 @@ def synth_compare(
 
 @synth_app.command("contradictions")
 def synth_contradictions(
-    paper_ids: Optional[List[str]] = typer.Option(None, "--id", help="Paper IDs (default: all)"),
-    output: Optional[Path] = typer.Option(None, "--output", "-o", help="Output JSON file"),
+    paper_ids: list[str] | None = typer.Option(None, "--id", help="Paper IDs (default: all)"),
+    output: Path | None = typer.Option(None, "--output", "-o", help="Output JSON file"),
 ):
     """Detect contradictions across papers."""
 
     async def _contradictions():
-        from mechanotransduction_workbench.core.database import get_db, PaperORM, orm_to_paper
+        from mechanotransduction_workbench.core.database import PaperORM, get_db, orm_to_paper
 
         db = next(get_db())
         try:
@@ -391,15 +396,15 @@ def synth_contradictions(
 
 @synth_app.command("review")
 def synth_review(
-    paper_ids: Optional[List[str]] = typer.Option(None, "--id", help="Paper IDs (default: all)"),
+    paper_ids: list[str] | None = typer.Option(None, "--id", help="Paper IDs (default: all)"),
     topic: str = typer.Option("Mechanosensitive Ion Channels in Rheumatic Conditions", "--topic", "-t", help="Review topic"),
-    sections: Optional[List[str]] = typer.Option(None, "--section", "-s", help="Specific sections to generate"),
-    output: Optional[Path] = typer.Option(None, "--output", "-o", help="Output Markdown file"),
+    sections: list[str] | None = typer.Option(None, "--section", "-s", help="Specific sections to generate"),
+    output: Path | None = typer.Option(None, "--output", "-o", help="Output Markdown file"),
 ):
     """Generate a literature review."""
 
     async def _review():
-        from mechanotransduction_workbench.core.database import get_db, PaperORM, orm_to_paper
+        from mechanotransduction_workbench.core.database import PaperORM, get_db, orm_to_paper
 
         db = next(get_db())
         try:
@@ -423,7 +428,7 @@ def synth_review(
             TextColumn("[progress.description]{task.description}"),
             console=console,
         ) as progress:
-            task = progress.add_task("Generating review sections...", total=None)
+            progress.add_task("Generating review sections...", total=None)
             review_sections = await generate_literature_review(papers, topic, sections)
 
         console.print(f"\n[green]Generated {len(review_sections)} sections[/green]")
@@ -456,18 +461,18 @@ def synth_review(
 # Phase 4: Presentation & Compilation Commands
 @app.command("presentation")
 def presentation(
-    paper_ids: Optional[List[str]] = typer.Option(None, "--id", help="Paper IDs (default: all)"),
+    paper_ids: list[str] | None = typer.Option(None, "--id", help="Paper IDs (default: all)"),
     output: Path = typer.Option("./output/presentation.html", "--output", "-o", help="Output HTML file"),
     title: str = typer.Option("Mechanotransduction Workbench: Pressure-Mediated Joint Pathology", "--title", "-t", help="Presentation title"),
-    authors: Optional[List[str]] = typer.Option(None, "--author", "-a", help="Author names"),
+    authors: list[str] | None = typer.Option(None, "--author", "-a", help="Author names"),
 ):
     """Generate a symposium presentation (Phase 4)."""
 
     async def _presentation():
-        from mechanotransduction_workbench.core.database import get_db, PaperORM, orm_to_paper
         from mechanotransduction_workbench.ai.presentation import (
-            generate_symposium_presentation, PresentationConfig,
+            generate_symposium_presentation,
         )
+        from mechanotransduction_workbench.core.database import PaperORM, get_db, orm_to_paper
 
         db = next(get_db())
         try:
@@ -490,7 +495,7 @@ def presentation(
             TextColumn("[progress.description]{task.description}"),
             console=console,
         ) as progress:
-            task = progress.add_task("Compiling presentation...", total=None)
+            progress.add_task("Compiling presentation...", total=None)
             result = await generate_symposium_presentation(
                 papers=papers,
                 output_path=str(output),
@@ -510,7 +515,7 @@ def presentation(
 
 @app.command("compile")
 def compile_review(
-    paper_ids: Optional[List[str]] = typer.Option(None, "--id", help="Paper IDs (default: all)"),
+    paper_ids: list[str] | None = typer.Option(None, "--id", help="Paper IDs (default: all)"),
     output: Path = typer.Option("./output/main_review.md", "--output", "-o", help="Output Markdown file"),
     topic: str = typer.Option("Mechanosensitive Ion Channels in Rheumatic Conditions", "--topic", "-t", help="Review topic"),
     strict: bool = typer.Option(True, "--strict/--no-strict", help="Strict integrity verification"),
@@ -518,8 +523,8 @@ def compile_review(
     """Compile core text with integrity verification (Phase 4)."""
 
     async def _compile():
-        from mechanotransduction_workbench.core.database import get_db, PaperORM, orm_to_paper
         from mechanotransduction_workbench.ai.compilation import compile_review_with_integrity
+        from mechanotransduction_workbench.core.database import PaperORM, get_db, orm_to_paper
 
         db = next(get_db())
         try:
@@ -543,7 +548,7 @@ def compile_review(
             TextColumn("[progress.description]{task.description}"),
             console=console,
         ) as progress:
-            task = progress.add_task("Compiling text...", total=None)
+            progress.add_task("Compiling text...", total=None)
             result = await compile_review_with_integrity(
                 papers=papers,
                 topic=topic,
@@ -551,7 +556,7 @@ def compile_review(
                 strict=strict,
             )
 
-        console.print(f"\n[green]Compilation complete![/green]")
+        console.print("\n[green]Compilation complete![/green]")
         console.print(f"  Words: {result.word_count}")
         console.print(f"  Sections: {result.section_count}")
         console.print(f"  Integrity: {result.integrity_report.get('status', 'unknown')}")
@@ -572,8 +577,8 @@ def full_report(
     """Generate the complete final report package (Phase 4)."""
 
     async def _report():
-        from mechanotransduction_workbench.core.database import get_db, PaperORM, orm_to_paper
         from mechanotransduction_workbench.ai.compilation import generate_final_report
+        from mechanotransduction_workbench.core.database import PaperORM, get_db, orm_to_paper
 
         db = next(get_db())
         try:
@@ -593,7 +598,7 @@ def full_report(
             TextColumn("[progress.description]{task.description}"),
             console=console,
         ) as progress:
-            task = progress.add_task("Generating report package...", total=None)
+            progress.add_task("Generating report package...", total=None)
             paths = await generate_final_report(
                 papers=papers,
                 output_dir=str(output_dir),
@@ -635,8 +640,8 @@ def search(
 ):
     """Semantic search using vector embeddings."""
 
+    from mechanotransduction_workbench.core.database import PaperORM, get_db
     from mechanotransduction_workbench.core.vector_store import get_vector_store
-    from mechanotransduction_workbench.core.database import get_db, PaperORM, CausalChainORM
 
     vector_store = get_vector_store()
     db = next(get_db())
@@ -704,8 +709,8 @@ def trace_pathway(
     cytokine: str = typer.Argument(..., help="Target cytokine (e.g., IL-6)"),
 ):
     """Trace a causal pathway from stimulus to cytokine."""
-    from mechanotransduction_workbench.core.database import get_db, CausalChainORM
-    from mechanotransduction_workbench.core.models import StimulusType, ChannelType, Cytokine
+    from mechanotransduction_workbench.core.database import get_db
+    from mechanotransduction_workbench.core.models import ChannelType, Cytokine
 
     db = next(get_db())
     try:
@@ -819,12 +824,14 @@ def honors_prisma_flow(
 def honors_geo_cytokines(
     matrix: Path = typer.Argument(..., help="GEO series matrix file (.txt or .txt.gz)"),
     annot: Path = typer.Argument(..., help="GEO platform annotation file (.annot or .annot.gz)"),
-    genes: List[str] = typer.Option(["IL1B", "IL6", "TNF"], "--gene", "-g", help="Genes to summarise (can repeat)"),
-    output: Optional[Path] = typer.Option(None, "--output", "-o", help="Also write the table to this CSV file"),
+    genes: list[str] = typer.Option(["IL1B", "IL6", "TNF"], "--gene", "-g", help="Genes to summarise (can repeat)"),
+    output: Path | None = typer.Option(None, "--output", "-o", help="Also write the table to this CSV file"),
 ):
     """Print the per-group cytokine expression table for a GEO dataset."""
     from mechanotransduction_workbench.honors.geo import (
-        cytokine_table, table_to_csv, table_to_markdown,
+        cytokine_table,
+        table_to_csv,
+        table_to_markdown,
     )
 
     df = cytokine_table(matrix, annot, genes=genes)
@@ -839,7 +846,7 @@ def honors_geo_cytokines(
 
 @honors_app.command("pathway-string")
 def honors_pathway_string(
-    genes: List[str] = typer.Argument(..., help="Gene symbols, e.g. IL1B IL6 TNF NFKB1"),
+    genes: list[str] = typer.Argument(..., help="Gene symbols, e.g. IL1B IL6 TNF NFKB1"),
 ):
     """Fetch the STRING interaction network for a gene list."""
     from mechanotransduction_workbench.honors.pathways import string_network
@@ -866,7 +873,7 @@ def honors_pathway_string(
 
 @honors_app.command("pathway-enrichr")
 def honors_pathway_enrichr(
-    genes: List[str] = typer.Argument(..., help="Gene symbols, e.g. IL1B IL6 TNF NFKB1"),
+    genes: list[str] = typer.Argument(..., help="Gene symbols, e.g. IL1B IL6 TNF NFKB1"),
     library: str = typer.Option("KEGG_2021_Human", "--library", "-l", help="Enrichr gene-set library"),
     top: int = typer.Option(10, "--top", "-n", help="Number of top terms to show"),
 ):

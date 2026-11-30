@@ -1,11 +1,22 @@
 """Tests for core biomedical models."""
 
+
 import pytest
-from uuid import uuid4
+
 from mechanotransduction_workbench.core.models import (
-    StimulusType, ChannelType, CellType, TranscriptionFactor,
-    Cytokine, DiseaseContext, Stimulus, Transducer, IntracellularSignal,
-    TranscriptionFactorActivation, CytokineOutput, CausalChain, PaperMetadata
+    CausalChain,
+    CellType,
+    ChannelType,
+    Cytokine,
+    CytokineOutput,
+    DiseaseContext,
+    IntracellularSignal,
+    PaperMetadata,
+    Stimulus,
+    StimulusType,
+    TranscriptionFactor,
+    TranscriptionFactorActivation,
+    Transducer,
 )
 
 

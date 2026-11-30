@@ -1,10 +1,15 @@
 """Routes package for Mechanotransduction Workbench."""
 
-from mechanotransduction_workbench.interface.routes import papers, extraction, analysis, visualization
+from mechanotransduction_workbench.interface.routes import (
+    analysis,
+    extraction,
+    papers,
+    visualization,
+)
 
 __all__ = [
-    "papers",
-    "extraction",
     "analysis",
+    "extraction",
+    "papers",
     "visualization",
 ]

@@ -7,8 +7,6 @@ argument, and words of the paper are the author's own.
 
 from __future__ import annotations
 
-from typing import Optional
-
 
 def paper_scaffold() -> dict:
     """Return the paper outline as structured data.
@@ -116,7 +114,7 @@ def paper_scaffold() -> dict:
     }
 
 
-def scaffold_markdown(scaffold: Optional[dict] = None) -> str:
+def scaffold_markdown(scaffold: dict | None = None) -> str:
     """Render the scaffold as markdown (outline only, no drafted prose)."""
     scaffold = scaffold or paper_scaffold()
     lines = [f"# {scaffold['title']}", "", f"Format: {scaffold['format']}  ", f"Body word target: ~{scaffold['total_body_words']} words", ""]

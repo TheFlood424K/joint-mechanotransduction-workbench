@@ -12,7 +12,7 @@ import json
 from collections import Counter
 from datetime import date
 from pathlib import Path
-from typing import Literal, Optional
+from typing import Literal
 
 from loguru import logger
 from pydantic import BaseModel, Field
@@ -30,7 +30,7 @@ class SearchRecord(BaseModel):
     database: str = Field(..., description="Database searched, e.g. PubMed or Scopus")
     query: str = Field(..., description="Search string exactly as run")
     date_run: date = Field(..., description="Date the search was run")
-    hits: Optional[int] = Field(None, description="Records returned; null if not yet run")
+    hits: int | None = Field(None, description="Records returned; null if not yet run")
     label: str = Field("", description="Short human label for the search")
 
 
@@ -41,7 +41,7 @@ class ScreeningRecord(BaseModel):
     title: str = ""
     screening_decision: ScreeningDecision = "undecided"
     fulltext_decision: FullTextDecision = "not_assessed"
-    exclusion_reason: Optional[str] = None
+    exclusion_reason: str | None = None
 
 
 class PrismaStore:

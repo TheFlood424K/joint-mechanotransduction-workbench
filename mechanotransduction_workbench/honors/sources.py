@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
-from typing import Literal, Optional
+from typing import Literal
 
 from loguru import logger
 from pydantic import BaseModel, Field
@@ -31,9 +31,9 @@ class Source(BaseModel):
     year: int
     title: str
     venue: str = Field("", description="Journal, database, or publisher")
-    doi: Optional[str] = None
-    pmid: Optional[str] = None
-    url: Optional[str] = None
+    doi: str | None = None
+    pmid: str | None = None
+    url: str | None = None
     peer_reviewed: bool = False
     source_type: SourceType = "journal article"
 

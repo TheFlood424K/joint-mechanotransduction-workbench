@@ -1,11 +1,13 @@
 """Semantic Scholar API client for literature retrieval."""
 
 from __future__ import annotations
-from typing import List, Optional, Dict, Any
+
 from datetime import datetime
+from typing import Any
+
 import httpx
-from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
 from loguru import logger
+from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential
 
 from mechanotransduction_workbench.core.config import settings
 from mechanotransduction_workbench.core.models import PaperMetadata
@@ -16,7 +18,7 @@ class SemanticScholarClient:
 
     BASE_URL = "https://api.semanticscholar.org/graph/v1"
 
-    def __init__(self, api_key: Optional[str] = None):
+    def __init__(self, api_key: str | None = None):
         self.api_key = api_key or settings.semantic_scholar_api_key
         self.rate_limit = settings.semantic_scholar_rate_limit
         self._last_request_time = 0.0
@@ -49,10 +51,10 @@ class SemanticScholarClient:
         query: str,
         max_results: int = 100,
         offset: int = 0,
-        fields: Optional[List[str]] = None,
-        year_from: Optional[int] = None,
-        year_to: Optional[int] = None,
-    ) -> List[PaperMetadata]:
+        fields: list[str] | None = None,
+        year_from: int | None = None,
+        year_to: int | None = None,
+    ) -> list[PaperMetadata]:
         """Search Semantic Scholar and return PaperMetadata objects."""
         await self._rate_limit()
 
@@ -95,7 +97,7 @@ class SemanticScholarClient:
         wait=wait_exponential(multiplier=1, min=2, max=10),
         retry=retry_if_exception_type((httpx.RequestError, httpx.HTTPStatusError))
     )
-    async def get_paper(self, paper_id: str, fields: Optional[List[str]] = None) -> Optional[PaperMetadata]:
+    async def get_paper(self, paper_id: str, fields: list[str] | None = None) -> PaperMetadata | None:
         """Get a single paper by Semantic Scholar ID."""
         await self._rate_limit()
 
@@ -115,7 +117,7 @@ class SemanticScholarClient:
 
         return self._parse_paper(response.json())
 
-    def _parse_paper(self, data: Dict[str, Any]) -> Optional[PaperMetadata]:
+    def _parse_paper(self, data: dict[str, Any]) -> PaperMetadata | None:
         """Parse Semantic Scholar paper data."""
         try:
             # Authors
@@ -158,7 +160,7 @@ class SemanticScholarClient:
             logger.warning(f"Failed to parse Semantic Scholar paper: {e}")
             return None
 
-    async def get_citations(self, paper_id: str, max_results: int = 100) -> List[PaperMetadata]:
+    async def get_citations(self, paper_id: str, max_results: int = 100) -> list[PaperMetadata]:
         """Get papers that cite the given paper."""
         await self._rate_limit()
 
@@ -181,7 +183,7 @@ class SemanticScholarClient:
 
         return papers
 
-    async def get_references(self, paper_id: str, max_results: int = 100) -> List[PaperMetadata]:
+    async def get_references(self, paper_id: str, max_results: int = 100) -> list[PaperMetadata]:
         """Get papers referenced by the given paper."""
         await self._rate_limit()
 

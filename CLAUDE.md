@@ -278,3 +278,15 @@ New package `mechanotransduction_workbench/honors/` producing the BIOL-240 honor
 - `checklist.py` — Pure `contract_checklist(state)` evaluation of the contract requirements.
 
 CLI: `mechano honors` sub-app (`prisma-seed`, `prisma-flow`, `geo-cytokines`, `pathway-string`, `pathway-enrichr`, `sources-stats`, `scaffold`, `checklist`). Tests: `tests/test_honors.py` (offline; httpx mocked).
+
+---
+
+## LLM providers
+
+The LLM backend is selected with the `LLM_PROVIDER` environment variable, resolved by `Settings.active_llm()` in `core/config.py`:
+
+- `local` (default, unchanged behavior) — the OpenAI-compatible endpoint at `LLM_BASE_URL` (local Qwen), no API key.
+- `mcc` — the MyClaudeCode (MCC) local proxy at `MCC_BASE_URL` (default `http://127.0.0.1:8082/v1`). Set `MCC_API_KEY` to the proxy token from the MCC Admin UI (sent as `Authorization: Bearer <token>`) and optionally `MCC_MODEL` (falls back to `LLM_MODEL` when unset).
+- `ollama` — Ollama at `OLLAMA_BASE_URL` (the `/v1` OpenAI-compatible path is appended) with `OLLAMA_MODEL`.
+
+`LocalQwenClient` (`ai/extraction.py`) takes its default base URL, model, and API key from `active_llm()`; the `/model/config` API reports and updates the active provider's settings at runtime. Tests: `tests/test_llm_provider.py` (offline; httpx mocked).

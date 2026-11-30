@@ -1,10 +1,24 @@
 """Tests for vector store and embeddings."""
 
-import pytest
 import numpy as np
-from mechanotransduction_workbench.core.vector_store import VectorStore, get_vector_store
-from mechanotransduction_workbench.core.models import PaperMetadata, CausalChain, Stimulus, Transducer, IntracellularSignal, TranscriptionFactorActivation, CytokineOutput
-from mechanotransduction_workbench.core.models import StimulusType, ChannelType, CellType, TranscriptionFactor, Cytokine, DiseaseContext
+import pytest
+
+from mechanotransduction_workbench.core.models import (
+    CausalChain,
+    CellType,
+    ChannelType,
+    Cytokine,
+    CytokineOutput,
+    DiseaseContext,
+    IntracellularSignal,
+    PaperMetadata,
+    Stimulus,
+    StimulusType,
+    TranscriptionFactor,
+    TranscriptionFactorActivation,
+    Transducer,
+)
+from mechanotransduction_workbench.core.vector_store import VectorStore
 
 
 @pytest.fixture

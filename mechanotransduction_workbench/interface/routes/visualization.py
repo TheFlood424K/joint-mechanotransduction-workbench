@@ -1,16 +1,22 @@
 """Visualization API routes for charts and pathway diagrams."""
 
 from __future__ import annotations
-from typing import List, Optional, Dict, Any
-from fastapi import APIRouter, HTTPException, Query, Depends
-from pydantic import BaseModel, Field
-from sqlalchemy.orm import Session
-from sqlalchemy import func
-from collections import defaultdict
-import logging
 
-from mechanotransduction_workbench.core.database import get_db, CausalChainORM, TransducerORM, TranscriptionFactorORM, CytokineOutputORM
-from mechanotransduction_workbench.core.models import ChannelType, TranscriptionFactor, Cytokine, StimulusType, CellType, DiseaseContext
+import logging
+from collections import defaultdict
+from typing import Any
+
+from fastapi import APIRouter, Depends, Query
+from pydantic import BaseModel
+from sqlalchemy import func
+from sqlalchemy.orm import Session
+
+from mechanotransduction_workbench.core.database import (
+    CausalChainORM,
+    CytokineOutputORM,
+    TransducerORM,
+    get_db,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -20,33 +26,33 @@ router = APIRouter()
 class ChartDataPoint(BaseModel):
     x: Any
     y: Any
-    label: Optional[str] = None
-    color: Optional[str] = None
+    label: str | None = None
+    color: str | None = None
 
 
 class ChartDataset(BaseModel):
     label: str
-    data: List[ChartDataPoint]
-    backgroundColor: Optional[str] = None
-    borderColor: Optional[str] = None
+    data: list[ChartDataPoint]
+    backgroundColor: str | None = None
+    borderColor: str | None = None
 
 
 class ChartResponse(BaseModel):
     type: str  # bar, line, scatter, heatmap, sankey
     title: str
-    datasets: List[ChartDataset]
-    options: Dict[str, Any] = {}
+    datasets: list[ChartDataset]
+    options: dict[str, Any] = {}
 
 
 class SankeyData(BaseModel):
-    nodes: List[Dict[str, Any]]
-    links: List[Dict[str, Any]]
+    nodes: list[dict[str, Any]]
+    links: list[dict[str, Any]]
 
 
 @router.get("/channel-expression-bar", response_model=ChartResponse)
 async def channel_expression_bar(
-    disease_context: Optional[str] = None,
-    cell_type: Optional[str] = None,
+    disease_context: str | None = None,
+    cell_type: str | None = None,
     db: Session = Depends(get_db)
 ):
     """Bar chart of channel expression across conditions."""
@@ -120,8 +126,8 @@ async def channel_expression_bar(
 
 @router.get("/cytokine-heatmap", response_model=ChartResponse)
 async def cytokine_heatmap(
-    channel: Optional[str] = None,
-    cell_type: Optional[str] = None,
+    channel: str | None = None,
+    cell_type: str | None = None,
     db: Session = Depends(get_db)
 ):
     """Heatmap of cytokine fold changes by disease context."""
@@ -192,7 +198,7 @@ async def cytokine_heatmap(
 @router.get("/stimulus-response-scatter", response_model=ChartResponse)
 async def stimulus_response_scatter(
     channel: str,
-    cytokine: Optional[str] = None,
+    cytokine: str | None = None,
     db: Session = Depends(get_db)
 ):
     """Scatter plot of stimulus magnitude vs cytokine response."""
@@ -265,9 +271,9 @@ async def stimulus_response_scatter(
 
 @router.get("/pathway-sankey", response_model=SankeyData)
 async def pathway_sankey(
-    channel: Optional[str] = None,
-    cell_type: Optional[str] = None,
-    disease_context: Optional[str] = None,
+    channel: str | None = None,
+    cell_type: str | None = None,
+    disease_context: str | None = None,
     db: Session = Depends(get_db)
 ):
     """Sankey diagram data for pathway flows."""
@@ -338,8 +344,8 @@ async def pathway_sankey(
 @router.get("/time-course", response_model=ChartResponse)
 async def time_course(
     cytokine: str,
-    channel: Optional[str] = None,
-    cell_type: Optional[str] = None,
+    channel: str | None = None,
+    cell_type: str | None = None,
     db: Session = Depends(get_db)
 ):
     """Time course of cytokine expression."""
@@ -409,7 +415,7 @@ async def differential_bar(
     channel: str,
     condition_a: str = "healthy",
     condition_b: str = "osteoarthritis",
-    cell_type: Optional[str] = None,
+    cell_type: str | None = None,
     db: Session = Depends(get_db)
 ):
     """Bar chart comparing expression between two conditions."""
@@ -461,11 +467,11 @@ async def differential_bar(
     )
 
 
-@router.get("/network-cytoscape", response_model=Dict[str, Any])
+@router.get("/network-cytoscape", response_model=dict[str, Any])
 async def network_cytoscape(
-    channel: Optional[str] = None,
-    cell_type: Optional[str] = None,
-    disease_context: Optional[str] = None,
+    channel: str | None = None,
+    cell_type: str | None = None,
+    disease_context: str | None = None,
     db: Session = Depends(get_db)
 ):
     """Cytoscape.js compatible network data."""
@@ -484,14 +490,6 @@ async def network_cytoscape(
     edges = []
     node_ids = set()
     edge_counts = defaultdict(int)
-
-    type_colors = {
-        "stimulus": "#06b6d4",
-        "channel": "#f59e0b",
-        "signal": "#22c55e",
-        "transcription_factor": "#a855f7",
-        "cytokine": "#ef4444",
-    }
 
     for chain in chains:
         # Stimulus
@@ -576,8 +574,9 @@ async def network_cytoscape(
 @router.get("/summary-cards")
 async def summary_cards(db: Session = Depends(get_db)):
     """Summary statistics for dashboard cards."""
-    from mechanotransduction_workbench.core.database import PaperORM
     from sqlalchemy import func
+
+    from mechanotransduction_workbench.core.database import PaperORM
 
     total_papers = db.query(func.count(PaperORM.id)).scalar()
     total_chains = db.query(func.count(CausalChainORM.id)).scalar()
@@ -629,38 +628,37 @@ class FoldChangeDataPoint(BaseModel):
     cell_type: str
     disease_context: str
     fold_change: float
-    p_value: Optional[float] = None
-    sample_size: Optional[str] = None
-    timepoint_hours: Optional[float] = None
-    measurement_type: Optional[str] = None
+    p_value: float | None = None
+    sample_size: str | None = None
+    timepoint_hours: float | None = None
+    measurement_type: str | None = None
 
 
 class DifferentialExpressionSummary(BaseModel):
     """Summary of differential expression for a channel between healthy and inflamed."""
     channel: str
-    healthy_stats: Dict[str, Any]
-    inflamed_stats: Dict[str, Any]
-    fold_change_ratio: Optional[float]  # inflamed / healthy
+    healthy_stats: dict[str, Any]
+    inflamed_stats: dict[str, Any]
+    fold_change_ratio: float | None  # inflamed / healthy
     significant: bool
-    p_value: Optional[float] = None
+    p_value: float | None = None
 
 
-@router.get("/differential-expression-comprehensive", response_model=Dict[str, Any])
+@router.get("/differential-expression-comprehensive", response_model=dict[str, Any])
 async def differential_expression_comprehensive(
-    cell_type: Optional[str] = None,
+    cell_type: str | None = None,
     db: Session = Depends(get_db)
 ):
     """Comprehensive differential expression analysis for PIEZO1, PIEZO2, TRPV4.
-    
+
     Compares healthy vs inflamed (osteoarthritis/rheumatoid_arthritis/inflamed) conditions
     across all three target channels. Returns fold change ratios and significance.
     """
-    from mechanotransduction_workbench.core.database import CytokineOutputORM
     import numpy as np
     from scipy import stats as scipy_stats
 
     results = {}
-    
+
     for channel in TARGET_CHANNELS:
         # Get cytokine outputs for this channel in healthy conditions
         healthy_chains = db.query(CausalChainORM).join(TransducerORM).filter(
@@ -669,7 +667,7 @@ async def differential_expression_comprehensive(
         )
         if cell_type:
             healthy_chains = healthy_chains.filter(CausalChainORM.cell_type == cell_type)
-        
+
         # Get cytokine outputs for this channel in inflamed conditions
         inflamed_chains = db.query(CausalChainORM).join(TransducerORM).filter(
             TransducerORM.channel == channel,
@@ -681,12 +679,12 @@ async def differential_expression_comprehensive(
         # Collect fold changes from cytokine outputs
         healthy_fcs = []
         inflamed_fcs = []
-        
+
         for chain in healthy_chains.all():
             for cyt in chain.cytokine_outputs:
                 if cyt.fold_change is not None:
                     healthy_fcs.append(cyt.fold_change)
-        
+
         for chain in inflamed_chains.all():
             for cyt in chain.cytokine_outputs:
                 if cyt.fold_change is not None:
@@ -695,11 +693,11 @@ async def differential_expression_comprehensive(
         # Calculate statistics
         healthy_mean = np.mean(healthy_fcs) if healthy_fcs else 0
         inflamed_mean = np.mean(inflamed_fcs) if inflamed_fcs else 0
-        
+
         fold_change_ratio = None
         p_value = None
         significant = False
-        
+
         if healthy_fcs and inflamed_fcs:
             fold_change_ratio = inflamed_mean / healthy_mean if healthy_mean != 0 else None
             # t-test for significance
@@ -707,7 +705,11 @@ async def differential_expression_comprehensive(
                 t_stat, p_value = scipy_stats.ttest_ind(healthy_fcs, inflamed_fcs)
                 significant = p_value < 0.05
             except Exception:
-                pass
+                logger.debug(
+                    "Significance t-test failed for channel %s",
+                    channel,
+                    exc_info=True,
+                )
 
         results[channel] = DifferentialExpressionSummary(
             channel=channel,
@@ -740,18 +742,17 @@ async def differential_expression_comprehensive(
 
 @router.get("/differential-expression-boxplot", response_model=ChartResponse)
 async def differential_expression_boxplot(
-    channels: Optional[str] = Query(None, description="Comma-separated channels (default: PIEZO1,PIEZO2,TRPV4)"),
-    cell_type: Optional[str] = None,
+    channels: str | None = Query(None, description="Comma-separated channels (default: PIEZO1,PIEZO2,TRPV4)"),
+    cell_type: str | None = None,
     db: Session = Depends(get_db)
 ):
     """Box plot data for fold change distributions: healthy vs inflamed."""
-    from mechanotransduction_workbench.core.database import CytokineOutputORM
-    
+
     channel_list = channels.split(",") if channels else TARGET_CHANNELS
-    
+
     all_data = []
     colors = {"healthy": "#22c55e", "inflamed": "#ef4444"}
-    
+
     for channel in channel_list:
         # Healthy
         healthy_chains = db.query(CausalChainORM).join(TransducerORM).filter(
@@ -760,13 +761,13 @@ async def differential_expression_boxplot(
         )
         if cell_type:
             healthy_chains = healthy_chains.filter(CausalChainORM.cell_type == cell_type)
-        
+
         healthy_fcs = []
         for chain in healthy_chains.all():
             for cyt in chain.cytokine_outputs:
                 if cyt.fold_change is not None:
                     healthy_fcs.append(cyt.fold_change)
-        
+
         # Inflamed
         inflamed_chains = db.query(CausalChainORM).join(TransducerORM).filter(
             TransducerORM.channel == channel,
@@ -774,17 +775,17 @@ async def differential_expression_boxplot(
         )
         if cell_type:
             inflamed_chains = inflamed_chains.filter(CausalChainORM.cell_type == cell_type)
-        
+
         inflamed_fcs = []
         for chain in inflamed_chains.all():
             for cyt in chain.cytokine_outputs:
                 if cyt.fold_change is not None:
                     inflamed_fcs.append(cyt.fold_change)
-        
+
         # Add as box plot data points
         for fc in healthy_fcs:
             all_data.append(ChartDataPoint(
-                x=channel, y=fc, 
+                x=channel, y=fc,
                 label=f"{channel} healthy: {fc:.2f}x",
                 color=colors["healthy"]
             ))
@@ -828,37 +829,36 @@ async def differential_expression_boxplot(
 @router.get("/expression-profile-radar", response_model=ChartResponse)
 async def expression_profile_radar(
     channel: str,
-    cell_type: Optional[str] = None,
+    cell_type: str | None = None,
     db: Session = Depends(get_db)
 ):
     """Radar chart showing expression profile across conditions for a channel."""
-    from mechanotransduction_workbench.core.database import CytokineOutputORM
     import numpy as np
-    
+
     # Get all unique cytokines for this channel
     chains = db.query(CausalChainORM).join(TransducerORM).filter(
         TransducerORM.channel == channel
     )
     if cell_type:
         chains = chains.filter(CausalChainORM.cell_type == cell_type)
-    
+
     chains = chains.all()
-    
+
     # Collect cytokines and their average fold changes per condition
     condition_cytokines = defaultdict(lambda: defaultdict(list))
-    
+
     for chain in chains:
         condition = chain.disease_context.value if chain.disease_context else "unknown"
         for cyt in chain.cytokine_outputs:
             if cyt.fold_change is not None:
                 condition_cytokines[condition][cyt.cytokine.value if cyt.cytokine else "UNKNOWN"].append(cyt.fold_change)
-    
+
     # Get all unique cytokines
     all_cytokines = set()
     for cond_data in condition_cytokines.values():
         all_cytokines.update(cond_data.keys())
     all_cytokines = sorted(all_cytokines)
-    
+
     if not all_cytokines:
         # Return empty chart
         return ChartResponse(
@@ -867,11 +867,11 @@ async def expression_profile_radar(
             datasets=[],
             options={}
         )
-    
+
     # Build datasets per condition
     datasets = []
     colors = ["#06b6d4", "#f59e0b", "#ef4444", "#22c55e", "#a855f7", "#ec4899"]
-    
+
     for i, (condition, cyto_data) in enumerate(condition_cytokines.items()):
         if condition in HEALTHY_CONDITIONS + INFLAMED_CONDITIONS:
             data = []
@@ -879,14 +879,14 @@ async def expression_profile_radar(
                 fcs = cyto_data.get(cyto, [])
                 mean_fc = np.mean(fcs) if fcs else 0
                 data.append(ChartDataPoint(x=cyto, y=mean_fc, label=f"{condition}: {cyto} {mean_fc:.2f}x"))
-            
+
             datasets.append(ChartDataset(
                 label=condition,
                 data=data,
                 backgroundColor=colors[i % len(colors)] + "40",  # 25% opacity
                 borderColor=colors[i % len(colors)],
             ))
-    
+
     return ChartResponse(
         type="radar",
         title=f"Cytokine Expression Profile: {channel}",

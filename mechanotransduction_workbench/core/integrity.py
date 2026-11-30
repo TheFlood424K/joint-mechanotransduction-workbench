@@ -1,13 +1,15 @@
 """Academic integrity verification layer for generated content."""
 
 from __future__ import annotations
-from typing import List, Dict, Any, Optional, Set, Tuple
-from dataclasses import dataclass, field, asdict
+
+import hashlib
+import json
+import re
+from dataclasses import asdict, dataclass, field
 from datetime import datetime
 from pathlib import Path
-import json
-import hashlib
-import re
+from typing import Any
+
 from loguru import logger
 
 
@@ -18,9 +20,9 @@ class AcademicIntegrityViolation(Exception):
         self,
         message: str,
         violation_type: str,
-        matched_source: Optional[str] = None,
-        matched_text: Optional[str] = None,
-        location: Optional[int] = None,
+        matched_source: str | None = None,
+        matched_text: str | None = None,
+        location: int | None = None,
     ):
         super().__init__(message)
         self.violation_type = violation_type
@@ -37,17 +39,17 @@ class VerificationLogEntry:
     outline_hash: str = ""
     generated_text_hash: str = ""
     status: str = "pending"  # pending, passed, failed
-    violation_type: Optional[str] = None
-    matched_source_ids: List[str] = field(default_factory=list)
-    details: Dict[str, Any] = field(default_factory=dict)
+    violation_type: str | None = None
+    matched_source_ids: list[str] = field(default_factory=list)
+    details: dict[str, Any] = field(default_factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         data = asdict(self)
         data["timestamp"] = self.timestamp.isoformat()
         return data
 
     @classmethod
-    def from_dict(cls, data: Dict[str, Any]) -> "VerificationLogEntry":
+    def from_dict(cls, data: dict[str, Any]) -> VerificationLogEntry:
         data = data.copy()
         data["timestamp"] = datetime.fromisoformat(data["timestamp"])
         return cls(**data)
@@ -82,13 +84,13 @@ class DirectMatchVectorFilter:
     comparison against source corpus.
     """
 
-    def __init__(self, config: Optional[IntegrityConfig] = None):
+    def __init__(self, config: IntegrityConfig | None = None):
         self.config = config or IntegrityConfig()
-        self.source_hashes: Dict[str, Set[str]] = {}  # source_id -> set of window hashes
-        self.source_texts: Dict[str, str] = {}  # source_id -> full text
+        self.source_hashes: dict[str, set[str]] = {}  # source_id -> set of window hashes
+        self.source_texts: dict[str, str] = {}  # source_id -> full text
         self._initialized = False
 
-    def _normalize_text(self, text: str) -> List[str]:
+    def _normalize_text(self, text: str) -> list[str]:
         """Normalize text into word tokens."""
         # Lowercase, remove extra whitespace, keep alphanumeric and basic punctuation
         text = re.sub(r'\s+', ' ', text.lower().strip())
@@ -96,7 +98,7 @@ class DirectMatchVectorFilter:
         words = re.findall(r'\b\w+\b', text)
         return words
 
-    def _window_hashes(self, words: List[str], window_size: int = None) -> List[str]:
+    def _window_hashes(self, words: list[str], window_size: int = None) -> list[str]:
         """Generate hashes for all sliding windows of given size."""
         window_size = window_size or self.config.window_size
         hashes = []
@@ -117,12 +119,12 @@ class DirectMatchVectorFilter:
         self._initialized = True
         logger.debug(f"Added source {source_id} with {len(hashes)} window hashes")
 
-    def add_sources(self, sources: Dict[str, str]):
+    def add_sources(self, sources: dict[str, str]):
         """Add multiple sources at once."""
         for source_id, text in sources.items():
             self.add_source(source_id, text)
 
-    def check_text(self, text: str, source_ids: Optional[List[str]] = None) -> List[Tuple[str, str, int]]:
+    def check_text(self, text: str, source_ids: list[str] | None = None) -> list[tuple[str, str, int]]:
         """
         Check text against sources for direct matches.
 
@@ -152,7 +154,7 @@ class DirectMatchVectorFilter:
                     # Verify actual text match (handle hash collisions)
                     # Find position in source
                     try:
-                        source_pos = " ".join(source_words).index(window)
+                        " ".join(source_words).index(window)
                         matched_text = window
                     except ValueError:
                         # Hash collision, skip
@@ -166,7 +168,7 @@ class DirectMatchVectorFilter:
     def verify(
         self,
         text: str,
-        source_ids: Optional[List[str]] = None,
+        source_ids: list[str] | None = None,
         raise_on_violation: bool = None
     ) -> bool:
         """
@@ -179,7 +181,7 @@ class DirectMatchVectorFilter:
 
         if matches:
             # Group matches by source
-            by_source: Dict[str, List[Tuple[str, int]]] = {}
+            by_source: dict[str, list[tuple[str, int]]] = {}
             for source_id, matched_text, pos in matches:
                 if source_id not in by_source:
                     by_source[source_id] = []
@@ -216,7 +218,7 @@ class DirectMatchVectorFilter:
 class VerificationLogger:
     """Append-only JSONL logger for verification events."""
 
-    def __init__(self, config: Optional[IntegrityConfig] = None):
+    def __init__(self, config: IntegrityConfig | None = None):
         self.config = config or IntegrityConfig()
         self.config.log_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -231,7 +233,7 @@ class VerificationLogger:
     def _maybe_rotate(self):
         """Rotate log if it exceeds max entries."""
         try:
-            with open(self.config.log_path, "r", encoding="utf-8") as f:
+            with open(self.config.log_path, encoding="utf-8") as f:
                 lines = f.readlines()
 
             if len(lines) > self.config.max_log_entries:
@@ -242,11 +244,11 @@ class VerificationLogger:
         except Exception as e:
             logger.warning(f"Log rotation failed: {e}")
 
-    def get_recent(self, limit: int = 100) -> List[VerificationLogEntry]:
+    def get_recent(self, limit: int = 100) -> list[VerificationLogEntry]:
         """Get recent log entries."""
         entries = []
         try:
-            with open(self.config.log_path, "r", encoding="utf-8") as f:
+            with open(self.config.log_path, encoding="utf-8") as f:
                 for line in f:
                     if line.strip():
                         entries.append(VerificationLogEntry.from_dict(json.loads(line)))
@@ -255,7 +257,7 @@ class VerificationLogger:
 
         return entries[-limit:]
 
-    def get_stats(self) -> Dict[str, Any]:
+    def get_stats(self) -> dict[str, Any]:
         """Get log statistics."""
         entries = self.get_recent(self.config.max_log_entries)
         return {
@@ -268,9 +270,9 @@ class VerificationLogger:
 
 
 # Global instances
-_integrity_filter: Optional[DirectMatchVectorFilter] = None
-_verification_logger: Optional[VerificationLogger] = None
-_default_config: Optional[IntegrityConfig] = None
+_integrity_filter: DirectMatchVectorFilter | None = None
+_verification_logger: VerificationLogger | None = None
+_default_config: IntegrityConfig | None = None
 
 
 def get_integrity_config() -> IntegrityConfig:
@@ -298,8 +300,8 @@ def get_verification_logger() -> VerificationLogger:
 
 
 def build_integrity_index(
-    papers: List["PaperMetadata"],
-    filter_instance: Optional[DirectMatchVectorFilter] = None
+    papers: list[PaperMetadata],
+    filter_instance: DirectMatchVectorFilter | None = None
 ) -> DirectMatchVectorFilter:
     """
     Build integrity index from paper corpus.
@@ -329,10 +331,10 @@ def verify_generated_text(
     text: str,
     prompt: str = "",
     outline: str = "",
-    source_ids: Optional[List[str]] = None,
-    filter_instance: Optional[DirectMatchVectorFilter] = None,
-    logger_instance: Optional[VerificationLogger] = None,
-    config: Optional[IntegrityConfig] = None,
+    source_ids: list[str] | None = None,
+    filter_instance: DirectMatchVectorFilter | None = None,
+    logger_instance: VerificationLogger | None = None,
+    config: IntegrityConfig | None = None,
 ) -> VerificationLogEntry:
     """
     Verify generated text against source corpus and log result.
@@ -394,9 +396,9 @@ def verify_generated_text(
 
 def check_citation_coverage(
     text: str,
-    required_citations: List[str],
+    required_citations: list[str],
     citation_format: str = None
-) -> Tuple[bool, List[str]]:
+) -> tuple[bool, list[str]]:
     """
     Check that all required citations appear in the generated text.
 

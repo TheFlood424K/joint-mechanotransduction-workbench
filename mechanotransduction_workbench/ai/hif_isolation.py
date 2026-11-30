@@ -7,21 +7,17 @@ that isolates mechanical pressure transduction from HIF-1α-mediated effects.
 """
 
 from __future__ import annotations
-from typing import List, Dict, Any, Optional, Tuple, Set
+
+import math
 from dataclasses import dataclass, field
 from enum import Enum
-import math
-from loguru import logger
+from typing import Any
 
 from mechanotransduction_workbench.core.models import (
-    CausalChain, StimulusType, ChannelType, TranscriptionFactor, Cytokine,
-    DiseaseContext, CellType,
+    CausalChain,
+    StimulusType,
+    TranscriptionFactor,
 )
-from mechanotransduction_workbench.ai.pathway_tracer import (
-    MechanotransductionPathway, PressurePathwayTracer, TraceResult,
-    PRESSURE_PATHWAY_TARGETS, PRESSURE_CYTOKINE_TARGETS,
-)
-
 
 # ─── Isolation model definition ───────────────────────────────────────────────
 
@@ -41,7 +37,7 @@ class RegulationComponent:
     type: RegulationType
     weight: float  # 0-1, how strongly this component drives the output
     hif_independence: float  # 0-1, how independent from HIF (1 = fully mechanical)
-    references: List[str] = field(default_factory=list)
+    references: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -54,12 +50,12 @@ class IsolationResult:
     mechanical_proportion: float  # 0-1
     hif_proportion: float  # 0-1
     confidence: str  # "high", "medium", "low"
-    details: Dict[str, Any] = field(default_factory=dict)
+    details: dict[str, Any] = field(default_factory=dict)
 
 
 # ─── Component definitions for the isolation model ────────────────────────────
 
-MECHANICAL_COMPONENTS: List[RegulationComponent] = [
+MECHANICAL_COMPONENTS: list[RegulationComponent] = [
     # Channels
     RegulationComponent("PIEZO1", RegulationType.MECHANICAL, 0.95, 0.98,
                         references=["evidence from pressure drop studies"]),
@@ -85,7 +81,7 @@ MECHANICAL_COMPONENTS: List[RegulationComponent] = [
                         references=["YAP/TAZ mechanical activation via cytoskeleton"]),
 ]
 
-HIF_COMPONENTS: List[RegulationComponent] = [
+HIF_COMPONENTS: list[RegulationComponent] = [
     RegulationComponent("HIF-1α", RegulationType.HIF, 0.95, 0.10,
                         references=["hypoxia-inducible factor-1 alpha"]),
     RegulationComponent("HIF-1α_stabilization", RegulationType.HYPoxia, 0.90, 0.05,
@@ -97,7 +93,7 @@ HIF_COMPONENTS: List[RegulationComponent] = [
 ]
 
 # Cytokine classification: is it primarily mechanically regulated vs HIF-regulated?
-CYTOKINE_CLASSIFICATION: Dict[str, Dict[str, float]] = {
+CYTOKINE_CLASSIFICATION: dict[str, dict[str, float]] = {
     "IL-6": {"mechanical": 0.80, "hif": 0.30},
     "IL-1β": {"mechanical": 0.85, "hif": 0.20},
     "TNF-α": {"mechanical": 0.75, "hif": 0.25},
@@ -135,9 +131,9 @@ class HIFIsolationCalculator:
 
     def __init__(
         self,
-        mechanical_components: Optional[List[RegulationComponent]] = None,
-        hif_components: Optional[List[RegulationComponent]] = None,
-        cytokine_classification: Optional[Dict[str, Dict[str, float]]] = None,
+        mechanical_components: list[RegulationComponent] | None = None,
+        hif_components: list[RegulationComponent] | None = None,
+        cytokine_classification: dict[str, dict[str, float]] | None = None,
     ):
         self.mechanical_components = mechanical_components or MECHANICAL_COMPONENTS
         self.hif_components = hif_components or HIF_COMPONENTS
@@ -148,12 +144,12 @@ class HIFIsolationCalculator:
     def isolate_pressure_transduction(
         self,
         fold_change: float,
-        channels: List[str],
-        tfs: List[str],
-        signals: List[str],
+        channels: list[str],
+        tfs: list[str],
+        signals: list[str],
         cytokine: str,
         hif_tf_present: bool = False,
-        hif_tf_fold_change: Optional[float] = None,
+        hif_tf_fold_change: float | None = None,
     ) -> IsolationResult:
         """Isolate mechanical pressure transduction from HIF factors.
 
@@ -312,8 +308,8 @@ class HIFIsolationCalculator:
 
     def isolate_multiple_chains(
         self,
-        chains: List[CausalChain],
-    ) -> List[IsolationResult]:
+        chains: list[CausalChain],
+    ) -> list[IsolationResult]:
         """Run isolation analysis across multiple chains."""
         results = []
         for chain in chains:
@@ -324,7 +320,7 @@ class HIFIsolationCalculator:
 
     def compute_pressure_pain_index(
         self,
-        isolation_results: List[IsolationResult],
+        isolation_results: list[IsolationResult],
         stimulus_type: StimulusType = StimulusType.BAROMETRIC_PRESSURE_DROP,
     ) -> float:
         """Compute a composite index of pressure-mediated pain potential.
@@ -351,7 +347,7 @@ class HIFIsolationCalculator:
 
 # ─── Convenience functions ────────────────────────────────────────────────────
 
-_calculator: Optional[HIFIsolationCalculator] = None
+_calculator: HIFIsolationCalculator | None = None
 
 
 def get_isolation_calculator() -> HIFIsolationCalculator:
@@ -364,25 +360,25 @@ def get_isolation_calculator() -> HIFIsolationCalculator:
 
 def isolate_from_chain(
     chain: CausalChain,
-    calculator: Optional[HIFIsolationCalculator] = None,
-) -> List[IsolationResult]:
+    calculator: HIFIsolationCalculator | None = None,
+) -> list[IsolationResult]:
     """Convenience: isolate mechanical vs HIF contributions from a single chain."""
     calc = calculator or get_isolation_calculator()
     return calc.isolate_multiple_chains([chain])
 
 
 def isolate_from_chains(
-    chains: List[CausalChain],
-    calculator: Optional[HIFIsolationCalculator] = None,
-) -> List[IsolationResult]:
+    chains: list[CausalChain],
+    calculator: HIFIsolationCalculator | None = None,
+) -> list[IsolationResult]:
     """Convenience: isolate mechanical vs HIF contributions from multiple chains."""
     calc = calculator or get_isolation_calculator()
     return calc.isolate_multiple_chains(chains)
 
 
 def compute_pressure_pain_index(
-    chains: List[CausalChain],
-    calculator: Optional[HIFIsolationCalculator] = None,
+    chains: list[CausalChain],
+    calculator: HIFIsolationCalculator | None = None,
 ) -> float:
     """Compute the pressure pain index from causal chains.
 

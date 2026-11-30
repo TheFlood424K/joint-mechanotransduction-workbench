@@ -1,34 +1,52 @@
 """FastAPI application for Mechanotransduction Workbench."""
 
 from __future__ import annotations
-from contextlib import asynccontextmanager
-from typing import Optional, List
-from pathlib import Path
-import json
+
 import asyncio
+import json
+from contextlib import asynccontextmanager
+from pathlib import Path
+
 import uvicorn
-from fastapi import FastAPI, HTTPException, Depends, Query, BackgroundTasks
+from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query
+from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from fastapi.responses import HTMLResponse, JSONResponse
-from pydantic import BaseModel, Field
 from loguru import logger
+from pydantic import BaseModel
 
-from mechanotransduction_workbench.core.config import settings
-from mechanotransduction_workbench.core.database import init_db, get_db, PaperORM, CausalChainORM
-from mechanotransduction_workbench.core.vector_store import get_vector_store
-from mechanotransduction_workbench.core.models import PaperMetadata, CausalChain, ChannelType, Cytokine
+from mechanotransduction_workbench.ai.orchestration import (
+    run_full_pipeline,
+)
 from mechanotransduction_workbench.ai.pubmed_client import PubMedClient
 from mechanotransduction_workbench.ai.semantic_scholar_client import SemanticScholarClient
-from mechanotransduction_workbench.ai.orchestration import (
-    run_full_pipeline, create_literature_pipeline, DEFAULT_QUERIES
-)
 from mechanotransduction_workbench.ai.synthesis import (
-    SynthesisAgent, generate_comparison_table, detect_contradictions,
-    generate_literature_review, export_review_markdown
+    detect_contradictions,
+    export_review_markdown,
+    generate_comparison_table,
+    generate_literature_review,
 )
-from mechanotransduction_workbench.ai import DEFAULT_QUERIES
-from mechanotransduction_workbench.interface.routes import papers, extraction, analysis, visualization, model
+from mechanotransduction_workbench.core.config import settings
+from mechanotransduction_workbench.core.database import (
+    CausalChainORM,
+    CytokineOutputORM,
+    PaperORM,
+    TransducerORM,
+    get_db,
+    init_db,
+)
+from mechanotransduction_workbench.core.models import (
+    ChannelType,
+    Cytokine,
+)
+from mechanotransduction_workbench.core.vector_store import get_vector_store
+from mechanotransduction_workbench.interface.routes import (
+    analysis,
+    extraction,
+    model,
+    papers,
+    visualization,
+)
 
 
 # Request/Response models
@@ -40,17 +58,17 @@ class PaperSearchRequest(BaseModel):
 
 class PaperResponse(BaseModel):
     id: str
-    pmid: Optional[str]
-    doi: Optional[str]
+    pmid: str | None
+    doi: str | None
     title: str
-    authors: List[str]
-    journal: Optional[str]
-    publication_year: Optional[int]
-    abstract: Optional[str]
-    url: Optional[str]
-    keywords: List[str]
-    cell_types: List[str]
-    disease_contexts: List[str]
+    authors: list[str]
+    journal: str | None
+    publication_year: int | None
+    abstract: str | None
+    url: str | None
+    keywords: list[str]
+    cell_types: list[str]
+    disease_contexts: list[str]
     chain_count: int
 
 
@@ -60,36 +78,36 @@ class ChainResponse(BaseModel):
     stimulus_type: str
     stimulus_magnitude: float
     stimulus_unit: str
-    channels: List[str]
-    transcription_factors: List[str]
-    cytokines: List[str]
-    cell_type: Optional[str]
-    disease_context: Optional[str]
+    channels: list[str]
+    transcription_factors: list[str]
+    cytokines: list[str]
+    cell_type: str | None
+    disease_context: str | None
     is_validated: bool
 
 
 class PipelineRequest(BaseModel):
-    queries: List[str] = []
+    queries: list[str] = []
     max_results: int = 50
-    pdf_dir: Optional[str] = None
+    pdf_dir: str | None = None
 
 
 class PipelineResponse(BaseModel):
     success: bool
     stats: dict
-    errors: List[str] = []
+    errors: list[str] = []
 
 
 # Settings models
 class SettingsRequest(BaseModel):
-    apiEndpoint: Optional[str] = None
-    model: Optional[str] = None
-    apiKey: Optional[str] = None
-    voiceEnabled: Optional[bool] = None
-    voiceLanguage: Optional[str] = None
-    autoSave: Optional[bool] = None
-    focusMode: Optional[bool] = None
-    currentView: Optional[str] = None
+    apiEndpoint: str | None = None
+    model: str | None = None
+    apiKey: str | None = None
+    voiceEnabled: bool | None = None
+    voiceLanguage: str | None = None
+    autoSave: bool | None = None
+    focusMode: bool | None = None
+    currentView: str | None = None
 
 
 class SettingsResponse(BaseModel):
@@ -104,22 +122,22 @@ class SettingsResponse(BaseModel):
 
 
 class ComparisonTableRequest(BaseModel):
-    paper_ids: Optional[List[str]] = None
-    focus_channels: Optional[List[str]] = None
-    focus_cytokines: Optional[List[str]] = None
+    paper_ids: list[str] | None = None
+    focus_channels: list[str] | None = None
+    focus_cytokines: list[str] | None = None
 
 
 class ReviewRequest(BaseModel):
-    paper_ids: Optional[List[str]] = None
+    paper_ids: list[str] | None = None
     topic: str = "Mechanosensitive Ion Channels in Rheumatic Conditions"
-    sections: Optional[List[str]] = None
+    sections: list[str] | None = None
 
 
 class ReviewExportRequest(BaseModel):
     title: str
-    authors: List[str]
+    authors: list[str]
     abstract: str = ""
-    sections: List[dict]  # List of {title, content, citations}
+    sections: list[dict]  # List of {title, content, citations}
 
 
 # Global state
@@ -191,7 +209,7 @@ SETTINGS_FILE = Path(__file__).parent / "settings.json"
 def _load_settings():
     if SETTINGS_FILE.exists():
         try:
-            with open(SETTINGS_FILE, "r", encoding="utf-8") as f:
+            with open(SETTINGS_FILE, encoding="utf-8") as f:
                 return json.load(f)
         except (json.JSONDecodeError, OSError):
             return {}
@@ -253,14 +271,14 @@ async def update_settings(req: SettingsRequest):
 
 
 # Paper endpoints
-@app.get("/api/papers", response_model=List[PaperResponse])
+@app.get("/api/papers", response_model=list[PaperResponse])
 async def list_papers(
     limit: int = Query(50, ge=1, le=200),
     offset: int = Query(0, ge=0),
-    cell_type: Optional[str] = None,
-    disease_context: Optional[str] = None,
-    year_from: Optional[int] = None,
-    year_to: Optional[int] = None,
+    cell_type: str | None = None,
+    disease_context: str | None = None,
+    year_from: int | None = None,
+    year_to: int | None = None,
     db=Depends(get_db_session),
 ):
     """List papers with optional filters."""
@@ -341,7 +359,7 @@ async def search_papers(request: PaperSearchRequest):
                 pubmed_papers = await client.fetch_details(pmids)
                 papers.extend(pubmed_papers)
         except Exception as e:
-            errors.append(f"PubMed: {str(e)}")
+            errors.append(f"PubMed: {e!s}")
 
     if request.source in ["semantic_scholar", "both"]:
         try:
@@ -349,7 +367,7 @@ async def search_papers(request: PaperSearchRequest):
                 scholar_papers = await client.search(request.query, max_results=request.max_results)
                 papers.extend(scholar_papers)
         except Exception as e:
-            errors.append(f"Semantic Scholar: {str(e)}")
+            errors.append(f"Semantic Scholar: {e!s}")
 
     # Deduplicate
     seen = set()
@@ -382,13 +400,13 @@ async def search_papers(request: PaperSearchRequest):
 
 
 # Causal chain endpoints
-@app.get("/api/chains", response_model=List[ChainResponse])
+@app.get("/api/chains", response_model=list[ChainResponse])
 async def list_chains(
     limit: int = Query(100, ge=1, le=500),
     offset: int = Query(0, ge=0),
-    channel: Optional[str] = None,
-    cytokine: Optional[str] = None,
-    cell_type: Optional[str] = None,
+    channel: str | None = None,
+    cytokine: str | None = None,
+    cell_type: str | None = None,
     validated_only: bool = False,
     db=Depends(get_db_session),
 ):
@@ -730,7 +748,7 @@ async def create_literature_review(request: ReviewRequest):
                 generate_literature_review(papers, request.topic, request.sections),
                 timeout=60.0,
             )
-        except asyncio.TimeoutError:
+        except TimeoutError:
             logger.error("Literature review generation timed out after 60s")
             sections = []
 

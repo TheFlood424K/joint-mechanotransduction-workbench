@@ -1,25 +1,30 @@
 """Pipeline orchestration for literature retrieval, extraction, and storage."""
 
 from __future__ import annotations
-from typing import List, Optional, Dict, Any, Callable
+
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
-import asyncio
+from typing import Any
+
 from loguru import logger
 from sqlalchemy.exc import IntegrityError
 
-from mechanotransduction_workbench.core.config import settings
-from mechanotransduction_workbench.core.models import PaperMetadata, CausalChain, ExtractionResult
-from mechanotransduction_workbench.core.database import (
-    init_db, get_db, PaperORM, CausalChainORM,
-    paper_to_orm, chain_to_orm
+from mechanotransduction_workbench.ai.extraction import (
+    extract_batch,
 )
-from mechanotransduction_workbench.core.vector_store import get_vector_store
+from mechanotransduction_workbench.ai.pdf_ingest import ingest_pdf_directory
 from mechanotransduction_workbench.ai.pubmed_client import PubMedClient
 from mechanotransduction_workbench.ai.semantic_scholar_client import SemanticScholarClient
-from mechanotransduction_workbench.ai.pdf_ingest import PDFIngestor, ingest_pdf_directory
-from mechanotransduction_workbench.ai.extraction import extract_causal_chains, extract_batch, LocalQwenClient
+from mechanotransduction_workbench.core.database import (
+    PaperORM,
+    chain_to_orm,
+    get_db,
+    init_db,
+    paper_to_orm,
+)
+from mechanotransduction_workbench.core.models import PaperMetadata
+from mechanotransduction_workbench.core.vector_store import get_vector_store
 
 
 @dataclass
@@ -30,9 +35,9 @@ class PipelineStats:
     papers_failed: int = 0
     chains_extracted: int = 0
     chains_stored: int = 0
-    errors: List[str] = field(default_factory=list)
+    errors: list[str] = field(default_factory=list)
     start_time: datetime = field(default_factory=datetime.utcnow)
-    end_time: Optional[datetime] = None
+    end_time: datetime | None = None
 
     def duration_seconds(self) -> float:
         if self.end_time:
@@ -47,7 +52,7 @@ class PipelineStage:
         self.name = name
         self.logger = logger.bind(stage=name)
 
-    async def run(self, context: Dict[str, Any]) -> Dict[str, Any]:
+    async def run(self, context: dict[str, Any]) -> dict[str, Any]:
         """Run the stage. Override in subclasses."""
         raise NotImplementedError
 
@@ -57,11 +62,11 @@ class LiteratureSearchStage(PipelineStage):
 
     def __init__(
         self,
-        queries: List[str],
+        queries: list[str],
         max_results_per_query: int = 50,
-        sources: List[str] = None,  # "pubmed", "semantic_scholar"
-        date_from: Optional[int] = None,
-        date_to: Optional[int] = None,
+        sources: list[str] = None,  # "pubmed", "semantic_scholar"
+        date_from: int | None = None,
+        date_to: int | None = None,
     ):
         super().__init__("literature_search")
         self.queries = queries
@@ -70,8 +75,8 @@ class LiteratureSearchStage(PipelineStage):
         self.date_from = date_from
         self.date_to = date_to
 
-    async def run(self, context: Dict[str, Any]) -> Dict[str, Any]:
-        all_papers: Dict[str, PaperMetadata] = {}  # dedupe by PMID/DOI
+    async def run(self, context: dict[str, Any]) -> dict[str, Any]:
+        all_papers: dict[str, PaperMetadata] = {}  # dedupe by PMID/DOI
 
         if "pubmed" in self.sources:
             async with PubMedClient() as client:
@@ -125,12 +130,12 @@ class PDFImportStage(PipelineStage):
         self.pdf_dir = pdf_dir
         self.pattern = pattern
 
-    async def run(self, context: Dict[str, Any]) -> Dict[str, Any]:
+    async def run(self, context: dict[str, Any]) -> dict[str, Any]:
         self.logger.info(f"Importing PDFs from {self.pdf_dir}")
 
         results = ingest_pdf_directory(self.pdf_dir, self.pattern)
 
-        papers: List[PaperMetadata] = []
+        papers: list[PaperMetadata] = []
         for result in results:
             if "error" in result:
                 context.setdefault("errors", []).append(f"PDF {result['path']}: {result['error']}")
@@ -175,8 +180,8 @@ class ExtractionStage(PipelineStage):
         self.max_concurrent = max_concurrent
         self.skip_existing = skip_existing
 
-    async def run(self, context: Dict[str, Any]) -> Dict[str, Any]:
-        papers: List[PaperMetadata] = context.get("papers", [])
+    async def run(self, context: dict[str, Any]) -> dict[str, Any]:
+        papers: list[PaperMetadata] = context.get("papers", [])
 
         if not papers:
             self.logger.warning("No papers to process")
@@ -223,8 +228,8 @@ class StorageStage(PipelineStage):
     def __init__(self):
         super().__init__("storage")
 
-    async def run(self, context: Dict[str, Any]) -> Dict[str, Any]:
-        papers: List[PaperMetadata] = context.get("papers", [])
+    async def run(self, context: dict[str, Any]) -> dict[str, Any]:
+        papers: list[PaperMetadata] = context.get("papers", [])
 
         if not papers:
             return context
@@ -250,7 +255,7 @@ class StorageStage(PipelineStage):
 
                     # Check if paper with same PMID already exists
                     existing = None
-                    self.logger.info(f"Paper PMID value: {repr(paper.pmid)}")
+                    self.logger.info(f"Paper PMID value: {paper.pmid!r}")
                     if paper.pmid:
                         existing = db.query(PaperORM).filter(PaperORM.pmid == paper.pmid).first()
                         self.logger.info(f"Existing check for PMID {paper.pmid}: {'FOUND (id=' + existing.id + ')' if existing else 'NOT FOUND'}")
@@ -331,8 +336,8 @@ class ValidationStage(PipelineStage):
     def __init__(self):
         super().__init__("validation")
 
-    async def run(self, context: Dict[str, Any]) -> Dict[str, Any]:
-        papers: List[PaperMetadata] = context.get("papers", [])
+    async def run(self, context: dict[str, Any]) -> dict[str, Any]:
+        papers: list[PaperMetadata] = context.get("papers", [])
 
         # Validation rules
         valid_channel_tf_pairs = {
@@ -399,12 +404,12 @@ class ValidationStage(PipelineStage):
 class Pipeline:
     """Main pipeline orchestrator."""
 
-    def __init__(self, stages: List[PipelineStage]):
+    def __init__(self, stages: list[PipelineStage]):
         self.stages = stages
         self.stats = PipelineStats()
         self.logger = logger.bind(pipeline=True)
 
-    async def run(self, initial_context: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    async def run(self, initial_context: dict[str, Any] | None = None) -> dict[str, Any]:
         """Run all pipeline stages sequentially."""
         context = initial_context or {}
         context["stats"] = self.stats
@@ -433,9 +438,9 @@ class Pipeline:
 
 # Predefined pipeline configurations
 def create_literature_pipeline(
-    queries: List[str],
+    queries: list[str],
     max_results: int = 50,
-    include_pdfs: Optional[Path] = None,
+    include_pdfs: Path | None = None,
 ) -> Pipeline:
     """Create a full literature search and extraction pipeline."""
     stages = [
@@ -459,7 +464,7 @@ def create_literature_pipeline(
 
 
 def create_extraction_only_pipeline(
-    papers: List[PaperMetadata],
+    papers: list[PaperMetadata],
     max_concurrent: int = 2,
 ) -> Pipeline:
     """Create pipeline for extracting chains from existing papers."""
@@ -476,10 +481,10 @@ def create_extraction_only_pipeline(
 
 # Convenience function for direct execution
 async def run_full_pipeline(
-    queries: List[str],
+    queries: list[str],
     max_results: int = 50,
-    pdf_dir: Optional[Path] = None,
-) -> Dict[str, Any]:
+    pdf_dir: Path | None = None,
+) -> dict[str, Any]:
     """Run the complete literature pipeline."""
     pipeline = create_literature_pipeline(queries, max_results, pdf_dir)
     return await pipeline.run()

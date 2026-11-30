@@ -1,21 +1,33 @@
 """AI-powered extraction of causal chains from biomedical literature using local Qwen."""
 
 from __future__ import annotations
-from typing import List, Optional, Dict, Any, AsyncGenerator
-from dataclasses import dataclass, field
-import json
+
 import asyncio
-from datetime import datetime
+import json
+from collections.abc import AsyncGenerator
+from dataclasses import dataclass, field
+from typing import Any
+
 import httpx
 from loguru import logger
 
 from mechanotransduction_workbench.core.config import settings
 from mechanotransduction_workbench.core.models import (
-    PaperMetadata, CausalChain, Stimulus, Transducer, IntracellularSignal,
-    TranscriptionFactorActivation, CytokineOutput, StimulusType, ChannelType,
-    CellType, TranscriptionFactor, Cytokine, DiseaseContext, ExtractionResult
+    CausalChain,
+    CellType,
+    ChannelType,
+    Cytokine,
+    CytokineOutput,
+    DiseaseContext,
+    ExtractionResult,
+    IntracellularSignal,
+    PaperMetadata,
+    Stimulus,
+    StimulusType,
+    TranscriptionFactor,
+    TranscriptionFactorActivation,
+    Transducer,
 )
-
 
 # ─── Phase 2: Channel expression profile models ───────────────────────────────
 
@@ -26,23 +38,23 @@ class ExpressionDataPoint:
     condition: str  # e.g., "healthy", "osteoarthritis", "rheumatoid_arthritis"
     cell_type: str
     species: str
-    expression_level: Optional[str] = None  # e.g., "upregulated", "downregulated", "unchanged"
-    fold_change: Optional[float] = None
-    p_value: Optional[float] = None
-    timepoint_hours: Optional[float] = None
-    sample_size: Optional[str] = None
-    statistical_test: Optional[str] = None
-    notes: Optional[str] = None
+    expression_level: str | None = None  # e.g., "upregulated", "downregulated", "unchanged"
+    fold_change: float | None = None
+    p_value: float | None = None
+    timepoint_hours: float | None = None
+    sample_size: str | None = None
+    statistical_test: str | None = None
+    notes: str | None = None
 
 
 @dataclass
 class ChannelExpressionProfile:
     """Aggregated expression profile for a single channel across conditions."""
     channel: str
-    data_points: List[ExpressionDataPoint] = field(default_factory=list)
+    data_points: list[ExpressionDataPoint] = field(default_factory=list)
     total_measurements: int = 0
-    conditions_covered: List[str] = field(default_factory=list)
-    cell_types_covered: List[str] = field(default_factory=list)
+    conditions_covered: list[str] = field(default_factory=list)
+    cell_types_covered: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -52,7 +64,7 @@ class ExtractionPrompt:
     user: str
 
     @classmethod
-    def for_causal_chain_extraction(cls, paper: PaperMetadata) -> "ExtractionPrompt":
+    def for_causal_chain_extraction(cls, paper: PaperMetadata) -> ExtractionPrompt:
         """Generate extraction prompt for a paper."""
         system = """You are an expert biomedical researcher specializing in mechanotransduction pathways in rheumatic conditions.
 Your task is to extract complete causal chains from the provided paper text.
@@ -158,28 +170,45 @@ RULES:
 
 
 class LocalQwenClient:
-    """Client for local Qwen model via OpenAI-compatible API."""
+    """Client for an OpenAI-compatible chat completions endpoint.
+
+    Works with any server speaking the OpenAI chat completions API: the
+    local Qwen endpoint (default), the MyClaudeCode (MCC) proxy, Ollama,
+    or another compatible provider. Which one is used is decided by
+    ``settings.active_llm()`` (see ``LLM_PROVIDER`` in the environment);
+    explicit constructor arguments override the resolved values.
+    """
 
     def __init__(
         self,
-        base_url: Optional[str] = None,
-        model: Optional[str] = None,
-        temperature: Optional[float] = None,
-        max_tokens: Optional[int] = None,
-        timeout: Optional[float] = None,
+        base_url: str | None = None,
+        model: str | None = None,
+        api_key: str | None = None,
+        temperature: float | None = None,
+        max_tokens: int | None = None,
+        timeout: float | None = None,
     ):
-        self.base_url = (base_url or settings.llm_base_url).rstrip("/")
-        self.model = model or settings.llm_model
+        active = settings.active_llm()
+        self.base_url = (base_url or active.base_url).rstrip("/")
+        self.model = model or active.model
+        self.api_key = api_key if api_key is not None else active.api_key
         self.temperature = temperature if temperature is not None else settings.llm_temperature
         self.max_tokens = max_tokens if max_tokens is not None else settings.llm_max_tokens
         self.timeout = timeout if timeout is not None else settings.llm_timeout
         self.client = httpx.AsyncClient(timeout=self.timeout)
 
+    def _headers(self) -> dict[str, str]:
+        """Request headers, including Bearer auth when an API key is set."""
+        headers = {"Content-Type": "application/json"}
+        if self.api_key:
+            headers["Authorization"] = f"Bearer {self.api_key}"
+        return headers
+
     async def complete(
         self,
         prompt: ExtractionPrompt,
-        temperature: Optional[float] = None,
-        max_tokens: Optional[int] = None,
+        temperature: float | None = None,
+        max_tokens: int | None = None,
         json_mode: bool = True
     ) -> str:
         """Generate completion from local Qwen."""
@@ -202,7 +231,7 @@ class LocalQwenClient:
             response = await self.client.post(
                 f"{self.base_url}/chat/completions",
                 json=payload,
-                headers={"Content-Type": "application/json"}
+                headers=self._headers()
             )
             response.raise_for_status()
             data = response.json()
@@ -245,7 +274,7 @@ class LocalQwenClient:
                 "POST",
                 f"{self.base_url}/chat/completions",
                 json=payload,
-                headers={"Content-Type": "application/json"}
+                headers=self._headers()
             ) as response:
                 response.raise_for_status()
                 async for line in response.aiter_lines():
@@ -309,7 +338,7 @@ def parse_extraction_response(response: str, paper: PaperMetadata) -> Extraction
     )
 
 
-def _parse_chain_data(data: Dict[str, Any]) -> CausalChain:
+def _parse_chain_data(data: dict[str, Any]) -> CausalChain:
     """Parse a single chain from JSON data."""
     # Parse stimulus
     stim_data = data.get("stimulus", {})
@@ -392,7 +421,7 @@ def _parse_chain_data(data: Dict[str, Any]) -> CausalChain:
 
 async def extract_causal_chains(
     paper: PaperMetadata,
-    client: Optional[LocalQwenClient] = None
+    client: LocalQwenClient | None = None
 ) -> ExtractionResult:
     """Extract causal chains from a paper using local Qwen."""
     if client is None:
@@ -415,9 +444,9 @@ async def extract_causal_chains(
 
 # Convenience function for batch extraction
 async def extract_batch(
-    papers: List[PaperMetadata],
+    papers: list[PaperMetadata],
     max_concurrent: int = 2
-) -> List[ExtractionResult]:
+) -> list[ExtractionResult]:
     """Extract causal chains from multiple papers with concurrency control."""
     semaphore = asyncio.Semaphore(max_concurrent)
     client = LocalQwenClient()
@@ -480,7 +509,7 @@ class ExpressionExtractionPrompt:
     user: str
 
     @classmethod
-    def for_channel_expression(cls, paper: PaperMetadata, channel: ChannelType) -> "ExpressionExtractionPrompt":
+    def for_channel_expression(cls, paper: PaperMetadata, channel: ChannelType) -> ExpressionExtractionPrompt:
         """Generate extraction prompt focused on a specific channel's expression data."""
         system = f"""You are an expert biomedical researcher specializing in {channel.value} expression in joint pathology.
 
@@ -538,7 +567,7 @@ Rules:
         return cls(system=system, user=user)
 
 
-def parse_expression_response(response: str, channel: ChannelType) -> List[ExpressionDataPoint]:
+def parse_expression_response(response: str, channel: ChannelType) -> list[ExpressionDataPoint]:
     """Parse JSON response into ExpressionDataPoint objects."""
     try:
         data = json.loads(response)
@@ -572,8 +601,8 @@ def parse_expression_response(response: str, channel: ChannelType) -> List[Expre
 async def extract_channel_expression(
     paper: PaperMetadata,
     channel: ChannelType,
-    client: Optional[LocalQwenClient] = None
-) -> List[ExpressionDataPoint]:
+    client: LocalQwenClient | None = None
+) -> list[ExpressionDataPoint]:
     """Extract expression data for a specific channel from a paper."""
     if client is None:
         async with LocalQwenClient() as client:
@@ -590,12 +619,12 @@ async def extract_channel_expression(
     return data_points
 
 
-async def extract_all_channel_profiles(paper: PaperMetadata) -> Dict[str, ChannelExpressionProfile]:
+async def extract_all_channel_profiles(paper: PaperMetadata) -> dict[str, ChannelExpressionProfile]:
     """Extract expression profiles for all target channels (PIEZO1, PIEZO2, TRPV4).
 
     This is the primary entry point for Phase 2 automated expression profiling.
     """
-    profiles: Dict[str, ChannelExpressionProfile] = {}
+    profiles: dict[str, ChannelExpressionProfile] = {}
     async with LocalQwenClient() as client:
         for channel in EXPRESSION_PROFILE_CHANNELS:
             data_points = await extract_channel_expression(paper, channel, client)
@@ -612,10 +641,10 @@ async def extract_all_channel_profiles(paper: PaperMetadata) -> Dict[str, Channe
 
 
 async def extract_channel_profiles_batch(
-    papers: List[PaperMetadata],
-    channels: Optional[List[ChannelType]] = None,
+    papers: list[PaperMetadata],
+    channels: list[ChannelType] | None = None,
     max_concurrent: int = 2
-) -> Dict[str, List[ExpressionDataPoint]]:
+) -> dict[str, list[ExpressionDataPoint]]:
     """Extract channel expression profiles from multiple papers.
 
     Returns a dict mapping channel name to all extracted data points across papers.
@@ -625,7 +654,7 @@ async def extract_channel_profiles_batch(
     client = LocalQwenClient()
 
     # Aggregate results per channel
-    all_profiles: Dict[str, List[ExpressionDataPoint]] = {ch.value: [] for ch in channels}
+    all_profiles: dict[str, list[ExpressionDataPoint]] = {ch.value: [] for ch in channels}
 
     async def extract_one(paper: PaperMetadata) -> None:
         async with semaphore:
@@ -643,7 +672,7 @@ async def extract_channel_profiles_batch(
         await client.close()
 
     # Update profiles with totals
-    result: Dict[str, List[ExpressionDataPoint]] = {}
+    result: dict[str, list[ExpressionDataPoint]] = {}
     for ch in channels:
         result[ch.value] = all_profiles[ch.value]
         logger.info(f"Total {ch.value} data points across {len(papers)} papers: {len(result[ch.value])}")

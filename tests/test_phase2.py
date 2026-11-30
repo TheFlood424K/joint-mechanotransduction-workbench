@@ -1,46 +1,54 @@
 """Tests for Phase 2 features: channel expression profiles, differential expression, Section 1 structure."""
 
+
 import pytest
-import asyncio
-from datetime import datetime
+
 from mechanotransduction_workbench.ai.extraction import (
-    extract_channel_expression,
-    parse_expression_response,
-    extract_all_channel_profiles,
-    extract_channel_profiles_batch,
-    ExpressionDataPoint,
-    ChannelExpressionProfile,
     EXPRESSION_PROFILE_CHANNELS,
-)
-from mechanotransduction_workbench.ai.structure import (
-    Section1DraftBuilder,
-    build_section1_structure,
-    build_section1_markdown,
-    DraftStructure,
-    SectionOutline,
-    TopicCoverage,
+    ChannelExpressionProfile,
+    ExpressionDataPoint,
+    parse_expression_response,
 )
 from mechanotransduction_workbench.ai.hif_isolation import (
     HIFIsolationCalculator,
     IsolationResult,
-    RegulationType,
     RegulationComponent,
+    RegulationType,
+    compute_pressure_pain_index,
     isolate_from_chain,
     isolate_from_chains,
-    compute_pressure_pain_index,
 )
 from mechanotransduction_workbench.ai.pathway_tracer import (
-    MechanotransductionPathway, PressurePathwayTracer,
-    trace_pressure_pathway, PathwayTrace, TraceResult,
-    ComponentType, PathwayComponent, PathwayEdge,
-    PRESSURE_PATHWAY_TARGETS, PRESSURE_CYTOKINE_TARGETS,
+    PRESSURE_CYTOKINE_TARGETS,
+    PRESSURE_PATHWAY_TARGETS,
+    MechanotransductionPathway,
+    PathwayTrace,
+    PressurePathwayTracer,
+    TraceResult,
+)
+from mechanotransduction_workbench.ai.structure import (
+    DraftStructure,
+    Section1DraftBuilder,
+    SectionOutline,
+    TopicCoverage,
+    build_section1_markdown,
+    build_section1_structure,
 )
 from mechanotransduction_workbench.core.models import (
-    PaperMetadata, CausalChain, Stimulus, Transducer, IntracellularSignal,
-    TranscriptionFactorActivation, CytokineOutput,
-    StimulusType, ChannelType, CellType, TranscriptionFactor, Cytokine, DiseaseContext
+    CausalChain,
+    CellType,
+    ChannelType,
+    Cytokine,
+    CytokineOutput,
+    DiseaseContext,
+    IntracellularSignal,
+    PaperMetadata,
+    Stimulus,
+    StimulusType,
+    TranscriptionFactor,
+    TranscriptionFactorActivation,
+    Transducer,
 )
-
 
 # ─── Fixtures ────────────────────────────────────────────────────────────────
 

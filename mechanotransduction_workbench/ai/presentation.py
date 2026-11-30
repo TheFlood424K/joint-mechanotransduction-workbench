@@ -10,34 +10,33 @@ the Honors Global Symposium, featuring:
 """
 
 from __future__ import annotations
-from typing import List, Dict, Any, Optional, Tuple
+
+import html
+import json
+import re
 from dataclasses import dataclass, field
 from datetime import datetime
-import json
-import html
-import re
 from pathlib import Path
+from typing import Any
+
 from loguru import logger
 
-from mechanotransduction_workbench.ai.synthesis import (
-    LiteratureReviewSection, SynthesisAgent,
-)
 from mechanotransduction_workbench.ai.exports import (
-    PathwayJSONExporter, CytoscapeExporter, SankeyExporter, TimeSeriesExporter,
-    ModelParameterExporter, export_comprehensive,
-)
-from mechanotransduction_workbench.ai.pathway_tracer import (
-    MechanotransductionPathway, PressurePathwayTracer,
-    TraceResult, PRESSURE_PATHWAY_TARGETS, PRESSURE_CYTOKINE_TARGETS,
+    CytoscapeExporter,
+    SankeyExporter,
+    TimeSeriesExporter,
 )
 from mechanotransduction_workbench.ai.hif_isolation import (
-    HIFIsolationCalculator, compute_pressure_pain_index,
+    compute_pressure_pain_index,
+)
+from mechanotransduction_workbench.ai.synthesis import (
+    LiteratureReviewSection,
+    SynthesisAgent,
 )
 from mechanotransduction_workbench.core.models import (
-    CausalChain, PaperMetadata, ChannelType, Cytokine, TranscriptionFactor,
-    StimulusType, CellType, DiseaseContext,
+    CausalChain,
+    PaperMetadata,
 )
-
 
 # ─── Presentation data models ──────────────────────────────────────────────
 
@@ -49,9 +48,9 @@ class Slide:
     content_markdown: str = ""
     speaker_notes: str = ""
     slide_type: str = "content"  # title, content, method, results, conclusion, references
-    citations: List[str] = field(default_factory=list)
-    diagram_data: Optional[Dict[str, Any]] = None  # for embedded diagrams
-    background: Optional[str] = None  # CSS color for slide background
+    citations: list[str] = field(default_factory=list)
+    diagram_data: dict[str, Any] | None = None  # for embedded diagrams
+    background: str | None = None  # CSS color for slide background
 
 
 @dataclass
@@ -59,12 +58,12 @@ class PresentationConfig:
     """Configuration for presentation generation."""
     title: str = "Mechanotransduction Workbench: Pressure-Mediated Joint Pathology"
     subtitle: str = "An AI-Powered Analysis Framework"
-    authors: List[str] = field(default_factory=lambda: ["Research Team"])
+    authors: list[str] = field(default_factory=lambda: ["Research Team"])
     institution: str = "Honors Program, University Name"
     date: str = field(default_factory=lambda: datetime.utcnow().strftime("%Y-%m-%d"))
     theme: str = "dark"  # "dark" or "light"
     highlight_color: str = "#06b6d4"  # cyan accent
-    logo_url: Optional[str] = None
+    logo_url: str | None = None
     include_diagrams: bool = True
     include_speaker_notes: bool = True
     include_citations: bool = True
@@ -75,9 +74,9 @@ class PresentationResult:
     """Result of presentation generation."""
     html_content: str
     slide_count: int
-    citations: List[str] = field(default_factory=list)
+    citations: list[str] = field(default_factory=list)
     integrity_verified: bool = False
-    warnings: List[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
     generated_at: datetime = field(default_factory=datetime.utcnow)
 
 
@@ -187,7 +186,7 @@ class SlideBuilder:
         )
 
     @staticmethod
-    def build_section_slide(title: str, sections: List[LiteratureReviewSection],
+    def build_section_slide(title: str, sections: list[LiteratureReviewSection],
                              config: PresentationConfig,
                              speaker_notes: str = "") -> Slide:
         """Build a slide from a literature review section."""
@@ -229,7 +228,7 @@ class SlideBuilder:
         )
 
     @staticmethod
-    def build_contradiction_slide(contradictions: List[Any],
+    def build_contradiction_slide(contradictions: list[Any],
                                    config: PresentationConfig) -> Slide:
         """Build a slide highlighting contradictions."""
         content_html = "<h2>Contradictions in the Literature</h2>\n<ul>"
@@ -296,7 +295,7 @@ class SlideBuilder:
         )
 
     @staticmethod
-    def build_sankey_slide(chains: List[CausalChain],
+    def build_sankey_slide(chains: list[CausalChain],
                             config: PresentationConfig) -> Slide:
         """Build a Sankey diagram slide for pathway flow visualization."""
         sankey_data = SankeyExporter.export_sankey(chains)
@@ -322,7 +321,7 @@ class SlideBuilder:
         )
 
     @staticmethod
-    def build_hif_isolation_slide(isolation_results: List[Any],
+    def build_hif_isolation_slide(isolation_results: list[Any],
                                    config: PresentationConfig) -> Slide:
         """Build a slide showing mechanical vs HIF isolation results."""
         content_html = "<h2>Mechanical vs HIF Pathway Isolation</h2>\n"
@@ -369,7 +368,7 @@ class SlideBuilder:
         )
 
     @staticmethod
-    def build_time_course_slide(time_series_data: Dict[str, Any],
+    def build_time_course_slide(time_series_data: dict[str, Any],
                                  config: PresentationConfig) -> Slide:
         """Build a time course visualization slide."""
         datasets = time_series_data.get("datasets", [])
@@ -404,8 +403,8 @@ class SlideBuilder:
 
     @staticmethod
     def build_conclusion_slide(config: PresentationConfig,
-                                key_findings: List[str],
-                                next_steps: List[str]) -> Slide:
+                                key_findings: list[str],
+                                next_steps: list[str]) -> Slide:
         """Build the conclusion slide."""
         content_html = "<h2>Key Findings & Future Directions</h2>\n"
 
@@ -426,8 +425,8 @@ class SlideBuilder:
         )
 
     @staticmethod
-    def build_references_slide(citations: List[str],
-                                papers: List[PaperMetadata]) -> Slide:
+    def build_references_slide(citations: list[str],
+                                papers: list[PaperMetadata]) -> Slide:
         """Build the references slide."""
         content_html = "<h2>References</h2>\n"
         content_html += f"<p><strong>Key sources cited throughout this presentation ({len(papers)} papers):</strong></p>\n"
@@ -455,9 +454,9 @@ class SlideBuilder:
 class PresentationGenerator:
     """Generates standalone HTML presentations with integrated styling."""
 
-    def __init__(self, config: Optional[PresentationConfig] = None):
+    def __init__(self, config: PresentationConfig | None = None):
         self.config = config or PresentationConfig()
-        self.slides: List[Slide] = []
+        self.slides: list[Slide] = []
 
     def add_slide(self, slide: Slide):
         """Add a slide to the presentation."""
@@ -952,7 +951,6 @@ class PresentationGenerator:
         all_citations = []
         for slide in self.slides:
             all_citations.extend(slide.citations)
-        unique_citations = list(dict.fromkeys(all_citations))
 
         # Build nav dots
         nav_dots = '<div id="nav-dots" class="nav-dots"></div>'
@@ -1011,10 +1009,10 @@ class SymposiumPresentationBuilder:
 
     def __init__(
         self,
-        papers: List[PaperMetadata],
+        papers: list[PaperMetadata],
         integrity_filter=None,
-        config: Optional[PresentationConfig] = None,
-        review_sections: Optional[List[LiteratureReviewSection]] = None,
+        config: PresentationConfig | None = None,
+        review_sections: list[LiteratureReviewSection] | None = None,
     ):
         self.papers = papers
         self.integrity_filter = integrity_filter
@@ -1033,14 +1031,14 @@ class SymposiumPresentationBuilder:
         5. HTML slide generation with embedded diagrams
         """
         gen = PresentationGenerator(config=self.config)
-        all_citations: List[str] = []
-        warnings: List[str] = []
+        all_citations: list[str] = []
+        warnings: list[str] = []
 
         # ── Slide 1: Title ──
         gen.add_slide(SlideBuilder.build_title_slide(self.config))
 
         # ── Slide 2: Overview / Agenda ──
-        overview_content = """
+        overview_content = f"""
         <h2>Agenda</h2>
         <ul>
             <li>Background: Mechanotransduction in Joint Pathology</li>
@@ -1052,11 +1050,8 @@ class SymposiumPresentationBuilder:
             <li>Conclusions &amp; Future Directions</li>
             <li>References</li>
         </ul>
-        <p style="margin-top: 2rem;">Dataset: {paper_count} papers with {chain_count} extracted causal chains</p>
-        """.format(
-            paper_count=len(self.papers),
-            chain_count=sum(len(p.causal_chains) for p in self.papers),
-        )
+        <p style="margin-top: 2rem;">Dataset: {len(self.papers)} papers with {sum(len(p.causal_chains) for p in self.papers)} extracted causal chains</p>
+        """
 
         gen.add_slide(Slide(
             title="Overview",
@@ -1235,13 +1230,13 @@ class SymposiumPresentationBuilder:
 # ─── Convenience functions ─────────────────────────────────────────────────
 
 async def generate_symposium_presentation(
-    papers: List[PaperMetadata],
-    output_path: Optional[str] = None,
+    papers: list[PaperMetadata],
+    output_path: str | None = None,
     title: str = None,
-    authors: Optional[List[str]] = None,
+    authors: list[str] | None = None,
     verify_integrity: bool = True,
     integrity_filter=None,
-    review_sections: Optional[List[LiteratureReviewSection]] = None,
+    review_sections: list[LiteratureReviewSection] | None = None,
 ) -> PresentationResult:
     """Generate a complete symposium presentation from a paper corpus.
 
@@ -1277,7 +1272,7 @@ async def generate_symposium_presentation(
 
 
 def save_presentation_html(
-    slides: List[Slide],
+    slides: list[Slide],
     config: PresentationConfig,
     output_path: str,
 ) -> str:
@@ -1289,11 +1284,11 @@ def save_presentation_html(
 
 
 def generate_presentation_from_review(
-    review_sections: List[LiteratureReviewSection],
-    papers: List[PaperMetadata],
-    chains: Optional[List[CausalChain]] = None,
-    output_path: Optional[str] = None,
-    config: Optional[PresentationConfig] = None,
+    review_sections: list[LiteratureReviewSection],
+    papers: list[PaperMetadata],
+    chains: list[CausalChain] | None = None,
+    output_path: str | None = None,
+    config: PresentationConfig | None = None,
 ) -> str:
     """Generate a presentation from existing literature review sections.
 

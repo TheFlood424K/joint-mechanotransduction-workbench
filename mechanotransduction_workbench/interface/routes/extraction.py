@@ -1,20 +1,23 @@
 """Extraction pipeline API routes."""
 
 from __future__ import annotations
-from typing import List, Optional, Dict, Any
-from fastapi import APIRouter, HTTPException, Query, Depends, BackgroundTasks
-from fastapi.responses import StreamingResponse
-from pydantic import BaseModel, Field
-from sqlalchemy.orm import Session
+
 import asyncio
 import logging
 from dataclasses import dataclass, field
-import uuid as uuid_module
+from typing import Any
 
-from mechanotransduction_workbench.core.database import get_db, PaperORM
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
+from fastapi.responses import StreamingResponse
+from pydantic import BaseModel, Field
+from sqlalchemy.orm import Session
+
+from mechanotransduction_workbench.ai.extraction import (
+    extract_batch,
+    extract_causal_chains,
+)
+from mechanotransduction_workbench.core.database import PaperORM, get_db
 from mechanotransduction_workbench.core.models import PaperMetadata
-from mechanotransduction_workbench.ai.extraction import extract_batch, ExtractionResult, extract_causal_chains, LocalQwenClient
-from mechanotransduction_workbench.core.config import settings
 
 
 @dataclass
@@ -24,22 +27,22 @@ class PipelineState:
     papers_collected: int = 0
     papers_extracted: int = 0
     chains_extracted: int = 0
-    current_paper: Optional[str] = None
+    current_paper: str | None = None
     status: str = "running"
-    results: List[Dict[str, Any]] = field(default_factory=list)
-    errors: List[str] = field(default_factory=list)
-    error: Optional[str] = None
+    results: list[dict[str, Any]] = field(default_factory=list)
+    errors: list[str] = field(default_factory=list)
+    error: str | None = None
 
 logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
 # Store for background tasks
-_extraction_tasks: Dict[str, PipelineState] = {}
+_extraction_tasks: dict[str, PipelineState] = {}
 
 
 class ExtractionRequest(BaseModel):
-    paper_ids: List[str] = Field(default_factory=list)
+    paper_ids: list[str] = Field(default_factory=list)
     max_concurrent: int = Field(default=3, ge=1, le=10)
     use_integrity_check: bool = True
 
@@ -47,9 +50,9 @@ class ExtractionRequest(BaseModel):
 class ExtractionStatusResponse(BaseModel):
     task_id: str
     status: str  # "running", "completed", "failed"
-    progress: Dict[str, Any]
-    results: Optional[List[Dict[str, Any]]] = None
-    error: Optional[str] = None
+    progress: dict[str, Any]
+    results: list[dict[str, Any]] | None = None
+    error: str | None = None
 
 
 class SingleExtractionRequest(BaseModel):
@@ -128,7 +131,7 @@ async def run_extraction(
 
 async def _run_extraction_task(
     task_id: str,
-    papers: List[PaperMetadata],
+    papers: list[PaperMetadata],
     max_concurrent: int,
     use_integrity: bool
 ):
@@ -146,7 +149,10 @@ async def _run_extraction_task(
 
         # Integrity check
         if use_integrity:
-            from mechanotransduction_workbench.core.integrity import verify_generated_text, build_integrity_index
+            from mechanotransduction_workbench.core.integrity import (
+                build_integrity_index,
+                verify_generated_text,
+            )
             build_integrity_index()
 
             for result in results:
@@ -202,7 +208,7 @@ async def get_extraction_status(task_id: str):
     )
 
 
-@router.post("/single", response_model=Dict[str, Any])
+@router.post("/single", response_model=dict[str, Any])
 async def extract_single_paper(
     request: SingleExtractionRequest,
     db: Session = Depends(get_db)
@@ -239,7 +245,10 @@ async def extract_single_paper(
         result = await extract_causal_chains(paper)
 
         # Integrity check
-        from mechanotransduction_workbench.core.integrity import verify_generated_text, build_integrity_index
+        from mechanotransduction_workbench.core.integrity import (
+            build_integrity_index,
+            verify_generated_text,
+        )
         build_integrity_index()
 
         for chain in result.extracted_chains:

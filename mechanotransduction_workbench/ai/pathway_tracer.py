@@ -7,21 +7,17 @@ amplification factors, and quantitative modeling.
 """
 
 from __future__ import annotations
-from typing import List, Dict, Any, Optional, Set, Tuple
+
+import math
+from collections import defaultdict
 from dataclasses import dataclass, field
 from enum import Enum
-from collections import defaultdict
-import math
-import json
+
 from loguru import logger
 
 from mechanotransduction_workbench.core.models import (
-    CausalChain, Stimulus, Transducer, IntracellularSignal,
-    TranscriptionFactorActivation, CytokineOutput,
-    StimulusType, ChannelType, CellType, TranscriptionFactor,
-    Cytokine, DiseaseContext,
+    CausalChain,
 )
-
 
 # ─── Pathway component categories ─────────────────────────────────────────────
 
@@ -38,7 +34,7 @@ class PathwayComponent:
     """A node in the mechanotransduction pathway graph."""
     component_type: ComponentType
     name: str
-    identifiers: List[str] = field(default_factory=list)  # aliases, gene names, etc.
+    identifiers: list[str] = field(default_factory=list)  # aliases, gene names, etc.
     weight: float = 1.0  # base probability/weight of this component being involved
 
 
@@ -55,12 +51,12 @@ class PathwayEdge:
 @dataclass
 class PathwayTrace:
     """A computed path through the pathway graph."""
-    components: List[str] = field(default_factory=list)
-    edges: List[Tuple[str, str, str]] = field(default_factory=list)  # (source, target, interaction)
+    components: list[str] = field(default_factory=list)
+    edges: list[tuple[str, str, str]] = field(default_factory=list)  # (source, target, interaction)
     total_probability: float = 0.0
     amplification_factor: float = 1.0
-    cytokine_output: List[str] = field(default_factory=list)
-    notes: Optional[str] = None
+    cytokine_output: list[str] = field(default_factory=list)
+    notes: str | None = None
 
 
 # ─── Core pathway graph definition ───────────────────────────────────────────
@@ -202,9 +198,9 @@ class MechanotransductionPathway:
     ]
 
     def __init__(self):
-        self.components: Dict[str, PathwayComponent] = {}
-        self.edges: Dict[Tuple[str, str], PathwayEdge] = {}
-        self.adjacency: Dict[str, List[str]] = defaultdict(list)
+        self.components: dict[str, PathwayComponent] = {}
+        self.edges: dict[tuple[str, str], PathwayEdge] = {}
+        self.adjacency: dict[str, list[str]] = defaultdict(list)
 
         # Initialize with defaults
         self._load_defaults()
@@ -231,7 +227,7 @@ class MechanotransductionPathway:
 
         logger.info(f"Pathway graph loaded: {len(self.components)} components, {len(self.edges)} edges")
 
-    def update_from_chains(self, chains: List[CausalChain]):
+    def update_from_chains(self, chains: list[CausalChain]):
         """Update transition probabilities based on evidence from extracted chains."""
         for chain in chains:
             # Extract component names from chain
@@ -265,7 +261,7 @@ class MechanotransductionPathway:
 
         logger.info(f"Pathway updated with {len(chains)} chains")
 
-    def _chain_to_components(self, chain: CausalChain) -> List[str]:
+    def _chain_to_components(self, chain: CausalChain) -> list[str]:
         """Convert a CausalChain to ordered component names."""
         components = []
 
@@ -297,7 +293,7 @@ class MechanotransductionPathway:
         end: str,
         min_probability: float = 0.3,
         max_depth: int = 10,
-    ) -> List[PathwayTrace]:
+    ) -> list[PathwayTrace]:
         """Find all paths from start to end component with probability threshold.
 
         Uses a depth-first search with probability multiplication.
@@ -326,12 +322,12 @@ class MechanotransductionPathway:
         self,
         current: str,
         target: str,
-        visited: List[str],
-        edge_list: List[Tuple[str, str, str]],
+        visited: list[str],
+        edge_list: list[tuple[str, str, str]],
         prob: float,
         min_prob: float,
         max_depth: int,
-        results: List[PathwayTrace],
+        results: list[PathwayTrace],
     ):
         """Depth-first search for pathway traces."""
         if len(visited) > max_depth:
@@ -370,10 +366,10 @@ class MechanotransductionPathway:
         self,
         stimulus: str,
         channel: str,
-        signal: Optional[str],
+        signal: str | None,
         tf: str,
         cytokine: str,
-    ) -> Tuple[float, List[Tuple[str, str, str]]]:
+    ) -> tuple[float, list[tuple[str, str, str]]]:
         """Compute the probability of a specific pathway: stimulus → channel → signal → TF → cytokine."""
         path = [stimulus, channel]
         if signal:
@@ -523,13 +519,13 @@ class TraceResult:
     """Result of pathway tracing from stimulus to cytokine."""
     stimulus: str
     channel: str
-    signals: List[str]
-    transcription_factors: List[str]
-    cytokine_output: List[str]
+    signals: list[str]
+    transcription_factors: list[str]
+    cytokine_output: list[str]
     probability: float
     confidence: str  # "high", "medium", "low"
     amplification: float
-    pathway_steps: List[str] = field(default_factory=list)
+    pathway_steps: list[str] = field(default_factory=list)
     evidence_count: int = 0
 
 
@@ -538,7 +534,7 @@ class PressurePathwayTracer:
     to inflammatory cytokines via NF-κB and other transcription factors.
     """
 
-    def __init__(self, pathway: Optional[MechanotransductionPathway] = None):
+    def __init__(self, pathway: MechanotransductionPathway | None = None):
         self.pathway = pathway or MechanotransductionPathway()
 
     def trace_pressure_to_cytokine(
@@ -558,8 +554,6 @@ class PressurePathwayTracer:
         amplification = self.pathway.get_amplification_factor(
             "barometric_pressure_drop", cytokine
         )
-
-        components = [e[0] for e in edges] + [edges[-1][1] if edges else cytokine] if edges else path
 
         confidence = "high" if probability > 0.5 else "medium" if probability > 0.2 else "low"
 
@@ -582,7 +576,7 @@ class PressurePathwayTracer:
             evidence_count=evidence_count,
         )
 
-    def trace_all_pressure_pathways(self) -> Dict[str, List[TraceResult]]:
+    def trace_all_pressure_pathways(self) -> dict[str, list[TraceResult]]:
         """Trace all canonical pressure → cytokine pathways for target cytokines."""
         results = {}
 
@@ -599,9 +593,9 @@ class PressurePathwayTracer:
 
     def rank_pathways(
         self,
-        traces: List[TraceResult],
+        traces: list[TraceResult],
         top_n: int = 10,
-    ) -> List[TraceResult]:
+    ) -> list[TraceResult]:
         """Rank pathway traces by probability × amplification."""
         scored = []
         for t in traces:
@@ -631,4 +625,4 @@ def trace_pressure_pathway(
     return tracer.trace_pressure_to_cytokine(cytokine=cytokine, channel=channel)
 
 
-_default_pathway: Optional[MechanotransductionPathway] = None
+_default_pathway: MechanotransductionPathway | None = None

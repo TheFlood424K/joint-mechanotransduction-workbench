@@ -1,11 +1,13 @@
 """PDF ingestion and text extraction for local papers."""
 
 from __future__ import annotations
-from typing import Optional, List, Dict, Any
+
 from pathlib import Path
+from typing import Any
+
 import pdfplumber
-import PyPDF2
 from loguru import logger
+from pypdf import PdfReader
 
 
 class PDFIngestor:
@@ -25,35 +27,35 @@ class PDFIngestor:
                     if page_text:
                         text_parts.append(f"--- Page {i+1} ---\n{page_text}")
         except Exception as e:
-            logger.warning(f"pdfplumber failed for {pdf_path}: {e}, trying PyPDF2")
-            return self._extract_with_pypdf2(pdf_path)
+            logger.warning(f"pdfplumber failed for {pdf_path}: {e}, trying pypdf")
+            return self._extract_with_pypdf(pdf_path)
 
         return "\n\n".join(text_parts)
 
-    def _extract_with_pypdf2(self, pdf_path: Path) -> str:
-        """Fallback extraction using PyPDF2."""
+    def _extract_with_pypdf(self, pdf_path: Path) -> str:
+        """Fallback extraction using pypdf."""
         text_parts = []
 
         try:
             with open(pdf_path, "rb") as f:
-                reader = PyPDF2.PdfReader(f)
+                reader = PdfReader(f)
                 for i, page in enumerate(reader.pages):
                     page_text = page.extract_text()
                     if page_text:
                         text_parts.append(f"--- Page {i+1} ---\n{page_text}")
         except Exception as e:
-            logger.error(f"PyPDF2 also failed for {pdf_path}: {e}")
+            logger.error(f"pypdf also failed for {pdf_path}: {e}")
             return ""
 
         return "\n\n".join(text_parts)
 
-    def extract_metadata(self, pdf_path: Path) -> Dict[str, Any]:
+    def extract_metadata(self, pdf_path: Path) -> dict[str, Any]:
         """Extract PDF metadata."""
         metadata = {}
 
         try:
             with open(pdf_path, "rb") as f:
-                reader = PyPDF2.PdfReader(f)
+                reader = PdfReader(f)
                 if reader.metadata:
                     metadata = {
                         "title": reader.metadata.get("/Title", ""),
@@ -69,7 +71,7 @@ class PDFIngestor:
 
         return metadata
 
-    def extract_sections(self, pdf_path: Path) -> Dict[str, str]:
+    def extract_sections(self, pdf_path: Path) -> dict[str, str]:
         """Attempt to extract structured sections from PDF."""
         full_text = self.extract_text(pdf_path)
 
@@ -110,7 +112,7 @@ class PDFIngestor:
 
         return sections
 
-    def ingest_pdf(self, pdf_path: Path) -> Dict[str, Any]:
+    def ingest_pdf(self, pdf_path: Path) -> dict[str, Any]:
         """Full PDF ingestion: text, metadata, and sections."""
         logger.info(f"Ingesting PDF: {pdf_path}")
 
@@ -127,7 +129,7 @@ class PDFIngestor:
         }
 
 
-def ingest_pdf_directory(pdf_dir: Path, pattern: str = "*.pdf") -> List[Dict[str, Any]]:
+def ingest_pdf_directory(pdf_dir: Path, pattern: str = "*.pdf") -> list[dict[str, Any]]:
     """Ingest all PDFs in a directory."""
     ingestor = PDFIngestor()
     results = []

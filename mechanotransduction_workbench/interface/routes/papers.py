@@ -1,21 +1,22 @@
 """Paper management API routes."""
 
 from __future__ import annotations
-from typing import List, Optional, Dict, Any
-from fastapi import APIRouter, HTTPException, Query, Depends
-from pydantic import BaseModel, Field
-from sqlalchemy.orm import Session
-from sqlalchemy import func, desc
-import logging
-import asyncio
 
-from mechanotransduction_workbench.core.database import get_db, PaperORM, CausalChainORM
-from mechanotransduction_workbench.core.models import PaperMetadata, StimulusType, ChannelType, CellType, DiseaseContext
-from mechanotransduction_workbench.core.vector_store import get_vector_store
+import asyncio
+import logging
+from typing import Any
+
+from fastapi import APIRouter, Depends, HTTPException, Query
+from pydantic import BaseModel, Field
+from sqlalchemy import desc, func
+from sqlalchemy.orm import Session
+
+from mechanotransduction_workbench.ai import DEFAULT_QUERIES as MECHANOTRANSDUCTION_QUERIES
 from mechanotransduction_workbench.ai.pubmed_client import PubMedClient
 from mechanotransduction_workbench.ai.semantic_scholar_client import SemanticScholarClient
-from mechanotransduction_workbench.ai import DEFAULT_QUERIES as MECHANOTRANSDUCTION_QUERIES
 from mechanotransduction_workbench.core.config import settings
+from mechanotransduction_workbench.core.database import CausalChainORM, PaperORM, get_db
+from mechanotransduction_workbench.core.vector_store import get_vector_store
 
 logger = logging.getLogger(__name__)
 
@@ -27,53 +28,53 @@ class PaperSearchRequest(BaseModel):
     query: str
     max_results: int = Field(default=20, ge=1, le=100)
     source: str = Field(default="pubmed", pattern="^(pubmed|semantic_scholar|both)$")
-    date_from: Optional[str] = None
-    date_to: Optional[str] = None
+    date_from: str | None = None
+    date_to: str | None = None
 
 
 class PaperSearchResponse(BaseModel):
-    papers: List[Dict[str, Any]]
+    papers: list[dict[str, Any]]
     total: int
     query: str
 
 
 class PaperResponse(BaseModel):
     id: str
-    pmid: Optional[str] = None
-    doi: Optional[str] = None
+    pmid: str | None = None
+    doi: str | None = None
     title: str
-    authors: List[str] = []
-    journal: Optional[str] = None
-    publication_year: Optional[int] = None
-    abstract: Optional[str] = None
-    keywords: List[str] = []
-    study_type: Optional[str] = None
-    cell_types: List[str] = []
-    disease_contexts: List[str] = []
-    species: List[str] = []
+    authors: list[str] = []
+    journal: str | None = None
+    publication_year: int | None = None
+    abstract: str | None = None
+    keywords: list[str] = []
+    study_type: str | None = None
+    cell_types: list[str] = []
+    disease_contexts: list[str] = []
+    species: list[str] = []
     causal_chain_count: int = 0
     has_full_text: bool = False
     has_pdf: bool = False
 
 
 class PaperDetailResponse(PaperResponse):
-    full_text: Optional[str] = None
-    pdf_path: Optional[str] = None
-    causal_chains: List[Dict[str, Any]] = []
+    full_text: str | None = None
+    pdf_path: str | None = None
+    causal_chains: list[dict[str, Any]] = []
 
 
 class CollectionRequest(BaseModel):
-    queries: Optional[List[str]] = None
+    queries: list[str] | None = None
     max_per_query: int = Field(default=15, ge=1, le=50)
-    pdf_directory: Optional[str] = None
+    pdf_directory: str | None = None
 
 
 class CollectionResponse(BaseModel):
     status: str
     papers_collected: int
     chains_extracted: int
-    errors: List[str] = []
-    warnings: List[str] = []
+    errors: list[str] = []
+    warnings: list[str] = []
 
 
 # Helper functions
@@ -164,8 +165,8 @@ async def search_papers(
     query: str = Query(..., min_length=3),
     max_results: int = Query(20, ge=1, le=100),
     source: str = Query("pubmed", pattern="^(pubmed|semantic_scholar|both)$"),
-    date_from: Optional[str] = None,
-    date_to: Optional[str] = None,
+    date_from: str | None = None,
+    date_to: str | None = None,
     db: Session = Depends(get_db)
 ):
     """Search papers in local database."""
@@ -293,15 +294,16 @@ async def get_paper_chains(paper_id: str, db: Session = Depends(get_db)):
 @router.post("/collect", response_model=CollectionResponse)
 async def collect_literature(request: CollectionRequest):
     """Trigger literature collection pipeline."""
-    from mechanotransduction_workbench.ai.orchestration import run_full_pipeline
     from pathlib import Path
+
+    from mechanotransduction_workbench.ai.orchestration import run_full_pipeline
 
     pdf_dir = Path(request.pdf_directory) if request.pdf_directory else None
 
     try:
         result = await asyncio.wait_for(
             run_full_pipeline(
-                queries=request.queries or DEFAULT_QUERIES if request.queries else None,
+                queries=request.queries or MECHANOTRANSDUCTION_QUERIES if request.queries else None,
                 max_results=request.max_per_query,
                 pdf_dir=pdf_dir
             ),
@@ -408,7 +410,6 @@ async def get_stats(db: Session = Depends(get_db)):
 
     # By channel
     from mechanotransduction_workbench.core.database import TransducerORM
-    from mechanotransduction_workbench.core.models import ChannelType
     channels = db.query(
         TransducerORM.channel,
         func.count(TransducerORM.id)

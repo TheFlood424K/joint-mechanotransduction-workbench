@@ -6,27 +6,32 @@ academic text with citation tracking and plagiarism detection.
 """
 
 from __future__ import annotations
-from typing import List, Dict, Any, Optional, Tuple
+
+import json
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
-import json
-import asyncio
+from typing import Any
+
 from loguru import logger
 
-from mechanotransduction_workbench.core.models import (
-    PaperMetadata, ChannelType, Cytokine,
-)
 from mechanotransduction_workbench.ai.synthesis import (
-    SynthesisAgent, LiteratureReviewSection,
-    generate_literature_review, export_review_markdown,
+    LiteratureReviewSection,
+    SynthesisAgent,
+    export_review_markdown,
 )
 from mechanotransduction_workbench.core.integrity import (
-    DirectMatchVectorFilter, VerificationLogger, IntegrityConfig,
-    build_integrity_index, verify_generated_text, check_citation_coverage,
-    AcademicIntegrityViolation, get_integrity_config,
+    AcademicIntegrityViolation,
+    DirectMatchVectorFilter,
+    VerificationLogger,
+    build_integrity_index,
+    check_citation_coverage,
+    get_integrity_config,
+    verify_generated_text,
 )
-
+from mechanotransduction_workbench.core.models import (
+    PaperMetadata,
+)
 
 # ─── Data models ───────────────────────────────────────────────────────────
 
@@ -34,28 +39,28 @@ from mechanotransduction_workbench.core.integrity import (
 class CompilationResult:
     """Result of core text compilation."""
     markdown_content: str
-    review_sections: List[LiteratureReviewSection]
-    integrity_report: Dict[str, Any]
-    citations_covered: List[str]
-    citations_missing: List[str]
+    review_sections: list[LiteratureReviewSection]
+    integrity_report: dict[str, Any]
+    citations_covered: list[str]
+    citations_missing: list[str]
     word_count: int
     section_count: int
     compiled_at: datetime = field(default_factory=datetime.utcnow)
-    warnings: List[str] = field(default_factory=list)
-    errors: List[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+    errors: list[str] = field(default_factory=list)
 
 
 @dataclass
 class CompilationConfig:
     """Configuration for text compilation."""
     topic: str = "Mechanosensitive Ion Channels in Rheumatic Conditions"
-    sections: Optional[List[str]] = None
-    authors: List[str] = field(default_factory=lambda: ["Research Team"])
+    sections: list[str] | None = None
+    authors: list[str] = field(default_factory=lambda: ["Research Team"])
     abstract: str = ""
     target_word_count: int = 5000
     strict_integrity: bool = True
     verify_citations: bool = True
-    output_path: Optional[str] = None
+    output_path: str | None = None
 
 
 # ─── Core compilation logic ────────────────────────────────────────────────
@@ -73,8 +78,8 @@ class CoreTextCompiler:
 
     def __init__(
         self,
-        config: Optional[CompilationConfig] = None,
-        integrity_filter: Optional[DirectMatchVectorFilter] = None,
+        config: CompilationConfig | None = None,
+        integrity_filter: DirectMatchVectorFilter | None = None,
     ):
         self.config = config or CompilationConfig()
         self.integrity_filter = integrity_filter
@@ -82,9 +87,9 @@ class CoreTextCompiler:
 
     async def compile_literature_review(
         self,
-        papers: List[PaperMetadata],
-        additional_sources: Optional[Dict[str, str]] = None,
-        review_sections: Optional[List[LiteratureReviewSection]] = None,
+        papers: list[PaperMetadata],
+        additional_sources: dict[str, str] | None = None,
+        review_sections: list[LiteratureReviewSection] | None = None,
     ) -> CompilationResult:
         """Compile complete literature review with integrity verification.
 
@@ -251,7 +256,7 @@ class CoreTextCompiler:
 
         return result
 
-    def _build_outline_string(self, sections: List[LiteratureReviewSection]) -> str:
+    def _build_outline_string(self, sections: list[LiteratureReviewSection]) -> str:
         """Build outline string for integrity tracking."""
         return "\n".join(f"## {s.title}" for s in sections)
 
@@ -265,13 +270,13 @@ class CoreTextCompiler:
 # ─── Convenience functions ─────────────────────────────────────────────────
 
 async def compile_review_with_integrity(
-    papers: List[PaperMetadata],
+    papers: list[PaperMetadata],
     topic: str = "Mechanosensitive Ion Channels in Rheumatic Conditions",
-    sections: Optional[List[str]] = None,
-    authors: Optional[List[str]] = None,
-    output_path: Optional[str] = None,
+    sections: list[str] | None = None,
+    authors: list[str] | None = None,
+    output_path: str | None = None,
     strict: bool = True,
-    review_sections: Optional[List["LiteratureReviewSection"]] = None,
+    review_sections: list[LiteratureReviewSection] | None = None,
 ) -> CompilationResult:
     """Convenience function to compile a review with full integrity checking.
 
@@ -306,11 +311,11 @@ async def compile_review_with_integrity(
 
 
 async def generate_final_report(
-    papers: List[PaperMetadata],
+    papers: list[PaperMetadata],
     output_dir: str = "./output",
     topic: str = "Mechanosensitive Ion Channels in Rheumatic Conditions",
-    review_sections: Optional[List["LiteratureReviewSection"]] = None,
-) -> Dict[str, str]:
+    review_sections: list[LiteratureReviewSection] | None = None,
+) -> dict[str, str]:
     """Generate the complete final report package.
 
     Produces:
@@ -384,11 +389,11 @@ async def generate_final_report(
 # ─── Batch compilation for multiple topics ────────────────────────────────
 
 async def compile_multiple_reviews(
-    papers: List[PaperMetadata],
-    topics: List[str],
+    papers: list[PaperMetadata],
+    topics: list[str],
     output_dir: str = "./output",
-    shared_integrity_filter: Optional[DirectMatchVectorFilter] = None,
-) -> List[CompilationResult]:
+    shared_integrity_filter: DirectMatchVectorFilter | None = None,
+) -> list[CompilationResult]:
     """Compile multiple reviews for different topics from the same paper corpus.
 
     Uses a shared integrity filter for consistency across reviews.
@@ -415,14 +420,14 @@ async def compile_multiple_reviews(
 # ─── CLI integration ──────────────────────────────────────────────────────
 
 async def cli_compile(
-    paper_ids: Optional[List[str]] = None,
+    paper_ids: list[str] | None = None,
     topic: str = "Mechanosensitive Ion Channels in Rheumatic Conditions",
-    sections: Optional[List[str]] = None,
-    output: Optional[str] = None,
+    sections: list[str] | None = None,
+    output: str | None = None,
     strict: bool = True,
 ):
     """CLI entry point for text compilation."""
-    from mechanotransduction_workbench.core.database import get_db, PaperORM, orm_to_paper
+    from mechanotransduction_workbench.core.database import PaperORM, get_db, orm_to_paper
 
     db = next(get_db())
     try:

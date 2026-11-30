@@ -1,12 +1,15 @@
 """NCBI PubMed API client for literature retrieval."""
 
 from __future__ import annotations
-from typing import List, Optional, Dict, Any
+
 from datetime import datetime
+from typing import Any
+
+import defusedxml.ElementTree as ET
 import httpx
-import xml.etree.ElementTree as ET
-from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
+from defusedxml.common import DefusedXmlException
 from loguru import logger
+from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential
 
 from mechanotransduction_workbench.core.config import settings
 from mechanotransduction_workbench.core.models import PaperMetadata
@@ -17,7 +20,7 @@ class PubMedClient:
 
     BASE_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 
-    def __init__(self, api_key: Optional[str] = None, email: Optional[str] = None):
+    def __init__(self, api_key: str | None = None, email: str | None = None):
         self.api_key = api_key or settings.ncbi_api_key
         self.email = email or settings.ncbi_email
         self.rate_limit = settings.pubmed_rate_limit
@@ -37,7 +40,7 @@ class PubMedClient:
             await asyncio.sleep(min_interval - elapsed)
         self._last_request_time = time.time()
 
-    def _build_params(self, base_params: Dict[str, Any]) -> Dict[str, Any]:
+    def _build_params(self, base_params: dict[str, Any]) -> dict[str, Any]:
         """Build request parameters with API key and email."""
         params = base_params.copy()
         if self.api_key:
@@ -57,9 +60,9 @@ class PubMedClient:
         max_results: int = 100,
         offset: int = 0,
         sort: str = "relevance",
-        date_from: Optional[datetime] = None,
-        date_to: Optional[datetime] = None,
-    ) -> List[str]:
+        date_from: datetime | None = None,
+        date_to: datetime | None = None,
+    ) -> list[str]:
         """Search PubMed and return list of PMIDs."""
         await self._rate_limit()
 
@@ -92,7 +95,7 @@ class PubMedClient:
         wait=wait_exponential(multiplier=1, min=2, max=10),
         retry=retry_if_exception_type((httpx.RequestError, httpx.HTTPStatusError))
     )
-    async def fetch_details(self, pmids: List[str]) -> List[PaperMetadata]:
+    async def fetch_details(self, pmids: list[str]) -> list[PaperMetadata]:
         """Fetch detailed records for PMIDs."""
         if not pmids:
             return []
@@ -111,13 +114,13 @@ class PubMedClient:
 
         return self._parse_xml(response.text)
 
-    def _parse_xml(self, xml_text: str) -> List[PaperMetadata]:
+    def _parse_xml(self, xml_text: str) -> list[PaperMetadata]:
         """Parse PubMed XML response into PaperMetadata objects."""
         papers = []
 
         try:
             root = ET.fromstring(xml_text)
-        except ET.ParseError as e:
+        except (ET.ParseError, DefusedXmlException) as e:
             logger.error(f"Failed to parse PubMed XML: {e}")
             return papers
 
@@ -132,7 +135,7 @@ class PubMedClient:
 
         return papers
 
-    def _parse_article(self, article_elem: ET.Element) -> Optional[PaperMetadata]:
+    def _parse_article(self, article_elem: ET.Element) -> PaperMetadata | None:
         """Parse a single PubmedArticle element."""
         # PMID
         pmid_elem = article_elem.find(".//PMID")
@@ -230,7 +233,7 @@ class PubMedClient:
         query: str,
         max_results: int = 50,
         **kwargs
-    ) -> List[PaperMetadata]:
+    ) -> list[PaperMetadata]:
         """Convenience method: search and fetch in one call."""
         pmids = await self.search(query, max_results=max_results, **kwargs)
         return await self.fetch_details(pmids)

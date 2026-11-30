@@ -7,25 +7,29 @@ all output is properly synthesized and cited.
 """
 
 from __future__ import annotations
-from typing import List, Dict, Any, Optional, Set, Tuple
-from dataclasses import dataclass, field
+
 from collections import defaultdict
+from dataclasses import dataclass, field
 from datetime import datetime
+from typing import Any
+
 from loguru import logger
 
-from mechanotransduction_workbench.core.models import (
-    PaperMetadata, CausalChain, ChannelType, Cytokine, TranscriptionFactor,
-    StimulusType, CellType, DiseaseContext, Stimulus, Transducer,
-    IntracellularSignal, TranscriptionFactorActivation, CytokineOutput,
+from mechanotransduction_workbench.ai.synthesis import (
+    LiteratureReviewSection,
+    SynthesisAgent,
 )
 from mechanotransduction_workbench.core.integrity import (
-    verify_generated_text, build_integrity_index, get_integrity_filter,
+    get_integrity_filter,
     get_verification_logger,
+    verify_generated_text,
 )
-from mechanotransduction_workbench.ai.synthesis import (
-    SynthesisAgent, LiteratureReviewSection,
+from mechanotransduction_workbench.core.models import (
+    ChannelType,
+    Cytokine,
+    PaperMetadata,
+    TranscriptionFactor,
 )
-
 
 # ─── Section 1 structural breakdown data models ───────────────────────────────
 
@@ -33,11 +37,11 @@ from mechanotransduction_workbench.ai.synthesis import (
 class TopicCoverage:
     """Tracks how well a topic is covered by the paper corpus."""
     topic: str
-    relevant_papers: List[str]  # paper IDs
-    relevant_chains: List[str]  # chain IDs
-    key_findings: List[str]
+    relevant_papers: list[str]  # paper IDs
+    relevant_chains: list[str]  # chain IDs
+    key_findings: list[str]
     strength: str  # "strong", "moderate", "weak", "gap"
-    supporting_evidence: List[Dict[str, Any]]
+    supporting_evidence: list[dict[str, Any]]
 
 
 @dataclass
@@ -45,11 +49,11 @@ class SectionOutline:
     """Structural outline for a review section."""
     title: str
     purpose: str
-    key_points: List[str]
-    required_citations: List[str]
+    key_points: list[str]
+    required_citations: list[str]
     word_target: int
-    subsections: List["SectionOutline"] = field(default_factory=list)
-    coverage: List[TopicCoverage] = field(default_factory=list)
+    subsections: list[SectionOutline] = field(default_factory=list)
+    coverage: list[TopicCoverage] = field(default_factory=list)
 
     def total_word_target(self) -> int:
         """Sum of this section and all subsections."""
@@ -65,9 +69,9 @@ class DraftStructure:
     section_title: str
     overall_purpose: str
     outline: SectionOutline
-    paper_inventory: Dict[str, int]  # paper_id -> relevance_score
-    topic_gaps: List[str]
-    citation_map: Dict[str, List[str]]  # paper_id -> key points cited
+    paper_inventory: dict[str, int]  # paper_id -> relevance_score
+    topic_gaps: list[str]
+    citation_map: dict[str, list[str]]  # paper_id -> key points cited
     integrity_verified: bool = False
     created_at: datetime = field(default_factory=datetime.utcnow)
 
@@ -131,13 +135,13 @@ KEY_TFS = [TranscriptionFactor.NF_KB, TranscriptionFactor.AP1, TranscriptionFact
 class Section1DraftBuilder:
     """Builds structural breakdown for Section 1 (Introduction) of the review."""
 
-    def __init__(self, papers: List[PaperMetadata]):
+    def __init__(self, papers: list[PaperMetadata]):
         self.papers = papers
         self.integrity_filter = get_integrity_filter()
         self.verification_logger = get_verification_logger()
         logger.info(f"Section1DraftBuilder initialized with {len(papers)} papers")
 
-    def analyze_coverage(self) -> List[TopicCoverage]:
+    def analyze_coverage(self) -> list[TopicCoverage]:
         """Analyze how well each topic is covered by the paper corpus."""
         coverages = []
 
@@ -240,7 +244,7 @@ class Section1DraftBuilder:
 
         return coverages
 
-    def _extract_keywords(self, topic: str) -> List[str]:
+    def _extract_keywords(self, topic: str) -> list[str]:
         """Extract searchable keywords from a topic title."""
         # Simple keyword extraction - split on spaces and special chars
         keywords = []
@@ -255,7 +259,7 @@ class Section1DraftBuilder:
                 keywords.append(channel)
         return keywords
 
-    def build_outline(self, coverages: List[TopicCoverage]) -> SectionOutline:
+    def build_outline(self, coverages: list[TopicCoverage]) -> SectionOutline:
         """Build structural outline for Section 1 based on coverage analysis."""
         outline = SectionOutline(
             title="Introduction: Mechanosensitive Ion Channels in Joint Pathophysiology",
@@ -310,7 +314,7 @@ class Section1DraftBuilder:
 
         return outline
 
-    def build_citation_map(self, coverages: List[TopicCoverage]) -> Dict[str, List[str]]:
+    def build_citation_map(self, coverages: list[TopicCoverage]) -> dict[str, list[str]]:
         """Map paper IDs to key points they support."""
         citation_map = defaultdict(list)
 
@@ -325,7 +329,7 @@ class Section1DraftBuilder:
 
         return dict(citation_map)
 
-    def identify_gaps(self, coverages: List[TopicCoverage]) -> List[str]:
+    def identify_gaps(self, coverages: list[TopicCoverage]) -> list[str]:
         """Identify topic gaps in the corpus."""
         gaps = []
         for cov in coverages:
@@ -337,7 +341,7 @@ class Section1DraftBuilder:
                 )
         return gaps
 
-    def build_paper_inventory(self) -> Dict[str, int]:
+    def build_paper_inventory(self) -> dict[str, int]:
         """Build a relevance-scored inventory of all papers."""
         inventory = {}
         topic_keywords = set()
@@ -459,7 +463,7 @@ class Section1DraftBuilder:
 
 # ─── Convenience functions ────────────────────────────────────────────────────
 
-def build_section1_structure(papers: List[PaperMetadata]) -> DraftStructure:
+def build_section1_structure(papers: list[PaperMetadata]) -> DraftStructure:
     """Build Section 1 draft structural breakdown from a list of papers.
 
     This is the main entry point for Phase 2 Section 1 draft structural breakdown.
@@ -468,7 +472,7 @@ def build_section1_structure(papers: List[PaperMetadata]) -> DraftStructure:
     return builder.build_draft_structure()
 
 
-def build_section1_markdown(papers: List[PaperMetadata]) -> str:
+def build_section1_markdown(papers: list[PaperMetadata]) -> str:
     """Generate Section 1 structural breakdown as Markdown."""
     builder = Section1DraftBuilder(papers)
     draft = builder.build_draft_structure()
@@ -476,8 +480,8 @@ def build_section1_markdown(papers: List[PaperMetadata]) -> str:
 
 
 async def generate_section1_content(
-    papers: List[PaperMetadata],
-    synthesis_agent: Optional[SynthesisAgent] = None,
+    papers: list[PaperMetadata],
+    synthesis_agent: SynthesisAgent | None = None,
 ) -> LiteratureReviewSection:
     """Generate actual Section 1 content using the AI synthesis agent.
 
@@ -536,8 +540,6 @@ Available Papers:
 Write the full Introduction section with proper citations. Use the structural outline
 as a guide but write original prose that synthesizes the findings."""
 
-    prompt = type("Prompt", (), {"system": system, "user": user})()
-
     if synthesis_agent is None:
         synthesis_agent = SynthesisAgent()
 
@@ -554,13 +556,15 @@ as a guide but write original prose that synthesizes the findings."""
 
         # Integrity verification
         try:
-            entry = verify_generated_text(
+            verify_generated_text(
                 content,
                 prompt=section_title,
                 raise_on_violation=False
             )
         except Exception:
-            entry = None
+            logger.opt(exception=True).debug(
+                f"Integrity verification failed for section {section_title!r}"
+            )
 
         section = LiteratureReviewSection(
             title=section_title,

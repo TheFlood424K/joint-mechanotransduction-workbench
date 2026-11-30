@@ -14,8 +14,9 @@ from __future__ import annotations
 
 import gzip
 import re
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable, Optional, Union
+from typing import Union
 
 import httpx
 import numpy as np
@@ -36,7 +37,7 @@ GSE55235_GROUP_RULES: dict[str, list[str]] = {
     "RA": ["rheumatoid"],
 }
 
-GroupRules = Union[dict[str, list[str]], Callable[[pd.Series], Optional[str]]]
+GroupRules = Union[dict[str, list[str]], Callable[[pd.Series], str | None]]
 
 
 def _stub(accession: str) -> str:
@@ -181,7 +182,7 @@ def assign_groups(metadata: pd.DataFrame, group_rules: GroupRules) -> pd.Series:
     characteristics; first matching group wins) or a callable taking a
     metadata row and returning a group name (or None to leave unassigned).
     """
-    assignments: dict[str, Optional[str]] = {}
+    assignments: dict[str, str | None] = {}
     for sid, row in metadata.iterrows():
         if callable(group_rules):
             assignments[sid] = group_rules(row)

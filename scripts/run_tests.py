@@ -21,7 +21,7 @@ def run_tests():
     print("Running tests...")
     print(f"Command: {' '.join(cmd)}")
 
-    result = subprocess.run(cmd, cwd=Path(__file__).parent.parent)
+    result = subprocess.run(cmd, cwd=Path(__file__).parent.parent, check=False)
     return result.returncode
 
 

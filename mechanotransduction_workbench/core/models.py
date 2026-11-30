@@ -1,11 +1,13 @@
 """Core biomedical data models for mechanotransduction research."""
 
 from __future__ import annotations
-from enum import Enum
-from typing import Optional, List, Dict, Any, Literal
-from pydantic import BaseModel, Field, field_validator
+
 from datetime import datetime
-from uuid import uuid4, UUID
+from enum import Enum
+from typing import Any, Literal
+from uuid import UUID, uuid4
+
+from pydantic import BaseModel, Field, field_validator
 
 
 class StimulusType(str, Enum):
@@ -128,10 +130,10 @@ class Stimulus(BaseModel):
     type: StimulusType
     magnitude: float
     unit: str  # Using str to allow flexible units
-    duration_seconds: Optional[float] = None
-    frequency_hz: Optional[float] = None
-    waveform: Optional[str] = None  # e.g., "sinusoidal", "square", "ramp"
-    description: Optional[str] = None
+    duration_seconds: float | None = None
+    frequency_hz: float | None = None
+    waveform: str | None = None  # e.g., "sinusoidal", "square", "ramp"
+    description: str | None = None
 
     @field_validator('unit', mode='before')
     @classmethod
@@ -146,34 +148,34 @@ class Transducer(BaseModel):
     """Mechanosensitive ion channel (transducer)."""
     id: UUID = Field(default_factory=uuid4)
     channel: ChannelType
-    expression_level: Optional[str] = None  # e.g., "high", "low", "induced", "knockdown", "knockout"
-    pharmacological_modulation: Optional[str] = None  # e.g., "GsMTx4", "Yoda1", "GSK205", "HC-067047"
-    genetic_modulation: Optional[str] = None  # e.g., "siRNA", "CRISPR", "overexpression"
-    notes: Optional[str] = None
+    expression_level: str | None = None  # e.g., "high", "low", "induced", "knockdown", "knockout"
+    pharmacological_modulation: str | None = None  # e.g., "GsMTx4", "Yoda1", "GSK205", "HC-067047"
+    genetic_modulation: str | None = None  # e.g., "siRNA", "CRISPR", "overexpression"
+    notes: str | None = None
 
 
 class IntracellularSignal(BaseModel):
     """Intracellular signaling event."""
     id: UUID = Field(default_factory=uuid4)
     signal_type: Literal["Ca2+_influx", "Ca2+_release", "ROS", "MAPK", "PI3K_AKT", "RHO_GTPASE", "OTHER"]
-    magnitude: Optional[float] = None
-    unit: Optional[str] = None
-    time_to_peak_seconds: Optional[float] = None
-    duration_seconds: Optional[float] = None
-    inhibitor_used: Optional[str] = None
-    notes: Optional[str] = None
+    magnitude: float | None = None
+    unit: str | None = None
+    time_to_peak_seconds: float | None = None
+    duration_seconds: float | None = None
+    inhibitor_used: str | None = None
+    notes: str | None = None
 
 
 class TranscriptionFactorActivation(BaseModel):
     """Transcription factor activation event."""
     id: UUID = Field(default_factory=uuid4)
     factor: TranscriptionFactor
-    activation_method: Optional[str] = None  # e.g., "nuclear_translocation", "phosphorylation", "DNA_binding"
-    fold_change: Optional[float] = None
-    p_value: Optional[float] = None
-    timepoint_hours: Optional[float] = None
-    inhibitor_used: Optional[str] = None
-    notes: Optional[str] = None
+    activation_method: str | None = None  # e.g., "nuclear_translocation", "phosphorylation", "DNA_binding"
+    fold_change: float | None = None
+    p_value: float | None = None
+    timepoint_hours: float | None = None
+    inhibitor_used: str | None = None
+    notes: str | None = None
 
 
 class CytokineOutput(BaseModel):
@@ -181,35 +183,35 @@ class CytokineOutput(BaseModel):
     id: UUID = Field(default_factory=uuid4)
     cytokine: Cytokine
     measurement_type: Literal["mRNA", "protein", "secreted_protein", "activity"]
-    fold_change: Optional[float] = None
-    absolute_value: Optional[float] = None
-    unit: Optional[str] = None
-    p_value: Optional[float] = None
-    timepoint_hours: Optional[float] = None
-    statistical_test: Optional[str] = None
-    notes: Optional[str] = None
+    fold_change: float | None = None
+    absolute_value: float | None = None
+    unit: str | None = None
+    p_value: float | None = None
+    timepoint_hours: float | None = None
+    statistical_test: str | None = None
+    notes: str | None = None
 
 
 class CausalChain(BaseModel):
     """Complete causal chain from stimulus to cytokine output."""
     id: UUID = Field(default_factory=uuid4)
     stimulus: Stimulus
-    transducers: List[Transducer] = Field(default_factory=list)
-    intracellular_signals: List[IntracellularSignal] = Field(default_factory=list)
-    transcription_factors: List[TranscriptionFactorActivation] = Field(default_factory=list)
-    cytokine_outputs: List[CytokineOutput] = Field(default_factory=list)
+    transducers: list[Transducer] = Field(default_factory=list)
+    intracellular_signals: list[IntracellularSignal] = Field(default_factory=list)
+    transcription_factors: list[TranscriptionFactorActivation] = Field(default_factory=list)
+    cytokine_outputs: list[CytokineOutput] = Field(default_factory=list)
 
     # Metadata
-    cell_type: Optional[CellType] = None
-    disease_context: Optional[DiseaseContext] = None
+    cell_type: CellType | None = None
+    disease_context: DiseaseContext | None = None
     species: str = "human"
     in_vivo: bool = False
 
     # Validation
     is_validated: bool = False
-    validation_notes: Optional[str] = None
+    validation_notes: str | None = None
 
-    def trace_pathway(self) -> List[str]:
+    def trace_pathway(self) -> list[str]:
         """Generate a human-readable pathway trace."""
         steps = []
         steps.append(f"Stimulus: {self.stimulus.type.value} ({self.stimulus.magnitude} {self.stimulus.unit})")
@@ -228,48 +230,48 @@ class CausalChain(BaseModel):
 class PaperMetadata(BaseModel):
     """Bibliographic metadata for a research paper."""
     id: UUID = Field(default_factory=uuid4)
-    pmid: Optional[str] = None
-    doi: Optional[str] = None
+    pmid: str | None = None
+    doi: str | None = None
     title: str
-    authors: List[str] = Field(default_factory=list)
-    journal: Optional[str] = None
-    publication_year: Optional[int] = None
-    publication_date: Optional[datetime] = None
-    abstract: Optional[str] = None
-    url: Optional[str] = None
-    keywords: List[str] = Field(default_factory=list)
+    authors: list[str] = Field(default_factory=list)
+    journal: str | None = None
+    publication_year: int | None = None
+    publication_date: datetime | None = None
+    abstract: str | None = None
+    url: str | None = None
+    keywords: list[str] = Field(default_factory=list)
 
     # Study details
-    study_type: Optional[Literal["in_vitro", "in_vivo", "ex_vivo", "clinical", "review", "meta_analysis"]] = None
-    cell_types: List[CellType] = Field(default_factory=list)
-    disease_contexts: List[DiseaseContext] = Field(default_factory=list)
-    species: List[str] = Field(default_factory=lambda: ["human"])
+    study_type: Literal["in_vitro", "in_vivo", "ex_vivo", "clinical", "review", "meta_analysis"] | None = None
+    cell_types: list[CellType] = Field(default_factory=list)
+    disease_contexts: list[DiseaseContext] = Field(default_factory=list)
+    species: list[str] = Field(default_factory=lambda: ["human"])
 
     # Extracted data
-    causal_chains: List[CausalChain] = Field(default_factory=list)
+    causal_chains: list[CausalChain] = Field(default_factory=list)
     extracted_at: datetime = Field(default_factory=datetime.utcnow)
     extraction_confidence: float = 1.0  # 0-1
 
     # Full text
-    full_text: Optional[str] = None
-    pdf_path: Optional[str] = None
+    full_text: str | None = None
+    pdf_path: str | None = None
 
     # Embeddings for vector search
-    embedding: Optional[List[float]] = None
+    embedding: list[float] | None = None
 
 
 class ExtractionResult(BaseModel):
     """Result of automated extraction from a paper."""
     paper: PaperMetadata
-    extracted_chains: List[CausalChain] = Field(default_factory=list)
-    extraction_errors: List[str] = Field(default_factory=list)
-    warnings: List[str] = Field(default_factory=list)
+    extracted_chains: list[CausalChain] = Field(default_factory=list)
+    extraction_errors: list[str] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
     processing_time_seconds: float = 0.0
 
 
 # Type aliases for convenience
-StimulusDict = Dict[str, Any]
-TransducerDict = Dict[str, Any]
-SignalDict = Dict[str, Any]
-TFDict = Dict[str, Any]
-CytokineDict = Dict[str, Any]
+StimulusDict = dict[str, Any]
+TransducerDict = dict[str, Any]
+SignalDict = dict[str, Any]
+TFDict = dict[str, Any]
+CytokineDict = dict[str, Any]

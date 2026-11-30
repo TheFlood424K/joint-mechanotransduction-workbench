@@ -18,8 +18,6 @@ dict assembled from the honors stores and artifacts, e.g.::
 
 from __future__ import annotations
 
-from typing import Optional
-
 
 def _item(requirement: str, artifact: str, done: bool, detail: str) -> dict:
     return {
@@ -44,7 +42,7 @@ def contract_checklist(state: dict) -> list[dict]:
         )
     )
 
-    pct: Optional[float] = state.get("peer_reviewed_pct")
+    pct: float | None = state.get("peer_reviewed_pct")
     pct_text = f"{pct:.1f}%" if pct is not None else "n/a"
     items.append(
         _item(

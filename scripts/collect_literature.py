@@ -8,7 +8,7 @@ from pathlib import Path
 # Add src to path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from src.ai.orchestration import run_full_pipeline, DEFAULT_QUERIES
+from src.ai.orchestration import DEFAULT_QUERIES, run_full_pipeline
 from src.core.database import init_db
 
 

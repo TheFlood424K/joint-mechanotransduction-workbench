@@ -1,17 +1,24 @@
 """Computational pathway analysis API routes."""
 
 from __future__ import annotations
-from typing import List, Optional, Dict, Any, Tuple
-from fastapi import APIRouter, HTTPException, Query, Depends
-from pydantic import BaseModel, Field
-from sqlalchemy.orm import Session
-from sqlalchemy import func, and_
-from collections import defaultdict
-import logging
-import numpy as np
 
-from mechanotransduction_workbench.core.database import get_db, CausalChainORM, TransducerORM, TranscriptionFactorORM, CytokineOutputORM
-from mechanotransduction_workbench.core.models import ChannelType, TranscriptionFactor, Cytokine, StimulusType, CellType, DiseaseContext
+import logging
+from collections import defaultdict
+from typing import Any
+
+import numpy as np
+from fastapi import APIRouter, Depends, Query
+from pydantic import BaseModel
+from sqlalchemy import func
+from sqlalchemy.orm import Session
+
+from mechanotransduction_workbench.core.database import (
+    CausalChainORM,
+    CytokineOutputORM,
+    TranscriptionFactorORM,
+    TransducerORM,
+    get_db,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -19,29 +26,29 @@ router = APIRouter()
 
 
 class PathwayAnalysisRequest(BaseModel):
-    channels: Optional[List[str]] = None
-    cell_types: Optional[List[str]] = None
-    disease_contexts: Optional[List[str]] = None
-    stimulus_types: Optional[List[str]] = None
+    channels: list[str] | None = None
+    cell_types: list[str] | None = None
+    disease_contexts: list[str] | None = None
+    stimulus_types: list[str] | None = None
 
 
 class ChannelExpressionProfile(BaseModel):
     channel: str
     total_chains: int
-    expression_levels: Dict[str, int]
-    modulation_types: Dict[str, int]
-    by_cell_type: Dict[str, int]
-    by_disease: Dict[str, int]
+    expression_levels: dict[str, int]
+    modulation_types: dict[str, int]
+    by_cell_type: dict[str, int]
+    by_disease: dict[str, int]
 
 
 class PathwayTrace(BaseModel):
-    stimulus: Dict[str, Any]
-    transducers: List[Dict[str, Any]]
-    signals: List[Dict[str, Any]]
-    transcription_factors: List[Dict[str, Any]]
-    cytokine_outputs: List[Dict[str, Any]]
-    cell_type: Optional[str]
-    disease_context: Optional[str]
+    stimulus: dict[str, Any]
+    transducers: list[dict[str, Any]]
+    signals: list[dict[str, Any]]
+    transcription_factors: list[dict[str, Any]]
+    cytokine_outputs: list[dict[str, Any]]
+    cell_type: str | None
+    disease_context: str | None
 
 
 class NetworkNode(BaseModel):
@@ -55,34 +62,34 @@ class NetworkEdge(BaseModel):
     source: str
     target: str
     count: int
-    interaction_type: Optional[str] = None
+    interaction_type: str | None = None
 
 
 class PathwayNetwork(BaseModel):
-    nodes: List[NetworkNode]
-    edges: List[NetworkEdge]
+    nodes: list[NetworkNode]
+    edges: list[NetworkEdge]
 
 
 class DifferentialExpressionRequest(BaseModel):
     channel: str
     condition_a: str  # e.g., "healthy"
     condition_b: str  # e.g., "osteoarthritis"
-    cell_type: Optional[str] = None
+    cell_type: str | None = None
 
 
 class DifferentialExpressionResult(BaseModel):
     channel: str
     condition_a: str
     condition_b: str
-    cell_type: Optional[str]
-    condition_a_stats: Dict[str, Any]
-    condition_b_stats: Dict[str, Any]
-    fold_change: Optional[float]
-    p_value: Optional[float]
+    cell_type: str | None
+    condition_a_stats: dict[str, Any]
+    condition_b_stats: dict[str, Any]
+    fold_change: float | None
+    p_value: float | None
     significant: bool
 
 
-@router.post("/channel-profile", response_model=List[ChannelExpressionProfile])
+@router.post("/channel-profile", response_model=list[ChannelExpressionProfile])
 async def get_channel_profiles(
     request: PathwayAnalysisRequest,
     db: Session = Depends(get_db)
@@ -142,11 +149,11 @@ async def get_channel_profiles(
     ]
 
 
-@router.get("/pathway-traces", response_model=List[PathwayTrace])
+@router.get("/pathway-traces", response_model=list[PathwayTrace])
 async def get_pathway_traces(
-    channel: Optional[str] = None,
-    cell_type: Optional[str] = None,
-    disease_context: Optional[str] = None,
+    channel: str | None = None,
+    cell_type: str | None = None,
+    disease_context: str | None = None,
     limit: int = Query(50, ge=1, le=200),
     db: Session = Depends(get_db)
 ):
@@ -225,9 +232,9 @@ async def get_pathway_traces(
 
 @router.get("/network", response_model=PathwayNetwork)
 async def get_pathway_network(
-    channel: Optional[str] = None,
-    cell_type: Optional[str] = None,
-    disease_context: Optional[str] = None,
+    channel: str | None = None,
+    cell_type: str | None = None,
+    disease_context: str | None = None,
     min_edge_weight: int = Query(2, ge=1),
     db: Session = Depends(get_db)
 ):
@@ -347,8 +354,12 @@ async def get_differential_expression(
                         match = re.search(r'(\d+\.?\d*)\s*[xX]', t.expression_level)
                         if match:
                             fold_changes.append(float(match.group(1)))
-                    except:
-                        pass
+                    except Exception:
+                        logger.debug(
+                            "Failed to parse fold change from expression level %r",
+                            t.expression_level,
+                            exc_info=True,
+                        )
 
         return {
             "count": len(chains),
@@ -376,8 +387,12 @@ async def get_differential_expression(
             try:
                 t_stat, p_value = stats.ttest_ind(fc_a, fc_b)
                 significant = p_value < 0.05
-            except:
-                pass
+            except Exception:
+                logger.debug(
+                    "Significance t-test failed for channel %s",
+                    request.channel,
+                    exc_info=True,
+                )
 
     return DifferentialExpressionResult(
         channel=request.channel,
@@ -395,7 +410,7 @@ async def get_differential_expression(
 @router.get("/stimulus-response")
 async def get_stimulus_response(
     channel: str,
-    stimulus_type: Optional[str] = None,
+    stimulus_type: str | None = None,
     db: Session = Depends(get_db)
 ):
     """Get stimulus-response relationships for a channel."""
@@ -437,7 +452,7 @@ async def get_analysis_statistics(db: Session = Depends(get_db)):
     total_papers = db.query(func.count(PaperORM.id)).scalar()
     total_chains = db.query(func.count(CausalChainORM.id)).scalar()
     total_transducers = db.query(func.count(TransducerORM.id)).scalar()
-    total_signals = db.query(func.count(TransducerORM.id)).scalar()  # placeholder
+    db.query(func.count(TransducerORM.id)).scalar()  # placeholder count (unused)
     total_tfs = db.query(func.count(TranscriptionFactorORM.id)).scalar()
     total_cytokines = db.query(func.count(CytokineOutputORM.id)).scalar()
 
@@ -489,20 +504,20 @@ INFLAMED_CONTEXTS = ["osteoarthritis", "rheumatoid_arthritis", "inflamed", "infl
 class ChannelComparisonData(BaseModel):
     """Comparison data for a single channel."""
     channel: str
-    healthy: Dict[str, Any]
-    inflamed: Dict[str, Any]
-    fold_change_ratio: Optional[float]
-    p_value: Optional[float]
+    healthy: dict[str, Any]
+    inflamed: dict[str, Any]
+    fold_change_ratio: float | None
+    p_value: float | None
     significant: bool
     n_healthy: int
     n_inflamed: int
-    cell_types: List[str]
-    cytokines: List[str]
+    cell_types: list[str]
+    cytokines: list[str]
 
 
-@router.get("/phase2-differential-expression", response_model=List[ChannelComparisonData])
+@router.get("/phase2-differential-expression", response_model=list[ChannelComparisonData])
 async def phase2_differential_expression(
-    cell_type: Optional[str] = None,
+    cell_type: str | None = None,
     db: Session = Depends(get_db)
 ):
     """Phase 2 differential expression for PIEZO1, PIEZO2, TRPV4.
@@ -511,7 +526,6 @@ async def phase2_differential_expression(
     target mechanosensitive channels. Returns fold changes, significance,
     and cytokine breakdown.
     """
-    from mechanotransduction_workbench.core.database import CytokineOutputORM
     import numpy as np
     from scipy import stats as scipy_stats
 
@@ -579,7 +593,11 @@ async def phase2_differential_expression(
                 p_value = float(p_value)
                 significant = p_value < 0.05
             except Exception:
-                pass
+                logger.debug(
+                    "Significance t-test failed for channel %s",
+                    channel,
+                    exc_info=True,
+                )
 
         results.append(ChannelComparisonData(
             channel=channel,
@@ -610,7 +628,6 @@ async def phase2_differential_expression(
 @router.get("/phase2-expression-summary")
 async def phase2_expression_summary(db: Session = Depends(get_db)):
     """Summary statistics for Phase 2 target channels."""
-    from mechanotransduction_workbench.core.database import CytokineOutputORM
     import numpy as np
 
     summary = {}

@@ -1,21 +1,20 @@
 """AI-assisted synthesis tools for literature review and analysis."""
 
 from __future__ import annotations
-from typing import List, Dict, Any, Optional, Literal
+
+import json
 from dataclasses import dataclass, field
 from datetime import datetime
-from pathlib import Path
-import json
+from typing import Any, Literal
+
 from loguru import logger
 
+from mechanotransduction_workbench.ai.extraction import ExtractionPrompt, LocalQwenClient
 from mechanotransduction_workbench.core.models import (
-    PaperMetadata, CausalChain, Stimulus, Transducer, IntracellularSignal,
-    TranscriptionFactorActivation, CytokineOutput, ChannelType, CellType,
-    TranscriptionFactor, Cytokine, StimulusType, DiseaseContext
+    ChannelType,
+    Cytokine,
+    PaperMetadata,
 )
-from mechanotransduction_workbench.core.database import get_db
-from mechanotransduction_workbench.core.vector_store import get_vector_store
-from mechanotransduction_workbench.ai.extraction import LocalQwenClient, ExtractionPrompt
 
 
 @dataclass
@@ -23,29 +22,29 @@ class ComparisonTableRow:
     """Row in a comparative table across papers."""
     paper_id: str
     title: str
-    year: Optional[int]
-    cell_type: Optional[str]
-    disease_context: Optional[str]
-    stimulus_type: Optional[str]
-    stimulus_magnitude: Optional[str]
-    channels: List[str]
-    transcription_factors: List[str]
-    cytokines: List[str]
+    year: int | None
+    cell_type: str | None
+    disease_context: str | None
+    stimulus_type: str | None
+    stimulus_magnitude: str | None
+    channels: list[str]
+    transcription_factors: list[str]
+    cytokines: list[str]
     key_finding: str
-    sample_size: Optional[str] = None
-    p_values: Optional[str] = None
+    sample_size: str | None = None
+    p_values: str | None = None
 
 
 @dataclass
 class Contradiction:
     """Detected contradiction between papers."""
     description: str
-    papers_involved: List[str]
-    channel: Optional[str] = None
-    cytokine: Optional[str] = None
-    condition: Optional[str] = None
+    papers_involved: list[str]
+    channel: str | None = None
+    cytokine: str | None = None
+    condition: str | None = None
     severity: Literal["high", "medium", "low"] = "medium"
-    details: Dict[str, Any] = field(default_factory=dict)
+    details: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass
@@ -53,23 +52,23 @@ class LiteratureReviewSection:
     """A section of a literature review."""
     title: str
     content: str
-    citations: List[str] = field(default_factory=list)
-    subsections: List["LiteratureReviewSection"] = field(default_factory=list)
+    citations: list[str] = field(default_factory=list)
+    subsections: list[LiteratureReviewSection] = field(default_factory=list)
     word_count: int = 0
 
 
 class SynthesisAgent:
     """AI agent for synthesizing literature and generating review content."""
 
-    def __init__(self, client: Optional[LocalQwenClient] = None):
+    def __init__(self, client: LocalQwenClient | None = None):
         self.client = client or LocalQwenClient()
 
     async def generate_comparison_table(
         self,
-        papers: List[PaperMetadata],
-        focus_channels: Optional[List[ChannelType]] = None,
-        focus_cytokines: Optional[List[Cytokine]] = None,
-    ) -> List[ComparisonTableRow]:
+        papers: list[PaperMetadata],
+        focus_channels: list[ChannelType] | None = None,
+        focus_cytokines: list[Cytokine] | None = None,
+    ) -> list[ComparisonTableRow]:
         """Generate a comparative table across papers."""
         rows = []
 
@@ -122,7 +121,7 @@ class SynthesisAgent:
 
         return rows
 
-    def format_comparison_table_markdown(self, rows: List[ComparisonTableRow]) -> str:
+    def format_comparison_table_markdown(self, rows: list[ComparisonTableRow]) -> str:
         """Format comparison table as Markdown."""
         if not rows:
             return "No data to display."
@@ -172,13 +171,13 @@ class SynthesisAgent:
 
     async def detect_contradictions(
         self,
-        papers: List[PaperMetadata],
-    ) -> List[Contradiction]:
+        papers: list[PaperMetadata],
+    ) -> list[Contradiction]:
         """Detect contradictions across papers."""
         contradictions = []
 
         # Group by channel and cytokine
-        channel_cytokine_map: Dict[tuple, List[tuple]] = {}
+        channel_cytokine_map: dict[tuple, list[tuple]] = {}
 
         for paper in papers:
             for chain in paper.causal_chains:
@@ -205,7 +204,7 @@ class SynthesisAgent:
                 continue
 
             # Check for opposing TF activation patterns
-            tf_values: Dict[str, List[float]] = {}
+            tf_values: dict[str, list[float]] = {}
             for paper_id, title, tf_acts, stimulus, cell_type in entries:
                 for tf, fc in tf_acts.items():
                     if fc is not None:
@@ -256,7 +255,7 @@ class SynthesisAgent:
                     ))
 
         # Check for cell-type specific contradictions
-        cell_type_groups: Dict[str, List[tuple]] = {}
+        cell_type_groups: dict[str, list[tuple]] = {}
         for paper in papers:
             ct = paper.cell_types[0].value if paper.cell_types else "unknown"
             if ct not in cell_type_groups:
@@ -276,7 +275,7 @@ class SynthesisAgent:
             if len(entries) < 2:
                 continue
             # Group by channel-cytokine
-            by_pair: Dict[tuple, List[tuple]] = {}
+            by_pair: dict[tuple, list[tuple]] = {}
             for paper_id, channel, cytokine, fc in entries:
                 key = (channel, cytokine)
                 if key not in by_pair:
@@ -304,10 +303,10 @@ class SynthesisAgent:
 
     async def generate_literature_review(
         self,
-        papers: List[PaperMetadata],
+        papers: list[PaperMetadata],
         topic: str,
-        target_sections: Optional[List[str]] = None,
-    ) -> List[LiteratureReviewSection]:
+        target_sections: list[str] | None = None,
+    ) -> list[LiteratureReviewSection]:
         """Generate a structured literature review."""
 
         default_sections = [
@@ -373,7 +372,7 @@ class SynthesisAgent:
         section_title: str,
         topic: str,
         context: str,
-        papers: List[PaperMetadata],
+        papers: list[PaperMetadata],
     ) -> ExtractionPrompt:
         """Build prompt for literature review section generation."""
 
@@ -404,7 +403,7 @@ Write the section "{section_title}" with proper citations."""
         self,
         section_title: str,
         topic: str,
-        papers: List[PaperMetadata],
+        papers: list[PaperMetadata],
     ) -> str:
         """Build a literature review section from paper data without LLM.
 
@@ -412,8 +411,8 @@ Write the section "{section_title}" with proper citations."""
         """
         lines = []
         lines.append(
-            f"*Note: This section was generated from paper metadata without AI assistance "
-            f"(local LLM endpoint unavailable).*\n"
+            "*Note: This section was generated from paper metadata without AI assistance "
+            "(local LLM endpoint unavailable).*\n"
         )
 
         # Group papers by relevance to the section
@@ -465,7 +464,7 @@ Write the section "{section_title}" with proper citations."""
 
         return "\n".join(lines)
 
-    def _extract_citations(self, text: str, papers: List[PaperMetadata]) -> List[str]:
+    def _extract_citations(self, text: str, papers: list[PaperMetadata]) -> list[str]:
         """Extract citation keys from generated text."""
         citations = []
         # Look for [ID] patterns
@@ -483,11 +482,11 @@ Write the section "{section_title}" with proper citations."""
 
     async def export_academic_markdown(
         self,
-        review_sections: List[LiteratureReviewSection],
+        review_sections: list[LiteratureReviewSection],
         title: str,
-        authors: List[str],
+        authors: list[str],
         abstract: str = "",
-        bibliography: Optional[List[PaperMetadata]] = None,
+        bibliography: list[PaperMetadata] | None = None,
     ) -> str:
         """Export review as structured academic Markdown."""
 
@@ -498,7 +497,7 @@ Write the section "{section_title}" with proper citations."""
         lines.append(f"title: \"{title}\"")
         lines.append(f"authors: {json.dumps(authors)}")
         lines.append(f"date: {datetime.utcnow().strftime('%Y-%m-%d')}")
-        lines.append(f"keywords: [mechanotransduction, PIEZO1, PIEZO2, TRPV4, osteoarthritis, inflammation]")
+        lines.append("keywords: [mechanotransduction, PIEZO1, PIEZO2, TRPV4, osteoarthritis, inflammation]")
         lines.append("---\n")
 
         # Abstract
@@ -549,9 +548,9 @@ Write the section "{section_title}" with proper citations."""
 
 # Convenience functions
 async def generate_comparison_table(
-    papers: List[PaperMetadata],
-    focus_channels: Optional[List[ChannelType]] = None,
-    focus_cytokines: Optional[List[Cytokine]] = None,
+    papers: list[PaperMetadata],
+    focus_channels: list[ChannelType] | None = None,
+    focus_cytokines: list[Cytokine] | None = None,
 ) -> str:
     """Generate and format a comparison table."""
     async with SynthesisAgent() as agent:
@@ -559,28 +558,28 @@ async def generate_comparison_table(
         return agent.format_comparison_table_markdown(rows)
 
 
-async def detect_contradictions(papers: List[PaperMetadata]) -> List[Contradiction]:
+async def detect_contradictions(papers: list[PaperMetadata]) -> list[Contradiction]:
     """Detect contradictions across papers."""
     async with SynthesisAgent() as agent:
         return await agent.detect_contradictions(papers)
 
 
 async def generate_literature_review(
-    papers: List[PaperMetadata],
+    papers: list[PaperMetadata],
     topic: str = "Mechanosensitive Ion Channels in Rheumatic Conditions",
-    sections: Optional[List[str]] = None,
-) -> List[LiteratureReviewSection]:
+    sections: list[str] | None = None,
+) -> list[LiteratureReviewSection]:
     """Generate a full literature review."""
     async with SynthesisAgent() as agent:
         return await agent.generate_literature_review(papers, topic, sections)
 
 
 async def export_review_markdown(
-    review_sections: List[LiteratureReviewSection],
+    review_sections: list[LiteratureReviewSection],
     title: str,
-    authors: List[str],
+    authors: list[str],
     abstract: str = "",
-    bibliography: Optional[List[PaperMetadata]] = None,
+    bibliography: list[PaperMetadata] | None = None,
 ) -> str:
     """Export review to academic Markdown."""
     async with SynthesisAgent() as agent:

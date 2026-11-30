@@ -1,17 +1,18 @@
 """Tests for academic integrity verification."""
 
-import pytest
 import tempfile
 from pathlib import Path
+
+import pytest
+
 from mechanotransduction_workbench.core.integrity import (
-    AcademicIntegrityViolation,
-    IntegrityConfig,
     DirectMatchVectorFilter,
-    VerificationLogger,
+    IntegrityConfig,
     VerificationLogEntry,
+    VerificationLogger,
     build_integrity_index,
-    verify_generated_text,
     check_citation_coverage,
+    verify_generated_text,
 )
 from mechanotransduction_workbench.core.models import PaperMetadata
 
@@ -148,7 +149,6 @@ class TestBuildIntegrityIndex:
 
 class TestVerifyGeneratedText:
     def test_verify_passes(self):
-        import tempfile
         config = IntegrityConfig(strict_mode=False, warn_only=True)
         filter = DirectMatchVectorFilter(config)
         with tempfile.NamedTemporaryFile(suffix=".jsonl", delete=False) as f:
@@ -169,7 +169,6 @@ class TestVerifyGeneratedText:
         assert entry.status == "passed"
 
     def test_verify_fails_on_copy(self):
-        import tempfile
         config = IntegrityConfig(strict_mode=False, warn_only=True)
         filter = DirectMatchVectorFilter(config)
         with tempfile.NamedTemporaryFile(suffix=".jsonl", delete=False) as f:
