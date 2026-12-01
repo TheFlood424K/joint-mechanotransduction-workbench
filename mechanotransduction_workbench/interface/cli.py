@@ -973,5 +973,51 @@ def honors_checklist(
     console.print(table)
 
 
+@honors_app.command("timeline")
+def honors_timeline(
+    today_str: str | None = typer.Option(None, "--today", help="Reference date (YYYY-MM-DD); default is today"),
+):
+    """Print the honors project lifespan timeline against the Dec 9 deadline."""
+    from datetime import date
+
+    from mechanotransduction_workbench.honors.timeline import (
+        DEADLINE,
+        days_to_deadline,
+        project_timeline,
+    )
+
+    if today_str:
+        try:
+            today = date.fromisoformat(today_str)
+        except ValueError:
+            console.print(f"[red]Invalid --today date: {today_str!r} (expected YYYY-MM-DD)[/red]")
+            raise typer.Exit(code=1)
+    else:
+        today = date.today()
+
+    markers = {"done": "[green]✓[/green]", "today": "[yellow]●[/yellow]", "upcoming": "[dim]○[/dim]"}
+    table = Table(title="BIOL-240 Honors Project Timeline")
+    table.add_column("", style="white")
+    table.add_column("Date", style="cyan")
+    table.add_column("Milestone", style="white", max_width=40)
+    table.add_column("Detail", style="white", max_width=56)
+    for milestone in project_timeline(today):
+        table.add_row(
+            markers[milestone["status"]],
+            milestone["date"].isoformat(),
+            milestone["title"],
+            milestone["detail"],
+        )
+    console.print(table)
+
+    remaining = days_to_deadline(today)
+    if remaining > 0:
+        console.print(f"\n[bold]{remaining} days[/bold] until the deadline ({DEADLINE.isoformat()})")
+    elif remaining == 0:
+        console.print(f"\n[bold]Deadline is today[/bold] ({DEADLINE.isoformat()})")
+    else:
+        console.print(f"\n[bold]Deadline passed {-remaining} days ago[/bold] ({DEADLINE.isoformat()})")
+
+
 if __name__ == "__main__":
     app()
