@@ -226,11 +226,33 @@ def test_string_enrichment_parsing(monkeypatch):
     assert pathways.string_enrichment(["IL1B"])[0]["term"] == "GO:0006954"
 
 
+def test_enrichr_add_list_posts_multipart(monkeypatch):
+    """addList must post multipart form data (files=), not urlencoded data=.
+
+    Regression test: the real Enrichr API rejects the urlencoded shape with
+    a 400, which the parsing-only tests could not catch.
+    """
+    captured = {}
+
+    def _fake_post(url, timeout, **kwargs):
+        captured["url"] = url
+        captured.update(kwargs)
+        return _FakeResponse(payload={"userListId": 7, "shortId": "y"})
+
+    monkeypatch.setattr(pathways.httpx, "post", _fake_post)
+    user_list_id = pathways.enrichr_add_list(["IL1B", "IL6"], description="test list")
+    assert user_list_id == 7
+    assert "data" not in captured
+    files = captured["files"]
+    assert files["list"] == (None, "IL1B\nIL6")
+    assert files["description"] == (None, "test list")
+
+
 def test_enrichr_enrich_top_terms(monkeypatch):
     monkeypatch.setattr(
         pathways.httpx,
         "post",
-        lambda url, data, timeout: _FakeResponse(payload={"userListId": 42, "shortId": "x"}),
+        lambda url, files, timeout: _FakeResponse(payload={"userListId": 42, "shortId": "x"}),
     )
     rows = [[1, "Term A", 0.001, -2.0, -13.8, ["IL1B", "IL6"], 0.01]]
     monkeypatch.setattr(

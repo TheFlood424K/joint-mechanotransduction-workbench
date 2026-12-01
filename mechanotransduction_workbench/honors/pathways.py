@@ -66,7 +66,7 @@ def enrichr_add_list(genes: list[str], description: str = "honors gene list") ->
     try:
         resp = httpx.post(
             f"{ENRICHR_API}/addList",
-            data={"list": "\n".join(genes), "description": description},
+            files={"list": (None, "\n".join(genes)), "description": (None, description)},
             timeout=DEFAULT_TIMEOUT,
         )
         resp.raise_for_status()
