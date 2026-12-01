@@ -77,6 +77,21 @@ export const api = {
         });
     },
 
+    // AI model configuration — the server-side provider settings exposed by
+    // /api/model/config. This is the source of truth for the AI provider
+    // (including MCC detection status and manual entry), distinct from the
+    // file-backed /settings store above.
+    getModelConfig() {
+        return this.request('/model/config');
+    },
+
+    updateModelConfig(update) {
+        return this.request('/model/config', {
+            method: 'POST',
+            body: update,
+        });
+    },
+
     // Health check
     health() {
         return this.request('/health');

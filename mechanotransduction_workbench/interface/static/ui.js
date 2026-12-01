@@ -4,6 +4,7 @@
  */
 
 import { state } from './state.js';
+import { api } from './api.js';
 
 export const ui = {
     init() {
@@ -289,22 +290,56 @@ export const ui = {
 
                         <div class="fluent-pt-40 fluent-border-t fluent-border">
                             <h3 class="fluent-text-h3 fluent-text-neutral-l1 mb-40">AI Model Configuration</h3>
-                            <p class="fluent-text-body fluent-text-neutral-l3 mb-40">Configure an OpenAI-compatible endpoint for AI-powered extraction and analysis.</p>
+                            <p class="fluent-text-body fluent-text-neutral-l3 mb-40">Choose the AI provider used for extraction and analysis. These settings are read from the workbench server and take effect immediately when saved.</p>
 
                             <div class="fluent-space-y-40">
                                 <div>
-                                    <label class="block fluent-text-body fluent-font-semibold fluent-text-neutral-l3 mb-20">Endpoint URL</label>
+                                    <label for="setting-ai-provider" class="block fluent-text-body fluent-font-semibold fluent-text-neutral-l3 mb-20">AI Provider</label>
+                                    <select id="setting-ai-provider" class="fluent-input w-full fluent-w-48 fluent-px-30 fluent-py-20 fluent-rounded-md fluent-border fluent-text-neutral-l1 focus:fluent-border-accent-default focus:outline-none focus:ring-1 focus:ring-fluent-accent-default">
+                                        <option value="local">Local</option>
+                                        <option value="mcc">MCC</option>
+                                        <option value="ollama">Ollama</option>
+                                        <option value="auto">Auto (MCC if detected, otherwise Local)</option>
+                                    </select>
+                                </div>
+
+                                <div aria-live="polite">
+                                    <p id="setting-ai-status" class="fluent-text-body fluent-text-neutral-l3">AI provider status: Loading…</p>
+                                    <p id="setting-mcc-status" class="fluent-text-body fluent-font-semibold fluent-text-neutral-l3 mt-10" hidden></p>
+                                    <p id="setting-ai-manual-note" class="fluent-text-body fluent-text-warning-dark mt-10" hidden>No MCC instance was detected. Enter the base URL and API key below, then select Save AI Settings.</p>
+                                </div>
+
+                                <div>
+                                    <label for="setting-ai-base-url" class="block fluent-text-body fluent-font-semibold fluent-text-neutral-l3 mb-20">Base URL</label>
+                                    <input type="text" id="setting-ai-base-url" placeholder="http://127.0.0.1:8082/v1" class="fluent-input w-full fluent-px-30 fluent-py-20 fluent-rounded-md fluent-border fluent-text-neutral-l1 focus:fluent-border-accent-default focus:outline-none focus:ring-1 focus:ring-fluent-accent-default">
+                                </div>
+
+                                <div>
+                                    <label for="setting-ai-model" class="block fluent-text-body fluent-font-semibold fluent-text-neutral-l3 mb-20">Model ID</label>
+                                    <input type="text" id="setting-ai-model" placeholder="Model reported by the provider" class="fluent-input w-full fluent-px-30 fluent-py-20 fluent-rounded-md fluent-border fluent-text-neutral-l1 focus:fluent-border-accent-default focus:outline-none focus:ring-1 focus:ring-fluent-accent-default">
+                                </div>
+
+                                <div>
+                                    <label for="setting-ai-api-key" class="block fluent-text-body fluent-font-semibold fluent-text-neutral-l3 mb-20">API Key</label>
+                                    <input type="password" id="setting-ai-api-key" value="" placeholder="Enter API key" autocomplete="off" class="fluent-input w-full fluent-px-30 fluent-py-20 fluent-rounded-md fluent-border fluent-text-neutral-l1 focus:fluent-border-accent-default focus:outline-none focus:ring-1 focus:ring-fluent-accent-default">
+                                    <p id="setting-ai-key-hint" class="fluent-text-caption fluent-text-neutral-l3 mt-10"></p>
+                                </div>
+
+                                <div class="fluent-flex fluent-items-center fluent-gap-30">
+                                    <button id="setting-ai-save" class="fluent-button fluent-button-primary fluent-text-sm">Save AI Settings</button>
+                                    <span id="setting-ai-save-status" class="fluent-text-body fluent-text-neutral-l3 h-5"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="fluent-pt-40 fluent-border-t fluent-border">
+                            <h3 class="fluent-text-h3 fluent-text-neutral-l1 mb-40">Dashboard Connection</h3>
+                            <p class="fluent-text-body fluent-text-neutral-l3 mb-40">Address of the workbench server this dashboard talks to. This is separate from the AI provider above.</p>
+
+                            <div class="fluent-space-y-40">
+                                <div>
+                                    <label for="setting-api-endpoint" class="block fluent-text-body fluent-font-semibold fluent-text-neutral-l3 mb-20">Workbench Server URL</label>
                                     <input type="text" id="setting-api-endpoint" value="${state.settings.apiEndpoint}" placeholder="http://127.0.0.1:8000" class="fluent-input w-full fluent-px-30 fluent-py-20 fluent-rounded-md fluent-border fluent-text-neutral-l1 focus:fluent-border-accent-default focus:outline-none focus:ring-1 focus:ring-fluent-accent-default">
-                                </div>
-
-                                <div>
-                                    <label class="block fluent-text-body fluent-font-semibold fluent-text-neutral-l3 mb-20">Model ID</label>
-                                    <input type="text" id="setting-model" value="${state.settings.model}" placeholder="qwen2.5-1.5b-instruct-qnn-npu" class="fluent-input w-full fluent-px-30 fluent-py-20 fluent-rounded-md fluent-border fluent-text-neutral-l1 focus:fluent-border-accent-default focus:outline-none focus:ring-1 focus:ring-fluent-accent-default">
-                                </div>
-
-                                <div>
-                                    <label class="block fluent-text-body fluent-font-semibold fluent-text-neutral-l3 mb-20">API Key</label>
-                                    <input type="password" id="setting-api-key" value="${state.settings.apiKey}" placeholder="sk-..." class="fluent-input w-full fluent-px-30 fluent-py-20 fluent-rounded-md fluent-border fluent-text-neutral-l1 focus:fluent-border-accent-default focus:outline-none focus:ring-1 focus:ring-fluent-accent-default">
                                 </div>
 
                                 <div class="fluent-flex fluent-items-center fluent-gap-30">
@@ -362,6 +397,71 @@ export const ui = {
         `).join('');
     },
 
+    // Load the server-side AI model configuration (/api/model/config) and
+    // display it in the Settings panel. The server is the source of truth
+    // for the AI provider; nothing about it is stored in localStorage.
+    async loadModelConfig() {
+        const status = document.getElementById('setting-ai-status');
+        if (!status) return;
+        status.textContent = 'AI provider status: Loading…';
+        try {
+            const config = await api.getModelConfig();
+            this.renderModelConfig(config);
+        } catch (err) {
+            status.textContent = `AI provider status: Could not load from the server (${err.message})`;
+        }
+    },
+
+    // Display one /api/model/config response in the Settings panel fields.
+    renderModelConfig(config) {
+        const providerSelect = document.getElementById('setting-ai-provider');
+        if (providerSelect) providerSelect.value = config.provider;
+
+        const baseUrlInput = document.getElementById('setting-ai-base-url');
+        if (baseUrlInput) baseUrlInput.value = config.base_url || '';
+
+        const modelInput = document.getElementById('setting-ai-model');
+        if (modelInput) modelInput.value = config.model || '';
+
+        // The API key itself is never returned by the server and is never
+        // pre-filled; api_key_set only drives the hint text below.
+        const keyInput = document.getElementById('setting-ai-api-key');
+        if (keyInput) keyInput.value = '';
+        const keyHint = document.getElementById('setting-ai-key-hint');
+        if (keyHint) {
+            keyHint.textContent = config.api_key_set
+                ? 'An API key is saved on the server. Leave this blank to keep it, or enter a new key to replace it.'
+                : 'No API key is saved on the server.';
+        }
+
+        const providerNames = { local: 'Local', mcc: 'MCC', ollama: 'Ollama', auto: 'Auto' };
+        const providerName = providerNames[config.provider] || config.provider;
+        const status = document.getElementById('setting-ai-status');
+        if (status) {
+            status.textContent = `AI provider status: ${providerName} provider active. Base URL: ${config.base_url}. Model: ${config.model}.`;
+        }
+
+        const mccStatus = document.getElementById('setting-mcc-status');
+        if (mccStatus) {
+            if (config.mcc_status === 'connected') {
+                mccStatus.textContent = 'MCC: connected';
+                mccStatus.hidden = false;
+            } else if (config.mcc_status === 'needs_key') {
+                mccStatus.textContent = 'MCC: found — needs an API key';
+                mccStatus.hidden = false;
+            } else if (config.mcc_status === 'not_found') {
+                mccStatus.textContent = 'MCC: not found — enter details manually';
+                mccStatus.hidden = false;
+            } else {
+                mccStatus.textContent = '';
+                mccStatus.hidden = true;
+            }
+        }
+
+        const manualNote = document.getElementById('setting-ai-manual-note');
+        if (manualNote) manualNote.hidden = !config.needs_manual_entry;
+    },
+
     bindSettingsEvents() {
         const themeSelect = document.getElementById('setting-theme');
         themeSelect.value = state.settings.theme;
@@ -408,22 +508,64 @@ export const ui = {
             storage.set('mechano_settings', state.settings);
         });
 
-        // AI Model settings
+        // Dashboard connection: the workbench server URL is a browser-side
+        // setting kept in localStorage (it decides where api.js sends every
+        // request). It is separate from the AI provider settings below.
         document.getElementById('setting-api-endpoint').addEventListener('change', (e) => {
             state.settings.apiEndpoint = e.target.value.trim();
             storage.set('mechano_settings', state.settings);
             api.init();
         });
 
-        document.getElementById('setting-model').addEventListener('change', (e) => {
-            state.settings.model = e.target.value.trim();
-            storage.set('mechano_settings', state.settings);
+        // AI Model settings: /api/model/config on the server is the source
+        // of truth. Changing the provider switches it on the server right
+        // away, then the panel re-reads and displays the confirmed values
+        // for that provider.
+        document.getElementById('setting-ai-provider').addEventListener('change', async (e) => {
+            const saveStatus = document.getElementById('setting-ai-save-status');
+            try {
+                await api.updateModelConfig({ provider: e.target.value });
+                const config = await api.getModelConfig();
+                this.renderModelConfig(config);
+                if (saveStatus) saveStatus.textContent = 'Provider changed.';
+            } catch (err) {
+                if (saveStatus) saveStatus.textContent = `Could not change provider: ${err.message}`;
+                this.showToast('Failed to change AI provider: ' + err.message, 'error');
+                this.loadModelConfig();
+            }
         });
 
-        document.getElementById('setting-api-key').addEventListener('change', (e) => {
-            state.settings.apiKey = e.target.value.trim();
-            storage.set('mechano_settings', state.settings);
+        document.getElementById('setting-ai-save').addEventListener('click', async () => {
+            const btn = document.getElementById('setting-ai-save');
+            const saveStatus = document.getElementById('setting-ai-save-status');
+            const payload = {
+                base_url: document.getElementById('setting-ai-base-url').value.trim(),
+                model: document.getElementById('setting-ai-model').value.trim(),
+            };
+            // Only send api_key when a new key was typed: an omitted key
+            // keeps the one saved on the server.
+            const newKey = document.getElementById('setting-ai-api-key').value.trim();
+            if (newKey) payload.api_key = newKey;
+
+            btn.disabled = true;
+            btn.textContent = 'Saving…';
+            try {
+                await api.updateModelConfig(payload);
+                const config = await api.getModelConfig();
+                this.renderModelConfig(config);
+                if (saveStatus) saveStatus.textContent = 'Saved.';
+                this.showToast('AI settings saved', 'success');
+            } catch (err) {
+                if (saveStatus) saveStatus.textContent = `Save failed: ${err.message}`;
+                this.showToast('Failed to save AI settings: ' + err.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Save AI Settings';
+            }
         });
+
+        // Show the server's current AI configuration when the panel opens.
+        this.loadModelConfig();
 
         // Test connection button
         document.getElementById('setting-test-connection').addEventListener('click', async () => {
