@@ -1,9 +1,13 @@
 """Configuration management for the Mechanotransduction Workbench."""
 
+import time
 from dataclasses import dataclass
+from enum import Enum
 from pathlib import Path
+from urllib.parse import urlparse
 
-from pydantic import Field
+import httpx
+from pydantic import Field, PrivateAttr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -14,6 +18,113 @@ class LLMEndpoint:
     base_url: str
     api_key: str | None
     model: str
+
+
+# ─── MCC auto-detection ───────────────────────────────────────────────────────
+
+#: Default base URL of a local MyClaudeCode (MCC) proxy.
+DEFAULT_MCC_BASE_URL = "http://127.0.0.1:8082/v1"
+
+#: Per-candidate probe budget for MCC detection (seconds).
+MCC_PROBE_TIMEOUT = 1.5
+
+#: How long a detection result is reused before probing again (seconds).
+MCC_DETECTION_CACHE_TTL = 10.0
+
+_LOCALHOST_NAMES = frozenset({"127.0.0.1", "localhost", "::1"})
+
+
+class MCCStatus(str, Enum):
+    """Outcome of probing for a local MCC instance."""
+
+    READY = "ready"  # Instance responded and is usable.
+    NEEDS_KEY = "needs_key"  # Instance is reachable but rejected the request (401/403).
+    NOT_FOUND = "not_found"  # Nothing usable responded.
+
+
+@dataclass(frozen=True)
+class MCCDetection:
+    """Result of an MCC detection probe."""
+
+    status: MCCStatus
+    base_url: str | None  # Candidate that responded (READY / NEEDS_KEY).
+    model: str | None  # First model id reported by a READY instance.
+    detail: str
+
+
+def _is_localhost_url(url: str) -> bool:
+    try:
+        host = urlparse(url).hostname
+    except ValueError:
+        return False
+    return host in _LOCALHOST_NAMES
+
+
+def detect_mcc(
+    base_url: str | None = None,
+    api_key: str | None = None,
+    *,
+    timeout: float = MCC_PROBE_TIMEOUT,
+    transport: httpx.BaseTransport | None = None,
+) -> MCCDetection | None:
+    """Probe localhost candidates for a running MCC instance.
+
+    Candidates are ``base_url`` followed by the default MCC base URL,
+    probed in that order. Each candidate is checked with
+    ``GET {base}/models`` on the OpenAI-compatible surface, sending
+    ``api_key`` as a Bearer token when one is configured.
+
+    Returns an :class:`MCCDetection`, or ``None`` when detection does not
+    apply: a configured ``base_url`` pointing at a non-localhost address
+    is an explicit choice of instance, so no local candidate is probed
+    instead of it.
+    """
+    if base_url and not _is_localhost_url(base_url):
+        return None
+    candidates: list[str] = []
+    for candidate in (base_url, DEFAULT_MCC_BASE_URL):
+        if not candidate:
+            continue
+        normalized = candidate.rstrip("/")
+        if normalized not in candidates and _is_localhost_url(normalized):
+            candidates.append(normalized)
+    if not candidates:
+        return None
+
+    headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
+    for candidate in candidates:
+        try:
+            with httpx.Client(timeout=timeout, transport=transport) as client:
+                response = client.get(f"{candidate}/models", headers=headers)
+        except httpx.HTTPError:
+            continue
+        if response.status_code == 200:
+            model: str | None = None
+            try:
+                entries = response.json().get("data") or []
+                if entries and isinstance(entries[0], dict):
+                    model = entries[0].get("id")
+            except (ValueError, AttributeError):
+                model = None
+            return MCCDetection(
+                status=MCCStatus.READY,
+                base_url=candidate,
+                model=model,
+                detail=f"MCC instance responded at {candidate}.",
+            )
+        if response.status_code in (401, 403):
+            return MCCDetection(
+                status=MCCStatus.NEEDS_KEY,
+                base_url=candidate,
+                model=None,
+                detail=f"MCC instance at {candidate} requires an API key.",
+            )
+    return MCCDetection(
+        status=MCCStatus.NOT_FOUND,
+        base_url=None,
+        model=None,
+        detail="No MCC instance responded on localhost.",
+    )
 
 
 class Settings(BaseSettings):
@@ -47,7 +158,9 @@ class Settings(BaseSettings):
     anthropic_api_key: str | None = None
     openai_api_key: str | None = None
 
-    # Active LLM provider: "local" (default), "mcc", or "ollama"
+    # Active LLM provider: "local" (default), "mcc", "ollama", or "auto"
+    # ("auto" uses a detected local MCC instance when one is available and
+    # falls back to the local endpoint otherwise)
     llm_provider: str = "local"
 
     # Local LLM (Ollama)
@@ -62,9 +175,15 @@ class Settings(BaseSettings):
     llm_timeout: float = 120.0
 
     # MyClaudeCode (MCC) local LLM proxy (OpenAI-compatible)
-    mcc_base_url: str = "http://127.0.0.1:8082/v1"
+    mcc_base_url: str = DEFAULT_MCC_BASE_URL
     mcc_api_key: str | None = None
     mcc_model: str | None = None
+
+    # MCC auto-detection state (runtime only, never loaded from env)
+    _mcc_detection_cache: tuple[float, MCCDetection | None] | None = PrivateAttr(
+        default=None
+    )
+    _mcc_manual_entry: bool = PrivateAttr(default=False)
 
     # Embeddings
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
@@ -81,12 +200,92 @@ class Settings(BaseSettings):
         # Ensure data directory exists
         self.data_dir.mkdir(parents=True, exist_ok=True)
 
+    def detect_mcc_instance(self, *, refresh: bool = False) -> MCCDetection | None:
+        """Detect a local MCC instance, caching the result briefly.
+
+        Returns ``None`` when detection does not apply (the configured
+        MCC base URL is not a localhost address).
+        """
+        now = time.monotonic()
+        if not refresh and self._mcc_detection_cache is not None:
+            cached_at, cached = self._mcc_detection_cache
+            if now - cached_at < MCC_DETECTION_CACHE_TTL:
+                return cached
+        result = detect_mcc(base_url=self.mcc_base_url, api_key=self.mcc_api_key)
+        self._mcc_detection_cache = (now, result)
+        return result
+
+    def note_mcc_manual_entry(self) -> None:
+        """Record that MCC connection details were entered manually.
+
+        Manually entered values (e.g. submitted through /model/config)
+        count as explicit configuration: auto-detection no longer
+        overrides them. Also invalidates the detection cache so the
+        next probe reflects the entered values.
+        """
+        self._mcc_manual_entry = True
+        self._mcc_detection_cache = None
+
+    def _mcc_configured_endpoint(
+        self,
+        base_url: str | None = None,
+        model: str | None = None,
+    ) -> LLMEndpoint:
+        """The MCC endpoint from configuration, with optional overrides."""
+        return LLMEndpoint(
+            base_url=base_url or self.mcc_base_url,
+            api_key=self.mcc_api_key,
+            model=model or self.mcc_model or self.llm_model,
+        )
+
+    def _resolve_mcc(self) -> LLMEndpoint:
+        """Resolve the "mcc" provider, auto-detecting when unconfigured.
+
+        Explicit configuration — an API key, or values entered manually
+        through /model/config — always wins. Otherwise a detected READY
+        instance is auto-connected (its base URL, and its reported model
+        when no model is configured); a NEEDS_KEY instance still supplies
+        the base URL so a key entered later reaches the right place.
+        """
+        if self.mcc_api_key is not None or self._mcc_manual_entry:
+            return self._mcc_configured_endpoint()
+        detection = self.detect_mcc_instance()
+        if detection is not None and detection.status is MCCStatus.READY:
+            return self._mcc_configured_endpoint(
+                base_url=detection.base_url,
+                model=self.mcc_model or detection.model,
+            )
+        if detection is not None and detection.status is MCCStatus.NEEDS_KEY:
+            return self._mcc_configured_endpoint(base_url=detection.base_url)
+        return self._mcc_configured_endpoint()
+
+    def _resolve_auto(self) -> LLMEndpoint:
+        """Resolve the "auto" provider: MCC when detected, else local."""
+        if self.mcc_api_key is not None or self._mcc_manual_entry:
+            return self._mcc_configured_endpoint()
+        detection = self.detect_mcc_instance()
+        if detection is not None and detection.status in (
+            MCCStatus.READY,
+            MCCStatus.NEEDS_KEY,
+        ):
+            return self._mcc_configured_endpoint(
+                base_url=detection.base_url,
+                model=self.mcc_model or detection.model,
+            )
+        return LLMEndpoint(
+            base_url=self.llm_base_url,
+            api_key=None,
+            model=self.llm_model,
+        )
+
     def active_llm(self) -> LLMEndpoint:
         """Resolve the active LLM provider to connection details.
 
         Returns the (base_url, api_key, model) for the provider selected
         by ``llm_provider``: "local" (the default OpenAI-compatible
-        endpoint), "mcc" (MyClaudeCode proxy), or "ollama".
+        endpoint), "mcc" (MyClaudeCode proxy, auto-detected on localhost
+        when not explicitly configured), "ollama", or "auto" (MCC when a
+        local instance is detected, otherwise the local endpoint).
         """
         provider = self.llm_provider.strip().lower()
         if provider == "local":
@@ -96,11 +295,9 @@ class Settings(BaseSettings):
                 model=self.llm_model,
             )
         if provider == "mcc":
-            return LLMEndpoint(
-                self.mcc_base_url,
-                self.mcc_api_key,
-                self.mcc_model or self.llm_model,
-            )
+            return self._resolve_mcc()
+        if provider == "auto":
+            return self._resolve_auto()
         if provider == "ollama":
             return LLMEndpoint(
                 base_url=self.ollama_base_url.rstrip("/") + "/v1",
@@ -109,7 +306,7 @@ class Settings(BaseSettings):
             )
         raise ValueError(
             f"Unknown LLM provider: {self.llm_provider!r}. "
-            "Expected one of: 'local', 'mcc', 'ollama'."
+            "Expected one of: 'local', 'mcc', 'ollama', 'auto'."
         )
 
 

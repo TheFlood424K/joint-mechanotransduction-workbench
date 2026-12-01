@@ -9,7 +9,16 @@ import httpx
 import pytest
 
 from mechanotransduction_workbench.ai.extraction import ExtractionPrompt, LocalQwenClient
-from mechanotransduction_workbench.core.config import Settings, settings
+from mechanotransduction_workbench.core import config as config_module
+from mechanotransduction_workbench.core.config import (
+    MCCDetection,
+    MCCStatus,
+    Settings,
+    detect_mcc,
+    settings,
+)
+from mechanotransduction_workbench.interface.routes import model as model_routes
+from mechanotransduction_workbench.interface.routes.model import ModelConfigUpdate
 
 TOKEN = "test-proxy-token"
 
@@ -178,3 +187,311 @@ async def test_client_resolves_mcc_defaults_from_settings(monkeypatch):
         assert client._headers()["Authorization"] == f"Bearer {TOKEN}"
     finally:
         await client.close()
+
+
+# ─── MCC auto-detection (detect_mcc) ──────────────────────────────────────────
+
+
+def _detect_with(handler, **kwargs):
+    return detect_mcc(transport=httpx.MockTransport(handler), **kwargs)
+
+
+def test_detect_mcc_ready_reports_first_model():
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200, json={"data": [{"id": "claude-a"}, {"id": "claude-b"}]}
+        )
+
+    result = _detect_with(handler, base_url="http://127.0.0.1:9999/v1")
+    assert result.status is MCCStatus.READY
+    assert result.base_url == "http://127.0.0.1:9999/v1"
+    assert result.model == "claude-a"
+
+
+def test_detect_mcc_sends_configured_api_key():
+    captured = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        captured["authorization"] = request.headers.get("authorization")
+        return httpx.Response(200, json={"data": []})
+
+    result = _detect_with(
+        handler, base_url="http://127.0.0.1:9999/v1", api_key=TOKEN
+    )
+    assert result.status is MCCStatus.READY
+    assert result.model is None
+    assert captured["authorization"] == f"Bearer {TOKEN}"
+
+
+@pytest.mark.parametrize("status_code", [401, 403])
+def test_detect_mcc_needs_key_on_auth_rejection(status_code):
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(status_code, json={"error": "unauthorized"})
+
+    result = _detect_with(handler, base_url="http://127.0.0.1:9999/v1")
+    assert result.status is MCCStatus.NEEDS_KEY
+    assert result.base_url == "http://127.0.0.1:9999/v1"
+    assert result.model is None
+
+
+def test_detect_mcc_not_found_on_connect_error():
+    def handler(request: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectError("connection refused", request=request)
+
+    result = _detect_with(handler, base_url="http://127.0.0.1:9999/v1")
+    assert result.status is MCCStatus.NOT_FOUND
+    assert result.base_url is None
+
+
+def test_detect_mcc_not_found_on_timeout():
+    def handler(request: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectTimeout("timed out", request=request)
+
+    result = _detect_with(handler, base_url="http://127.0.0.1:9999/v1")
+    assert result.status is MCCStatus.NOT_FOUND
+
+
+def test_detect_mcc_falls_through_to_default_candidate():
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.port == 9999:
+            raise httpx.ConnectError("connection refused", request=request)
+        return httpx.Response(200, json={"data": [{"id": "default-model"}]})
+
+    result = _detect_with(handler, base_url="http://127.0.0.1:9999/v1")
+    assert result.status is MCCStatus.READY
+    assert result.base_url == "http://127.0.0.1:8082/v1"
+    assert result.model == "default-model"
+
+
+def test_detect_mcc_not_applicable_for_remote_base_url():
+    def handler(request: httpx.Request) -> httpx.Response:
+        raise AssertionError("remote configurations must not be probed")
+
+    result = _detect_with(handler, base_url="http://192.168.1.10:8082/v1")
+    assert result is None
+
+
+# ─── Provider resolution with detection ───────────────────────────────────────
+
+
+def _patch_detection(monkeypatch, result):
+    monkeypatch.setattr(
+        config_module, "detect_mcc", lambda base_url=None, api_key=None: result
+    )
+
+
+def _detection(status, base_url=None, model=None):
+    return MCCDetection(status=status, base_url=base_url, model=model, detail="")
+
+
+def test_active_llm_mcc_autodetects_ready_instance(monkeypatch):
+    _patch_detection(
+        monkeypatch,
+        _detection(MCCStatus.READY, "http://127.0.0.1:8082/v1", "detected-model"),
+    )
+    s = Settings(llm_provider="mcc", llm_model="fallback-model")
+    endpoint = s.active_llm()
+    assert endpoint.base_url == "http://127.0.0.1:8082/v1"
+    assert endpoint.model == "detected-model"
+    assert endpoint.api_key is None
+
+
+def test_active_llm_mcc_needs_key_uses_detected_base(monkeypatch):
+    _patch_detection(
+        monkeypatch, _detection(MCCStatus.NEEDS_KEY, "http://127.0.0.1:8082/v1")
+    )
+    s = Settings(llm_provider="mcc", mcc_base_url="http://127.0.0.1:9999/v1")
+    endpoint = s.active_llm()
+    assert endpoint.base_url == "http://127.0.0.1:8082/v1"
+    assert endpoint.api_key is None
+
+
+def test_active_llm_mcc_not_found_keeps_configured_endpoint(monkeypatch):
+    _patch_detection(monkeypatch, _detection(MCCStatus.NOT_FOUND))
+    s = Settings(llm_provider="mcc", llm_model="fallback-model")
+    endpoint = s.active_llm()
+    assert endpoint.base_url == "http://127.0.0.1:8082/v1"
+    assert endpoint.model == "fallback-model"
+    assert endpoint.api_key is None
+
+
+def test_active_llm_mcc_explicit_config_skips_detection(monkeypatch):
+    def forbidden(**kwargs):
+        raise AssertionError("detection must not run with explicit config")
+
+    monkeypatch.setattr(config_module, "detect_mcc", forbidden)
+    s = Settings(
+        llm_provider="mcc",
+        mcc_base_url="http://127.0.0.1:7000/v1",
+        mcc_api_key=TOKEN,
+        mcc_model="explicit-model",
+    )
+    endpoint = s.active_llm()
+    assert endpoint.base_url == "http://127.0.0.1:7000/v1"
+    assert endpoint.api_key == TOKEN
+    assert endpoint.model == "explicit-model"
+
+
+def test_active_llm_auto_uses_detected_mcc(monkeypatch):
+    _patch_detection(
+        monkeypatch,
+        _detection(MCCStatus.READY, "http://127.0.0.1:8082/v1", "detected-model"),
+    )
+    s = Settings(llm_provider="auto", llm_model="local-model")
+    endpoint = s.active_llm()
+    assert endpoint.base_url == "http://127.0.0.1:8082/v1"
+    assert endpoint.model == "detected-model"
+
+
+def test_active_llm_auto_falls_back_to_local(monkeypatch):
+    _patch_detection(monkeypatch, _detection(MCCStatus.NOT_FOUND))
+    s = Settings(
+        llm_provider="auto",
+        llm_base_url="http://local.test:9000/v1",
+        llm_model="local-model",
+    )
+    endpoint = s.active_llm()
+    assert endpoint.base_url == "http://local.test:9000/v1"
+    assert endpoint.model == "local-model"
+    assert endpoint.api_key is None
+
+
+def test_active_llm_auto_explicit_key_skips_detection(monkeypatch):
+    def forbidden(**kwargs):
+        raise AssertionError("detection must not run with explicit config")
+
+    monkeypatch.setattr(config_module, "detect_mcc", forbidden)
+    s = Settings(llm_provider="auto", mcc_api_key=TOKEN, mcc_model="mcc-model")
+    endpoint = s.active_llm()
+    assert endpoint.base_url == "http://127.0.0.1:8082/v1"
+    assert endpoint.api_key == TOKEN
+    assert endpoint.model == "mcc-model"
+
+
+# ─── /model/config MCC state and manual entry ─────────────────────────────────
+
+
+@pytest.fixture
+def pin_global_settings(monkeypatch):
+    """Pin the global settings singleton's fields for a route test.
+
+    Private attributes are set and restored directly: they live in
+    ``__pydantic_private__``, where monkeypatch cannot track them (its
+    undo would delete them and corrupt the singleton for later tests).
+    """
+    saved_private: dict = {}
+
+    def pin(**attrs):
+        values = {
+            "llm_provider": "local",
+            "llm_base_url": "http://local.test/v1",
+            "llm_model": "local-model",
+            "mcc_base_url": "http://127.0.0.1:8082/v1",
+            "mcc_api_key": None,
+            "mcc_model": None,
+            "_mcc_manual_entry": False,
+            "_mcc_detection_cache": None,
+        }
+        values.update(attrs)
+        for name, value in values.items():
+            if name.startswith("_"):
+                if name not in saved_private:
+                    saved_private[name] = settings.__pydantic_private__.get(name)
+                setattr(settings, name, value)
+            else:
+                monkeypatch.setattr(settings, name, value)
+
+    yield pin
+
+    for name, value in saved_private.items():
+        setattr(settings, name, value)
+
+
+def test_model_config_reports_mcc_not_found(monkeypatch, pin_global_settings):
+    pin_global_settings(llm_provider="mcc")
+    _patch_detection(monkeypatch, _detection(MCCStatus.NOT_FOUND))
+
+    response = model_routes._current_config()
+    assert response.provider == "mcc"
+    assert response.mcc_status == "not_found"
+    assert response.needs_manual_entry is True
+    assert response.api_key_set is False
+
+
+def test_model_config_reports_mcc_needs_key(monkeypatch, pin_global_settings):
+    pin_global_settings(llm_provider="mcc")
+    _patch_detection(
+        monkeypatch, _detection(MCCStatus.NEEDS_KEY, "http://127.0.0.1:8082/v1")
+    )
+
+    response = model_routes._current_config()
+    assert response.mcc_status == "needs_key"
+    assert response.needs_manual_entry is True
+    assert response.base_url == "http://127.0.0.1:8082/v1"
+
+
+def test_model_config_reports_mcc_connected(monkeypatch, pin_global_settings):
+    pin_global_settings(llm_provider="mcc")
+    _patch_detection(
+        monkeypatch,
+        _detection(MCCStatus.READY, "http://127.0.0.1:8082/v1", "detected-model"),
+    )
+
+    response = model_routes._current_config()
+    assert response.mcc_status == "connected"
+    assert response.needs_manual_entry is False
+    assert response.model == "detected-model"
+
+
+def test_model_config_local_provider_has_no_mcc_state(monkeypatch, pin_global_settings):
+    pin_global_settings(llm_provider="local")
+
+    def forbidden(**kwargs):
+        raise AssertionError("detection must not run for the local provider")
+
+    monkeypatch.setattr(config_module, "detect_mcc", forbidden)
+    response = model_routes._current_config()
+    assert response.mcc_status is None
+    assert response.needs_manual_entry is False
+    assert response.api_key_set is False
+
+
+def test_model_config_manual_entry_is_stored_and_used(monkeypatch, pin_global_settings):
+    pin_global_settings(llm_provider="local")
+    _patch_detection(
+        monkeypatch,
+        _detection(MCCStatus.READY, "http://127.0.0.1:9999/v1", "manual-model"),
+    )
+
+    response = model_routes._apply_update(
+        ModelConfigUpdate(
+            provider="mcc",
+            base_url="http://127.0.0.1:9999/v1",
+            api_key="manual-key",
+        )
+    )
+    assert settings.llm_provider == "mcc"
+    assert settings.mcc_base_url == "http://127.0.0.1:9999/v1"
+    assert settings.mcc_api_key == "manual-key"
+    assert response.base_url == "http://127.0.0.1:9999/v1"
+    assert response.api_key_set is True
+    assert response.mcc_status == "connected"
+    assert response.needs_manual_entry is False
+
+    endpoint = settings.active_llm()
+    assert endpoint.base_url == "http://127.0.0.1:9999/v1"
+    assert endpoint.api_key == "manual-key"
+
+
+def test_model_config_auto_manual_entry_uses_mcc_settings(monkeypatch, pin_global_settings):
+    pin_global_settings(llm_provider="auto")
+    _patch_detection(monkeypatch, _detection(MCCStatus.NOT_FOUND))
+
+    response = model_routes._apply_update(
+        ModelConfigUpdate(base_url="http://127.0.0.1:9999/v1", api_key="auto-key")
+    )
+    assert settings.mcc_base_url == "http://127.0.0.1:9999/v1"
+    assert settings.mcc_api_key == "auto-key"
+    assert response.provider == "auto"
+    assert response.api_key_set is True
+    assert settings.active_llm().base_url == "http://127.0.0.1:9999/v1"
