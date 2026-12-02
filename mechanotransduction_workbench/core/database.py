@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime
+from pathlib import Path
 from typing import TYPE_CHECKING
 from uuid import UUID
 
@@ -197,6 +198,13 @@ SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 def init_db():
     """Initialize database tables."""
+    # The default SQLite URL is relative to the working directory
+    # (./data/...), and SQLite will not create missing parent folders —
+    # a packaged executable or a fresh checkout may start in a directory
+    # without one, so create it first.
+    db_file = engine.url.database
+    if db_file and db_file != ":memory:":
+        Path(db_file).parent.mkdir(parents=True, exist_ok=True)
     Base.metadata.create_all(bind=engine)
 
 
