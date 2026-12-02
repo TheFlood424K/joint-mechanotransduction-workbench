@@ -95,6 +95,7 @@ export const tracer = {
     },
 
     renderStep(step, index) {
+        const s = state.tracer;
         const stepTypes = [
             { key: 'stimulus', label: 'Stimulus', options: s.availableStimuli, icon: 'M13 10V3L4 14h7v7l9-11h-7z' },
             { key: 'channel', label: 'Channel', options: s.availableChannels, icon: 'M12 4v16m8-8H4' },
@@ -165,7 +166,7 @@ export const tracer = {
                         </div>
                         <div class="fluent-flex fluent-flex fluent-flex-wrap fluent-gap-10">
                             ${step.evidence.slice(0, 5).map(p => `
-                                <span class="fluent-px-20 fluent-py-5 fluent-bg-input fluent-border fluent-border fluent-rounded-md fluent-text-caption fluent-text-neutral-l1">${this.escapeHtml(p.fluent-text-title?.substring(0, 50) || 'Paper')}</span>
+                                <span class="fluent-px-20 fluent-py-5 fluent-bg-input fluent-border fluent-border fluent-rounded-md fluent-text-caption fluent-text-neutral-l1">${this.escapeHtml(p.title?.substring(0, 50) || 'Paper')}</span>
                             `).join('')}
                             ${step.evidence.length > 5 ? `<span class="fluent-px-20 fluent-py-5 fluent-bg-input fluent-border fluent-border fluent-rounded-md fluent-text-caption fluent-text-neutral-l3">+${step.evidence.length - 5} more</span>` : ''}
                         </div>

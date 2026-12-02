@@ -145,10 +145,10 @@ export const overview = {
 
     renderMilestones() {
         const milestones = [
-            { num: 1, fluent-text-title: 'Foundation & Literature Mining', date: 'Oct 23', status: 'active', progress: 0, tasks: 6 },
-            { num: 2, fluent-text-title: 'Data Extraction & Target Profiling', date: 'Nov 6', status: 'pending', progress: 0, tasks: 3 },
-            { num: 3, fluent-text-title: 'Computational Pathway Analysis', date: 'Nov 20', status: 'pending', progress: 0, tasks: 3 },
-            { num: 4, fluent-text-title: 'Synthesis & Symposium Presentation', date: 'Nov 30', status: 'pending', progress: 0, tasks: 2 },
+            { num: 1, title: 'Foundation & Literature Mining', date: 'Oct 23', status: 'active', progress: 0, tasks: 6 },
+            { num: 2, title: 'Data Extraction & Target Profiling', date: 'Nov 6', status: 'pending', progress: 0, tasks: 3 },
+            { num: 3, title: 'Computational Pathway Analysis', date: 'Nov 20', status: 'pending', progress: 0, tasks: 3 },
+            { num: 4, title: 'Synthesis & Symposium Presentation', date: 'Nov 30', status: 'pending', progress: 0, tasks: 2 },
         ];
 
         return milestones.map((m, i) => `
@@ -158,7 +158,7 @@ export const overview = {
                 </div>
                 <div class="fluent-flex-1 fluent-pt-10">
                     <div class="fluent-flex fluent-items-center fluent-gap-20">
-                        <fluent-text-h4 class="fluent-text-body fluent-font-semibold fluent-text-neutral-l1">${m.fluent-text-title}</fluent-text-h4>
+                        <fluent-text-h4 class="fluent-text-body fluent-font-semibold fluent-text-neutral-l1">${m.title}</fluent-text-h4>
                         <span class="fluent-px-20 fluent-py-05 fluent-text-caption fluent-rounded-md ${m.status === 'active' ? 'fluent-bg-accent-light accent-default' : m.status === 'completed' ? 'fluent-bg-success-light success-dark' : 'fluent-bg-input neutral-l4'}">
                             ${m.status === 'completed' ? 'Done' : m.status === 'active' ? 'In Progress' : 'Pending'}
                         </span>

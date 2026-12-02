@@ -240,7 +240,7 @@ export const synthesis = {
                 <label class="fluent-flex fluent-items-center fluent-gap-30 p-3 fluent-bg-input/50 fluent-border fluent-border fluent-rounded-lg fluent-cursor-pointer fluent-hover:border-accent-default fluent-hover:bg-input fluent-transition-colors">
                     <input type="checkbox" data-paper-id="${p.id}" class="fluent-w-4 fluent-h-4  fluent-rounded-md fluent-border fluent-bg-input" ${state.synthesis.selectedPapers.includes(p.id) ? 'checked' : ''}>
                     <div class="fluent-flex-1 fluent-min-w-0">
-                        <fluent-text-h4 class="fluent-font-medium fluent-text-neutral-l1 fluent-overflow-hidden">${this.escapeHtml(p.fluent-text-title}</fluent-text-h4>
+                        <fluent-text-h4 class="fluent-font-medium fluent-text-neutral-l1 fluent-overflow-hidden">${this.escapeHtml(p.title)}</fluent-text-h4>
                         <div class="fluent-flex fluent-flex fluent-flex-wrap fluent-gap-10 fluent-mt-10 fluent-text-caption fluent-text-neutral-l3">
                             ${p.year ? `<span class="fluent-px-20 fluent-py-5 fluent-bg-input fluent-border fluent-border fluent-rounded-md">${p.year}</span>` : ''}
                             ${p.pmid ? `<span class="fluent-px-20 fluent-py-5 fluent-bg-input fluent-border fluent-border fluent-rounded-md">PMID: ${p.pmid}</span>` : ''}

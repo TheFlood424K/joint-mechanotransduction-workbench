@@ -94,7 +94,12 @@ export const api = {
 
     // Health check
     health() {
-        return this.request('/health');
+        // The server's health route lives at the root, not under /api
+        const endpoint = (state.settings.apiEndpoint || 'http://127.0.0.1:8000').replace(/\/+$/, '').replace(/\/api$/, '');
+        return fetch(`${endpoint}/health`).then(r => {
+            if (!r.ok) throw new Error(r.statusText || `HTTP ${r.status}`);
+            return r.json();
+        });
     },
 
     // Papers

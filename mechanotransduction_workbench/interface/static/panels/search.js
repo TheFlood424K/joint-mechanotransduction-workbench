@@ -74,7 +74,7 @@ export const search = {
                                         class="voice-input-btn fluent-absolute right-3 top-1/2 -translate-y-1/2 p-2 fluent-text-neutral-l3 fluent-hover:bg-accent-default fluent-transition-colors"
                                         aria-label="Voice input"
                                         ${!state.settings.voiceEnabled ? 'disabled' : ''}
-                                        fluent-text-title="${!state.settings.voiceEnabled ? 'Voice input not supported in this browser' : 'Voice input'}"
+                                        title="${!state.settings.voiceEnabled ? 'Voice input not supported in this browser' : 'Voice input'}"
                                     >
                                         <svg class="fluent-w-5 fluent-h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
                                     </button>
@@ -348,7 +348,7 @@ export const search = {
                             <svg class="fluent-w-5 fluent-h-5 accent-default" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${isPaper ? 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z' : 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z'}"/></svg>
                         </div>
                         <div class="fluent-flex-1 fluent-min-w-0">
-                            <fluent-text-h4 class="fluent-font-medium fluent-text-neutral-l1 fluent-overflow-hidden">${this.escapeHtml(isPaper ? r.fluent-text-title : r.stimulus)}</fluent-text-h4>
+                            <fluent-text-h4 class="fluent-font-medium fluent-text-neutral-l1 fluent-overflow-hidden">${this.escapeHtml(isPaper ? r.title : r.stimulus)}</fluent-text-h4>
                             <div class="fluent-flex fluent-flex fluent-flex-wrap fluent-gap-20 fluent-mt-20">
                                 <span class="fluent-px-20 fluent-py-5 fluent-bg-input fluent-border fluent-border fluent-rounded-md fluent-text-caption fluent-text-neutral-l1">${this.escapeHtml(badge1)}</span>
                                 <span class="fluent-px-20 fluent-py-5 fluent-bg-input fluent-border fluent-border fluent-rounded-md fluent-text-caption fluent-text-neutral-l1">${this.escapeHtml(badge2)}</span>
@@ -391,7 +391,7 @@ export const search = {
         const isPaper = state.search.searchType === 'papers';
         if (isPaper) {
             // Navigate to paper detail - could open modal or navigate
-            ui.showToast(`Opening paper: ${result.fluent-text-title}`, 'info');
+            ui.showToast(`Opening paper: ${result.title}`, 'info');
         } else {
             ui.showToast(`Opening chain: ${result.stimulus}`, 'info');
         }
