@@ -184,6 +184,20 @@ GSE55584_GROUP_RULES: dict[str, list[str]] = {
     "RA": ["rheumatoid"],
 }
 
+# Group rules for the dataset added in the second 2026-12-02
+# expansion pass, checked against the series' own sample metadata.
+#
+# GSE82107 (synovial biopsies): the "disease state" characteristic
+# names the groups directly - "Healthy control" (7) and
+# "Osteoarthritis" (10). No RA group, so healthy is the reference and
+# the panel's RA question is answered by the OA-vs-healthy contrast.
+GSE82107_GROUP_RULES: dict[str, list[str]] = {
+    "Healthy": ["healthy control"],
+    "OA": ["osteoarthritis"],
+}
+
+
+
 GROUP_RULES_BY_ACCESSION: dict[str, dict[str, list[str]]] = {
     "GSE55235": GSE55235_GROUP_RULES,
     "GSE55457": GSE55457_GROUP_RULES,
@@ -194,6 +208,7 @@ GROUP_RULES_BY_ACCESSION: dict[str, dict[str, list[str]]] = {
     "GSE206848": GSE206848_GROUP_RULES,
     "GSE36700": GSE36700_GROUP_RULES,
     "GSE55584": GSE55584_GROUP_RULES,
+    "GSE82107": GSE82107_GROUP_RULES,
 }
 
 # Verified facts about the wired datasets (checked against the GEO
@@ -211,7 +226,18 @@ GROUP_RULES_BY_ACCESSION: dict[str, dict[str, list[str]]] = {
 # synovial-tissue expression. GSE89408 (RNA-seq) has no series-matrix
 # expression table and GPL11154 has no GEO FTP annotation file, so it
 # cannot use the probe-based path; it is wired separately through its
-# supplementary count matrix - see COUNTS_DATASETS below.
+# supplementary count matrix - see COUNTS_DATASETS below. A second
+# 2026-12-02 pass added GSE82107 (GPL570, so the PANEL_PROBES mappings
+# apply unchanged) and rejected two more candidates: GSE327890
+# (synovium RNA-seq, OA/RA/ACLR/MT), whose supplementary read-count
+# file indexes rows by Ensembl ID and labels its sample columns only
+# "Sample 1".."Sample 39", so no column-to-group mapping can be
+# verified from the distributed files and the counts path cannot
+# assign its groups; and GSE153015 (synovial biopsies, RA/OA), whose
+# series matrix is distributed as median-centred normalised values
+# (median 0, negative values throughout) rather than intensities, so
+# the log2(x + 1) convention used for every other dataset would
+# silently discard values and yield means on an incomparable scale.
 DATASETS: dict[str, dict] = {
     "GSE55235": {
         "platform": "GPL96",
@@ -276,6 +302,19 @@ DATASETS: dict[str, dict] = {
         "samples": {"OA": 6, "RA": 10},
         "note": (
             "No healthy group, so OA is the reference for fold changes."
+        ),
+    },
+    "GSE82107": {
+        "platform": "GPL570",
+        "tissue": "Synovial biopsies",
+        "samples": {"Healthy": 7, "OA": 10},
+        "note": (
+            "No RA group: the contrast is OA vs healthy synovium, so "
+            "this dataset speaks to the OA end of the panel only. Its "
+            "7 healthy controls are titled and described exactly like "
+            "GSE77298's healthy arm and give identical cytokine means, "
+            "so the two series very likely share the same control "
+            "samples - do not treat them as independent healthy cohorts."
         ),
     },
 }

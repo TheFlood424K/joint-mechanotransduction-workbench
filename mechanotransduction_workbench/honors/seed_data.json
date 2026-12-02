@@ -5468,6 +5468,58 @@
       },
       "peer_reviewed_basis": "PubMed-indexed journal article (PMID 38486990); Acta pharmaceutica Sinica. B is a peer-reviewed journal.",
       "verification_route": "pubmed"
+    },
+    {
+      "authors": [
+        "Tianyi Shen",
+        "Ting Wang",
+        "Liyan Wu",
+        "Zihan Wang",
+        "Liqin Gan",
+        "Yubin Luo",
+        "Cong Liu",
+        "Yang Xu",
+        "De-An Guo",
+        "Qirui Bi",
+        "Wanying Wu",
+        "Lvyi Chen",
+        "Yi Chang",
+        "Jing Feng"
+      ],
+      "year": 2026,
+      "title": "Tissue-Resident Macrophage PIEZO1 Transduces Mechanical Stress into Inflammatory Pain in Acute Gout.",
+      "venue": "Neuroscience bulletin",
+      "doi": "10.1007/s12264-026-01592-8",
+      "pmid": "41790423",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Neuroscience bulletin, a peer-reviewed journal indexed in PubMed (PMID 41790423)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Neuroscience bulletin publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 41790423); Neuroscience bulletin is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     }
   ],
   "gap_assessment": {

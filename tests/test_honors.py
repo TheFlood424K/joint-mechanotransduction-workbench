@@ -20,6 +20,7 @@ from mechanotransduction_workbench.honors.geo import (
     GSE55457_GROUP_RULES,
     GSE55584_GROUP_RULES,
     GSE77298_GROUP_RULES,
+    GSE82107_GROUP_RULES,
     GSE206848_GROUP_RULES,
     MECHANOTRANSDUCTION_GENES,
     PANEL_GENES,
@@ -222,6 +223,7 @@ def test_geo_group_rules_registry():
         "GSE206848",
         "GSE36700",
         "GSE55584",
+        "GSE82107",
     }
     assert set(DATASETS) == set(GROUP_RULES_BY_ACCESSION)
     assert group_rules_for_accession("GSE77298") is GSE77298_GROUP_RULES
@@ -230,6 +232,7 @@ def test_geo_group_rules_registry():
     assert group_rules_for_accession("GSE206848") is GSE206848_GROUP_RULES
     assert group_rules_for_accession("GSE36700") is GSE36700_GROUP_RULES
     assert group_rules_for_accession("GSE55584") is GSE55584_GROUP_RULES
+    assert group_rules_for_accession("GSE82107") is GSE82107_GROUP_RULES
     # GSE89408 (RNA-seq) has no series-matrix group rules; it is wired
     # through its supplementary count matrix instead (COUNTS_DATASETS).
     with pytest.raises(ValueError, match="GSE89408"):
@@ -451,6 +454,32 @@ def test_geo_gse55584_group_assignment():
     assert groups["GSM1"] == "RA"
     assert groups["GSM2"] == "OA"
     assert DATASETS["GSE55584"]["samples"] == {"OA": 6, "RA": 10}
+
+
+def test_geo_gse82107_group_assignment():
+    import pandas as pd
+
+    # Metadata shaped like the real GSE82107 series: the group is the
+    # "disease state" characteristic, the source is just "synovium".
+    metadata = pd.DataFrame.from_dict(
+        {
+            "GSM1": {
+                "title": "HC-1",
+                "source": "synovium",
+                "characteristics": "disease state: Healthy control; tissue: synovium",
+            },
+            "GSM2": {
+                "title": "OA-1",
+                "source": "synovium",
+                "characteristics": "disease state: Osteoarthritis; tissue: synovium",
+            },
+        },
+        orient="index",
+    )
+    groups = assign_groups(metadata, GSE82107_GROUP_RULES)
+    assert groups["GSM1"] == "Healthy"
+    assert groups["GSM2"] == "OA"
+    assert DATASETS["GSE82107"]["samples"] == {"Healthy": 7, "OA": 10}
 
 
 def test_panel_genes_composition():
@@ -803,13 +832,15 @@ def test_sources_seed_loads_full_library(tmp_path: Path):
     # Wang 2026) for 103; the Dec 2 non-peer-reviewed mining pass then
     # added a 9-item tier of preprints and conference abstracts for 112;
     # a Dec 2 forward-citation chase then added 3 more peer-reviewed
-    # sources (Kondo 2023, Savadipour 2023, Guo 2024) for 115.
-    assert loaded == 115
-    assert len(store.sources) == 115
+    # sources (Kondo 2023, Savadipour 2023, Guo 2024) for 115; the
+    # second Dec 2 mining pass then seeded Shen 2026 (gout PIEZO1,
+    # verified on PubMed) for 116.
+    assert loaded == 116
+    assert len(store.sources) == 116
     pmids = {s.pmid for s in store.sources if s.pmid}
     # Qu 2021 has no PMID; the Farrell 2026 bioRxiv preprint does (its
-    # PubMed record is typed "Preprint"), so 106 PMIDs over 115 sources.
-    assert len(pmids) == 106
+    # PubMed record is typed "Preprint"), so 107 PMIDs over 116 sources.
+    assert len(pmids) == 107
     # Spot-check one source from each collection and each addendum angle
     assert "31667359" in pmids  # Dixon 2019 (packet, epidemiology)
     assert "9462173" in pmids  # Jawed/Gaffney 1997 (packet, Section 4)
@@ -832,11 +863,12 @@ def test_sources_seed_loads_full_library(tmp_path: Path):
     assert "36693893" in pmids  # Kondo 2023 (altitude/pressure, immune features)
     assert "37459546" in pmids  # Savadipour 2023 (PIEZO1 membrane-stretch threshold)
     assert "38486990" in pmids  # Guo 2024 (GRK2/SAV1/YAP in RA FLS)
+    assert "41790423" in pmids  # Shen 2026 (gout, macrophage PIEZO1)
     qu = [s for s in store.sources if s.doi == "10.12307/2021.114"]
     assert len(qu) == 1 and qu[0].pmid is None
     assert qu[0].verification_route.startswith("publisher")
     stats = store.stats()
-    assert stats["total"] == 115
+    assert stats["total"] == 116
     assert stats["meets_30"] is True
     assert stats["meets_peer_reviewed"] is True
     # Idempotent
@@ -860,10 +892,10 @@ def test_sources_seed_raven_assessments(tmp_path: Path):
         assert source.peer_reviewed_basis
         assert source.verification_route
     stats = store.stats()
-    assert stats["raven_assessed"] == 115
-    assert stats["raven_pass"] == 91
+    assert stats["raven_assessed"] == 116
+    assert stats["raven_pass"] == 92
     assert stats["raven_flagged"] == 24
-    assert stats["raven_pass"] + stats["raven_flagged"] == 115
+    assert stats["raven_pass"] + stats["raven_flagged"] == 116
     assert stats["peer_reviewed_pct"] == 92.2
     flagged = {entry["pmid"]: entry for entry in stats["raven_flagged_sources"]}
     # A narrative review is secondary synthesis: flagged on ability to
@@ -897,15 +929,15 @@ def test_sources_seed_refreshes_assessments_on_existing_entries(tmp_path: Path):
         )
     )
     loaded = load_seed_sources(store)
-    assert loaded == 114  # the other 114 seed sources are new
-    assert len(store.sources) == 115
+    assert loaded == 115  # the other 115 seed sources are new
+    assert len(store.sources) == 116
     refreshed = next(s for s in store.sources if s.pmid == "10384145")
     assert refreshed.raven is not None
     assert refreshed.raven.overall == "pass"
     assert refreshed.peer_reviewed_basis
     # And a further seed run changes nothing.
     assert load_seed_sources(store) == 0
-    assert store.stats()["raven_assessed"] == 115
+    assert store.stats()["raven_assessed"] == 116
 
 
 def test_sources_seed_nonpeer_tier(tmp_path: Path):
@@ -932,7 +964,7 @@ def test_sources_seed_nonpeer_tier(tmp_path: Path):
     assert stats["non_peer_reviewed"] == 9
     assert stats["non_peer_reviewed_pct"] == 7.8
     # The tier leaves the contract's >= 70% peer-reviewed rule intact.
-    assert stats["peer_reviewed"] == 106
+    assert stats["peer_reviewed"] == 107
     assert stats["peer_reviewed_pct"] == 92.2
     assert stats["meets_peer_reviewed"] is True
     # The Farrell ORS 2024 abstract additionally discloses senior-author
