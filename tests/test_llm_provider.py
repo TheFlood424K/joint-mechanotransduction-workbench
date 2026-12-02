@@ -643,11 +643,50 @@ def test_mcc_env_file_utf16_still_yields_key(tmp_path, monkeypatch):
     assert fresh.effective_mcc_api_key() == MCC_ENV_KEY
 
 
-def test_mcc_env_file_anthropic_key_name_yields_key(tmp_path, monkeypatch):
+def test_mcc_env_file_anthropic_api_key_is_not_the_client_token(tmp_path, monkeypatch):
+    # In MCC's .env, ANTHROPIC_API_KEY is MCC's upstream Anthropic
+    # provider key — a different credential that a client must never
+    # present to the proxy. Alone, it yields no client token.
     _clean_mcc_env(monkeypatch)
     env_file = _write_mcc_env(tmp_path, f"ANTHROPIC_API_KEY={MCC_ENV_KEY}\n")
     fresh = Settings(llm_provider="mcc", mcc_env_file=str(env_file))
+    assert fresh.effective_mcc_api_key() is None
+
+
+def test_mcc_env_file_anthropic_auth_token_yields_key(tmp_path, monkeypatch):
+    _clean_mcc_env(monkeypatch)
+    env_file = _write_mcc_env(tmp_path, f"ANTHROPIC_AUTH_TOKEN={MCC_ENV_KEY}\n")
+    fresh = Settings(llm_provider="mcc", mcc_env_file=str(env_file))
     assert fresh.effective_mcc_api_key() == MCC_ENV_KEY
+
+
+def test_mcc_env_file_auth_token_wins_over_upstream_key(tmp_path, monkeypatch):
+    _clean_mcc_env(monkeypatch)
+    env_file = _write_mcc_env(
+        tmp_path,
+        f"ANTHROPIC_API_KEY=upstream-key\nANTHROPIC_AUTH_TOKEN={MCC_ENV_KEY}\n",
+    )
+    fresh = Settings(llm_provider="mcc", mcc_env_file=str(env_file))
+    assert fresh.effective_mcc_api_key() == MCC_ENV_KEY
+
+
+def test_mcc_env_file_port_and_model_are_followed(tmp_path, monkeypatch):
+    _clean_mcc_env(monkeypatch)
+    env_file = _write_mcc_env(
+        tmp_path,
+        f"ANTHROPIC_AUTH_TOKEN={MCC_ENV_KEY}\nPORT=9999\nMODEL=env-model\n",
+    )
+    fresh = Settings(llm_provider="mcc", mcc_env_file=str(env_file))
+    endpoint = fresh.active_llm()
+    assert endpoint.base_url == "http://127.0.0.1:9999/v1"
+    assert endpoint.model == "env-model"
+    assert endpoint.api_key == MCC_ENV_KEY
+
+
+def test_mcc_config_dir_env_var_is_first_candidate(tmp_path, monkeypatch):
+    monkeypatch.setenv("MCC_CONFIG_DIR", str(tmp_path))
+    candidates = mcc_env_file_candidates(homes=[tmp_path / "home"], windows=False)
+    assert candidates[0] == tmp_path / ".env"
 
 
 def test_mcc_env_file_openai_key_name_yields_key(tmp_path, monkeypatch):

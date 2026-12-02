@@ -130,15 +130,19 @@ def detect_mcc(
 
 # ─── MCC's own .env file (API key auto-detection) ─────────────────────────────
 
-#: Variable names tried, in order, when reading the API key out of MCC's
-#: own .env file. MCC_API_KEY is the name this project documents for the
-#: MCC proxy token; the others are fallbacks in case MCC names it
-#: differently in its own file.
+#: Variable names tried, in order, when reading the client token out of
+#: MCC's own .env file. Per MCC's own documentation (.env.example in
+#: FiredMosquito831/my-claude-code), the token a client presents to
+#: MCC's /v1 surface is ANTHROPIC_AUTH_TOKEN; the remaining names are
+#: fallbacks in case a build names it differently. ANTHROPIC_API_KEY is
+#: deliberately NOT in this list: in MCC's .env that variable is MCC's
+#: upstream Anthropic provider key — a different credential, which a
+#: client must never send to the proxy.
 MCC_ENV_KEY_NAMES = (
+    "ANTHROPIC_AUTH_TOKEN",
     "MCC_API_KEY",
     "MCC_TOKEN",
     "MCC_PROXY_TOKEN",
-    "ANTHROPIC_API_KEY",
     "API_KEY",
     "PROXY_TOKEN",
     "AUTH_TOKEN",
@@ -214,7 +218,13 @@ def mcc_env_file_candidates(
             if admin_home not in homes:
                 homes = [admin_home, *homes]
     subpaths = _MCC_ENV_SUBPATHS_WINDOWS if windows else _MCC_ENV_SUBPATHS
-    return [home / sub for home in homes for sub in subpaths]
+    candidates = [home / sub for home in homes for sub in subpaths]
+    # MCC_CONFIG_DIR pins MCC's config directory (a shell environment
+    # variable, per MCC's docs); its .env outranks the profile guesses.
+    config_dir = os.environ.get("MCC_CONFIG_DIR")
+    if config_dir:
+        candidates.insert(0, Path(config_dir).expanduser() / ".env")
+    return candidates
 
 
 def _read_env_file(path: Path) -> tuple[dict[str, str], bool]:
@@ -299,6 +309,32 @@ def probe_mcc_env_key(
     return MCCEnvKeyResult(key=None, blocked=blocked)
 
 
+def probe_mcc_env_values(
+    names: tuple[str, ...],
+    override: str | None = None,
+    *,
+    candidates: list[Path] | None = None,
+) -> dict[str, str]:
+    """First-seen values for ``names`` across MCC's .env candidates.
+
+    Candidates are tried in order; for each name, the first candidate
+    file holding a non-empty value wins. Used for MCC's own server
+    settings (PORT / HOST / MODEL) so the workbench can follow the
+    instance's actual configuration instead of assuming the defaults.
+    """
+    if candidates is None:
+        candidates = mcc_env_file_candidates(override)
+    found: dict[str, str] = {}
+    for path in candidates:
+        values, _blocked = _read_env_file(path)
+        for name in names:
+            if name not in found and values.get(name):
+                found[name] = values[name]
+        if len(found) == len(names):
+            break
+    return found
+
+
 def load_mcc_env_key(
     override: str | None = None,
     *,
@@ -378,6 +414,7 @@ class Settings(BaseSettings):
     _mcc_env_key_loaded: bool = PrivateAttr(default=False)
     _mcc_env_key: str | None = PrivateAttr(default=None)
     _mcc_env_blocked: bool = PrivateAttr(default=False)
+    _mcc_env_values: dict[str, str] | None = PrivateAttr(default=None)
 
     # Embeddings
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
@@ -406,7 +443,8 @@ class Settings(BaseSettings):
             if now - cached_at < MCC_DETECTION_CACHE_TTL:
                 return cached
         result = detect_mcc(
-            base_url=self.mcc_base_url, api_key=self.effective_mcc_api_key()
+            base_url=self.effective_mcc_base_url(),
+            api_key=self.effective_mcc_api_key(),
         )
         self._mcc_detection_cache = (now, result)
         return result
@@ -451,6 +489,38 @@ class Settings(BaseSettings):
         """
         return self.mcc_api_key or self.mcc_env_file_key()
 
+    def mcc_env_file_values(self) -> dict[str, str]:
+        """MCC's own server settings (PORT / HOST / MODEL) from its .env.
+
+        Read from the same located .env file as the client token
+        (cached). Empty when MCC's file does not define them — the
+        documented defaults (127.0.0.1:8082) then apply.
+        """
+        if self._mcc_env_values is None:
+            self._mcc_env_values = probe_mcc_env_values(
+                ("PORT", "HOST", "MODEL"), self.mcc_env_file
+            )
+        return self._mcc_env_values
+
+    def effective_mcc_base_url(self) -> str:
+        """The MCC base URL to use.
+
+        An explicitly configured (non-default) mcc_base_url wins.
+        Otherwise a PORT / HOST pair from MCC's own .env is followed,
+        so an instance running on a non-default port is still found;
+        failing both, the documented default applies.
+        """
+        if self.mcc_base_url != DEFAULT_MCC_BASE_URL:
+            return self.mcc_base_url
+        values = self.mcc_env_file_values()
+        port = values.get("PORT")
+        host = values.get("HOST")
+        if port or host:
+            if host in ("0.0.0.0", "::"):
+                host = "127.0.0.1"
+            return f"http://{host or '127.0.0.1'}:{port or '8082'}/v1"
+        return self.mcc_base_url
+
     def note_mcc_manual_entry(self) -> None:
         """Record that MCC connection details were entered manually.
 
@@ -464,6 +534,7 @@ class Settings(BaseSettings):
         self._mcc_env_key_loaded = False
         self._mcc_env_key = None
         self._mcc_env_blocked = False
+        self._mcc_env_values = None
 
     def _mcc_configured_endpoint(
         self,
@@ -472,9 +543,12 @@ class Settings(BaseSettings):
     ) -> LLMEndpoint:
         """The MCC endpoint from configuration, with optional overrides."""
         return LLMEndpoint(
-            base_url=base_url or self.mcc_base_url,
+            base_url=base_url or self.effective_mcc_base_url(),
             api_key=self.effective_mcc_api_key(),
-            model=model or self.mcc_model or self.llm_model,
+            model=model
+            or self.mcc_model
+            or self.mcc_env_file_values().get("MODEL")
+            or self.llm_model,
         )
 
     def _resolve_mcc(self) -> LLMEndpoint:
