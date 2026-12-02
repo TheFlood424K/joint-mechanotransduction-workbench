@@ -5,6 +5,8 @@ LocalQwenClient's Authorization header behavior. All HTTP is mocked via
 httpx.MockTransport; no network access is required.
 """
 
+from pathlib import Path
+
 import httpx
 import pytest
 
@@ -15,6 +17,8 @@ from mechanotransduction_workbench.core.config import (
     MCCStatus,
     Settings,
     detect_mcc,
+    load_mcc_env_key,
+    mcc_env_file_candidates,
     settings,
 )
 from mechanotransduction_workbench.interface.routes import model as model_routes
@@ -495,3 +499,160 @@ def test_model_config_auto_manual_entry_uses_mcc_settings(monkeypatch, pin_globa
     assert response.provider == "auto"
     assert response.api_key_set is True
     assert settings.active_llm().base_url == "http://127.0.0.1:9999/v1"
+
+
+
+# ─── MCC API key from MCC's own .env file ─────────────────────────────────────
+
+MCC_ENV_KEY = "dummy-key-from-mcc-env-file"
+
+
+def _write_mcc_env(tmp_path, contents: str) -> Path:
+    env_file = tmp_path / "mcc.env"
+    env_file.write_text(contents, encoding="utf-8")
+    return env_file
+
+
+def _clean_mcc_env(monkeypatch):
+    for name in ("MCC_API_KEY", "MCC_BASE_URL", "MCC_MODEL", "MCC_ENV_FILE", "LLM_PROVIDER"):
+        monkeypatch.delenv(name, raising=False)
+
+
+def test_mcc_env_candidates_windows_search_admin_profile_first(tmp_path):
+    admin_home = tmp_path / "ADMIN_malex"
+    user_home = tmp_path / "malex"
+    candidates = mcc_env_file_candidates(homes=[admin_home, user_home], windows=True)
+
+    assert candidates[0] == admin_home / ".mcc/.env"
+    assert admin_home / "AppData/Local/MyClaudeCode/.env" in candidates
+    assert admin_home / "AppData/Roaming/MCC/.env" in candidates
+    assert user_home / ".config/mcc/.env" in candidates
+    # Every ADMIN_malex candidate is searched before any malex one.
+    first_user_idx = next(
+        i for i, p in enumerate(candidates) if str(p).startswith(str(user_home))
+    )
+    assert all(
+        str(p).startswith(str(admin_home)) for p in candidates[:first_user_idx]
+    )
+
+
+def test_mcc_env_candidates_override_is_the_only_candidate(tmp_path):
+    target = tmp_path / "custom.env"
+    assert mcc_env_file_candidates(str(target)) == [target]
+
+
+def test_load_mcc_env_key_found_and_alternate_names(tmp_path):
+    primary = _write_mcc_env(tmp_path, f"MCC_API_KEY={MCC_ENV_KEY}\n")
+    assert load_mcc_env_key(candidates=[primary]) == MCC_ENV_KEY
+
+    alternate = _write_mcc_env(tmp_path, "MCC_TOKEN=alt-dummy-key\n")
+    assert load_mcc_env_key(candidates=[alternate]) == "alt-dummy-key"
+
+
+def test_load_mcc_env_key_missing_file_and_wrong_variable(tmp_path):
+    missing = tmp_path / "does-not-exist.env"
+    assert load_mcc_env_key(candidates=[missing]) is None
+
+    wrong = _write_mcc_env(
+        tmp_path, "ANTHROPIC_API_KEY=unrelated\nSOMETHING_ELSE=x\nMCC_API_KEY=\n"
+    )
+    assert load_mcc_env_key(candidates=[wrong]) is None
+
+
+def test_settings_reads_key_from_mcc_env_file(tmp_path, monkeypatch):
+    _clean_mcc_env(monkeypatch)
+    env_file = _write_mcc_env(tmp_path, f"MCC_API_KEY={MCC_ENV_KEY}\n")
+    s = Settings(llm_provider="mcc", mcc_env_file=str(env_file))
+
+    assert s.mcc_api_key is None  # nothing configured directly
+    assert s.mcc_env_file_key() == MCC_ENV_KEY
+    endpoint = s.active_llm()
+    assert endpoint.api_key == MCC_ENV_KEY
+
+
+def test_mcc_env_key_sent_as_bearer_in_detection(tmp_path, monkeypatch):
+    _clean_mcc_env(monkeypatch)
+    env_file = _write_mcc_env(tmp_path, f"MCC_API_KEY={MCC_ENV_KEY}\n")
+    s = Settings(
+        llm_provider="mcc",
+        mcc_base_url="http://127.0.0.1:9999/v1",
+        mcc_env_file=str(env_file),
+    )
+
+    captured = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        captured["authorization"] = request.headers.get("authorization")
+        if captured["authorization"] != f"Bearer {MCC_ENV_KEY}":
+            return httpx.Response(401, json={"error": "unauthorized"})
+        return httpx.Response(200, json={"data": [{"id": "protected-model"}]})
+
+    real_detect = config_module.detect_mcc
+    monkeypatch.setattr(
+        config_module,
+        "detect_mcc",
+        lambda base_url=None, api_key=None: real_detect(
+            base_url, api_key, transport=httpx.MockTransport(handler)
+        ),
+    )
+
+    result = s.detect_mcc_instance()
+    assert result.status is MCCStatus.READY
+    assert result.model == "protected-model"
+    assert captured["authorization"] == f"Bearer {MCC_ENV_KEY}"
+
+
+def test_model_config_api_key_set_from_mcc_env_file(tmp_path, monkeypatch):
+    _clean_mcc_env(monkeypatch)
+    env_file = _write_mcc_env(tmp_path, f"MCC_API_KEY={MCC_ENV_KEY}\n")
+    fresh = Settings(llm_provider="mcc", mcc_env_file=str(env_file))
+    monkeypatch.setattr(model_routes, "settings", fresh)
+    _patch_detection(
+        monkeypatch,
+        _detection(MCCStatus.READY, "http://127.0.0.1:8082/v1", "detected-model"),
+    )
+
+    response = model_routes._current_config()
+    assert response.api_key_set is True
+    # The key value itself must never appear in a response payload.
+    assert MCC_ENV_KEY not in response.model_dump_json()
+
+
+def test_mcc_env_file_missing_keeps_needs_key_behavior(tmp_path, monkeypatch):
+    _clean_mcc_env(monkeypatch)
+    fresh = Settings(
+        llm_provider="mcc", mcc_env_file=str(tmp_path / "absent.env")
+    )
+    assert fresh.effective_mcc_api_key() is None
+    monkeypatch.setattr(model_routes, "settings", fresh)
+    _patch_detection(
+        monkeypatch, _detection(MCCStatus.NEEDS_KEY, "http://127.0.0.1:8082/v1")
+    )
+
+    response = model_routes._current_config()
+    assert response.api_key_set is False
+    assert response.mcc_status == "needs_key"
+    assert response.needs_manual_entry is True
+
+
+def test_process_env_key_takes_precedence_over_mcc_env_file(tmp_path, monkeypatch):
+    _clean_mcc_env(monkeypatch)
+    monkeypatch.setenv("MCC_API_KEY", "key-from-process-env")
+    env_file = _write_mcc_env(tmp_path, f"MCC_API_KEY={MCC_ENV_KEY}\n")
+
+    s = Settings(llm_provider="mcc", mcc_env_file=str(env_file))
+    assert s.effective_mcc_api_key() == "key-from-process-env"
+    assert s.active_llm().api_key == "key-from-process-env"
+
+
+def test_manual_entry_takes_precedence_over_mcc_env_file(tmp_path, monkeypatch):
+    _clean_mcc_env(monkeypatch)
+    env_file = _write_mcc_env(tmp_path, f"MCC_API_KEY={MCC_ENV_KEY}\n")
+    fresh = Settings(llm_provider="mcc", mcc_env_file=str(env_file))
+    monkeypatch.setattr(model_routes, "settings", fresh)
+    _patch_detection(monkeypatch, _detection(MCCStatus.NOT_FOUND))
+
+    response = model_routes._apply_update(ModelConfigUpdate(api_key="manual-key"))
+    assert fresh.mcc_api_key == "manual-key"
+    assert fresh.effective_mcc_api_key() == "manual-key"
+    assert response.api_key_set is True

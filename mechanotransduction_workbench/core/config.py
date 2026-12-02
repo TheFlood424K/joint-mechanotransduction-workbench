@@ -1,5 +1,6 @@
 """Configuration management for the Mechanotransduction Workbench."""
 
+import os
 import time
 from dataclasses import dataclass
 from enum import Enum
@@ -127,6 +128,114 @@ def detect_mcc(
     )
 
 
+# ─── MCC's own .env file (API key auto-detection) ─────────────────────────────
+
+#: Variable names tried, in order, when reading the API key out of MCC's
+#: own .env file. MCC_API_KEY is the name this project documents for the
+#: MCC proxy token; the others are fallbacks in case MCC names it
+#: differently in its own file.
+MCC_ENV_KEY_NAMES = (
+    "MCC_API_KEY",
+    "MCC_TOKEN",
+    "MCC_PROXY_TOKEN",
+    "API_KEY",
+    "PROXY_TOKEN",
+    "AUTH_TOKEN",
+)
+
+#: Locations of MCC's .env relative to a user profile / home directory.
+_MCC_ENV_SUBPATHS = (
+    ".mcc/.env",
+    ".myclaudecode/.env",
+    ".config/mcc/.env",
+    ".config/myclaudecode/.env",
+)
+_MCC_ENV_SUBPATHS_WINDOWS = _MCC_ENV_SUBPATHS + (
+    "AppData/Local/MCC/.env",
+    "AppData/Local/MyClaudeCode/.env",
+    "AppData/Roaming/MCC/.env",
+    "AppData/Roaming/MyClaudeCode/.env",
+)
+
+#: On Alex's machine MCC runs under this Windows account, not his normal
+#: one, so its profile is searched ahead of the current user's.
+_MCC_WINDOWS_PROFILE = "ADMIN_malex"
+
+
+def mcc_env_file_candidates(
+    override: str | None = None,
+    *,
+    homes: list[Path] | None = None,
+    windows: bool | None = None,
+) -> list[Path]:
+    """Ordered candidate paths for MCC's own .env file.
+
+    An explicit ``override`` (the MCC_ENV_FILE setting) is the only
+    candidate when given. Otherwise the search covers MCC's likely
+    config locations under each user profile: on Windows the
+    ADMIN_malex profile first (that is the account MCC runs under),
+    then the current user's profile; elsewhere just the current home.
+    """
+    if override:
+        return [Path(override).expanduser()]
+    if windows is None:
+        windows = os.name == "nt"
+    if homes is None:
+        homes = [Path.home()]
+        if windows:
+            admin_home = Path("C:/Users") / _MCC_WINDOWS_PROFILE
+            if admin_home not in homes:
+                homes = [admin_home, *homes]
+    subpaths = _MCC_ENV_SUBPATHS_WINDOWS if windows else _MCC_ENV_SUBPATHS
+    return [home / sub for home in homes for sub in subpaths]
+
+
+def _parse_env_file(path: Path) -> dict[str, str]:
+    """Parse a .env file into a dict; missing/unreadable files give {}."""
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return {}
+    values: dict[str, str] = {}
+    for line in text.splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        if line.startswith("export "):
+            line = line[len("export ") :].lstrip()
+        name, _, value = line.partition("=")
+        name = name.strip()
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        if name:
+            values[name] = value
+    return values
+
+
+def load_mcc_env_key(
+    override: str | None = None,
+    *,
+    candidates: list[Path] | None = None,
+) -> str | None:
+    """Read the MCC API key from MCC's own .env file, if one is found.
+
+    Candidates are tried in order; the first file that exists and holds
+    one of MCC_ENV_KEY_NAMES with a non-empty value wins. Returns None
+    when no candidate yields a key. The key is only ever returned to the
+    caller for use as a credential — never logged or echoed.
+    """
+    if candidates is None:
+        candidates = mcc_env_file_candidates(override)
+    for path in candidates:
+        values = _parse_env_file(path)
+        for name in MCC_ENV_KEY_NAMES:
+            value = values.get(name)
+            if value:
+                return value
+    return None
+
+
 class Settings(BaseSettings):
     """Application settings loaded from environment variables."""
 
@@ -178,12 +287,18 @@ class Settings(BaseSettings):
     mcc_base_url: str = DEFAULT_MCC_BASE_URL
     mcc_api_key: str | None = None
     mcc_model: str | None = None
+    # Explicit path to MCC's own .env file (MCC_ENV_FILE). When unset,
+    # the standard candidate locations are searched (see
+    # mcc_env_file_candidates) and the key is read from MCC's file.
+    mcc_env_file: str | None = None
 
     # MCC auto-detection state (runtime only, never loaded from env)
     _mcc_detection_cache: tuple[float, MCCDetection | None] | None = PrivateAttr(
         default=None
     )
     _mcc_manual_entry: bool = PrivateAttr(default=False)
+    _mcc_env_key_loaded: bool = PrivateAttr(default=False)
+    _mcc_env_key: str | None = PrivateAttr(default=None)
 
     # Embeddings
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
@@ -211,9 +326,32 @@ class Settings(BaseSettings):
             cached_at, cached = self._mcc_detection_cache
             if now - cached_at < MCC_DETECTION_CACHE_TTL:
                 return cached
-        result = detect_mcc(base_url=self.mcc_base_url, api_key=self.mcc_api_key)
+        result = detect_mcc(
+            base_url=self.mcc_base_url, api_key=self.effective_mcc_api_key()
+        )
         self._mcc_detection_cache = (now, result)
         return result
+
+    def mcc_env_file_key(self) -> str | None:
+        """The MCC API key read from MCC's own .env file (cached).
+
+        The file is located via the MCC_ENV_FILE override when set,
+        otherwise via the standard candidate locations. Returns None
+        when no candidate file holds a key.
+        """
+        if not self._mcc_env_key_loaded:
+            self._mcc_env_key = load_mcc_env_key(self.mcc_env_file)
+            self._mcc_env_key_loaded = True
+        return self._mcc_env_key
+
+    def effective_mcc_api_key(self) -> str | None:
+        """The MCC API key to use, in precedence order.
+
+        A key configured directly on the settings (from the process
+        environment, this project's .env, or a manual runtime entry)
+        wins; MCC's own .env file only fills the gap when none is set.
+        """
+        return self.mcc_api_key or self.mcc_env_file_key()
 
     def note_mcc_manual_entry(self) -> None:
         """Record that MCC connection details were entered manually.
@@ -225,6 +363,8 @@ class Settings(BaseSettings):
         """
         self._mcc_manual_entry = True
         self._mcc_detection_cache = None
+        self._mcc_env_key_loaded = False
+        self._mcc_env_key = None
 
     def _mcc_configured_endpoint(
         self,
@@ -234,20 +374,21 @@ class Settings(BaseSettings):
         """The MCC endpoint from configuration, with optional overrides."""
         return LLMEndpoint(
             base_url=base_url or self.mcc_base_url,
-            api_key=self.mcc_api_key,
+            api_key=self.effective_mcc_api_key(),
             model=model or self.mcc_model or self.llm_model,
         )
 
     def _resolve_mcc(self) -> LLMEndpoint:
         """Resolve the "mcc" provider, auto-detecting when unconfigured.
 
-        Explicit configuration — an API key, or values entered manually
-        through /model/config — always wins. Otherwise a detected READY
+        Explicit configuration — an API key (including one detected
+        from MCC's own .env file), or values entered manually through
+        /model/config — always wins. Otherwise a detected READY
         instance is auto-connected (its base URL, and its reported model
         when no model is configured); a NEEDS_KEY instance still supplies
         the base URL so a key entered later reaches the right place.
         """
-        if self.mcc_api_key is not None or self._mcc_manual_entry:
+        if self.effective_mcc_api_key() is not None or self._mcc_manual_entry:
             return self._mcc_configured_endpoint()
         detection = self.detect_mcc_instance()
         if detection is not None and detection.status is MCCStatus.READY:
@@ -261,7 +402,7 @@ class Settings(BaseSettings):
 
     def _resolve_auto(self) -> LLMEndpoint:
         """Resolve the "auto" provider: MCC when detected, else local."""
-        if self.mcc_api_key is not None or self._mcc_manual_entry:
+        if self.effective_mcc_api_key() is not None or self._mcc_manual_entry:
             return self._mcc_configured_endpoint()
         detection = self.detect_mcc_instance()
         if detection is not None and detection.status in (
