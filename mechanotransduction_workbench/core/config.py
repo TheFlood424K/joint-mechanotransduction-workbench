@@ -141,6 +141,10 @@ MCC_ENV_KEY_NAMES = (
     "API_KEY",
     "PROXY_TOKEN",
     "AUTH_TOKEN",
+    "MCC_KEY",
+    "MCC_ACCESS_TOKEN",
+    "ACCESS_TOKEN",
+    "OPENAI_API_KEY",
 )
 
 #: Locations of MCC's .env relative to a user profile / home directory.
@@ -222,11 +226,19 @@ def _read_env_file(path: Path) -> tuple[dict[str, str], bool]:
     a different user. A simply missing file is not blocked.
     """
     try:
-        text = path.read_text(encoding="utf-8", errors="replace")
+        raw = path.read_bytes()
     except PermissionError:
         return {}, True
     except OSError:
         return {}, False
+    # MCC's .env lives on Windows, where editors and PowerShell often save
+    # text files as UTF-16 (with or without a BOM). A plain UTF-8 read
+    # turns those into NUL-padded garbage in which no key name ever
+    # matches, so sniff the encoding before decoding.
+    if raw.startswith((b"\xff\xfe", b"\xfe\xff")) or b"\x00" in raw[:64]:
+        text = raw.decode("utf-16", errors="replace")
+    else:
+        text = raw.decode("utf-8-sig", errors="replace")
     values: dict[str, str] = {}
     for line in text.splitlines():
         line = line.strip()

@@ -637,6 +637,21 @@ def test_mcc_env_file_missing_keeps_needs_key_behavior(tmp_path, monkeypatch):
     assert response.needs_manual_entry is True
 
 
+def test_mcc_env_file_utf16_still_yields_key(tmp_path, monkeypatch):
+    _clean_mcc_env(monkeypatch)
+    env_file = tmp_path / ".env"
+    env_file.write_bytes(f"MCC_API_KEY={MCC_ENV_KEY}\n".encode("utf-16"))
+    fresh = Settings(llm_provider="mcc", mcc_env_file=str(env_file))
+    assert fresh.effective_mcc_api_key() == MCC_ENV_KEY
+
+
+def test_mcc_env_file_openai_key_name_yields_key(tmp_path, monkeypatch):
+    _clean_mcc_env(monkeypatch)
+    env_file = _write_mcc_env(tmp_path, f"OPENAI_API_KEY={MCC_ENV_KEY}\n")
+    fresh = Settings(llm_provider="mcc", mcc_env_file=str(env_file))
+    assert fresh.effective_mcc_api_key() == MCC_ENV_KEY
+
+
 def test_process_env_key_takes_precedence_over_mcc_env_file(tmp_path, monkeypatch):
     _clean_mcc_env(monkeypatch)
     monkeypatch.setenv("MCC_API_KEY", "key-from-process-env")
@@ -664,20 +679,29 @@ def test_manual_entry_takes_precedence_over_mcc_env_file(tmp_path, monkeypatch):
 
 
 def _deny_reads(monkeypatch, denied: Path):
-    """Make Path.read_text raise PermissionError for one path only.
+    """Make Path reads raise PermissionError for one path only.
 
     Simulates Windows ACLs denying a read of MCC's .env under another
     user's profile — chmod tricks do not work for this because the test
-    process may run as a user who can read anything.
+    process may run as a user who can read anything. Both read_text and
+    read_bytes are patched: the production reader uses read_bytes so it
+    can sniff the file encoding before decoding.
     """
     real_read_text = Path.read_text
+    real_read_bytes = Path.read_bytes
 
     def fake_read_text(self, *args, **kwargs):
         if self == denied:
             raise PermissionError(13, "Access is denied")
         return real_read_text(self, *args, **kwargs)
 
+    def fake_read_bytes(self, *args, **kwargs):
+        if self == denied:
+            raise PermissionError(13, "Access is denied")
+        return real_read_bytes(self, *args, **kwargs)
+
     monkeypatch.setattr(Path, "read_text", fake_read_text)
+    monkeypatch.setattr(Path, "read_bytes", fake_read_bytes)
 
 
 def test_probe_mcc_env_key_reports_blocked_file(tmp_path, monkeypatch):
