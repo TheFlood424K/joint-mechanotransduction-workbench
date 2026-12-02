@@ -15,8 +15,11 @@ from mechanotransduction_workbench.honors.geo import (
     COUNTS_GENE_ALIASES,
     DATASETS,
     GROUP_RULES_BY_ACCESSION,
+    GSE206848_GROUP_RULES,
+    GSE36700_GROUP_RULES,
     GSE48780_GROUP_RULES,
     GSE55457_GROUP_RULES,
+    GSE55584_GROUP_RULES,
     GSE77298_GROUP_RULES,
     MECHANOTRANSDUCTION_GENES,
     PANEL_GENES,
@@ -216,11 +219,17 @@ def test_geo_group_rules_registry():
         "GSE1919",
         "GSE12021",
         "GSE48780",
+        "GSE206848",
+        "GSE36700",
+        "GSE55584",
     }
     assert set(DATASETS) == set(GROUP_RULES_BY_ACCESSION)
     assert group_rules_for_accession("GSE77298") is GSE77298_GROUP_RULES
     assert group_rules_for_accession("GSE55457") is GSE55457_GROUP_RULES
     assert group_rules_for_accession("GSE48780") is GSE48780_GROUP_RULES
+    assert group_rules_for_accession("GSE206848") is GSE206848_GROUP_RULES
+    assert group_rules_for_accession("GSE36700") is GSE36700_GROUP_RULES
+    assert group_rules_for_accession("GSE55584") is GSE55584_GROUP_RULES
     # GSE89408 (RNA-seq) has no series-matrix group rules; it is wired
     # through its supplementary count matrix instead (COUNTS_DATASETS).
     with pytest.raises(ValueError, match="GSE89408"):
@@ -317,6 +326,131 @@ def test_geo_gse77298_rules_on_fixture(matrix_path: Path, annot_path: Path):
     groups = assign_groups(metadata, GSE77298_GROUP_RULES)
     assert groups["GSM1"] == "Healthy"
     assert groups["GSM3"] == "RA"
+
+
+def test_geo_gse206848_group_assignment():
+    import pandas as pd
+
+    # Metadata shaped like the real GSE206848 series: the group is
+    # named in the "tissue:" characteristic (autopsy normals, late
+    # stage OA / RA from knee replacement).
+    metadata = pd.DataFrame.from_dict(
+        {
+            "GSM1": {
+                "title": "NS1",
+                "source": "KNEE Synovium",
+                "characteristics": "tissue: Normal synovium procured at autopsy",
+            },
+            "GSM2": {
+                "title": "OAS1",
+                "source": "KNEE Synovium",
+                "characteristics": (
+                    "tissue: Late stage OA - synovium procured during "
+                    "knee replacement surgery"
+                ),
+            },
+            "GSM3": {
+                "title": "RAS5",
+                "source": "KNEE Synovium",
+                "characteristics": (
+                    "tissue: Late stage RA - synovium procured during "
+                    "knee replacement surgery"
+                ),
+            },
+        },
+        orient="index",
+    )
+    groups = assign_groups(metadata, GSE206848_GROUP_RULES)
+    assert groups["GSM1"] == "Healthy"
+    assert groups["GSM2"] == "OA"
+    assert groups["GSM3"] == "RA"
+    # The registry documents the small RA arm.
+    assert DATASETS["GSE206848"]["samples"] == {"Healthy": 7, "OA": 7, "RA": 2}
+    assert "n = 2" in DATASETS["GSE206848"]["note"]
+
+
+def test_geo_gse36700_group_assignment():
+    import pandas as pd
+
+    # Metadata shaped like the real GSE36700 series: disease named in
+    # the source and the "disease:" characteristic. The SLE biopsy
+    # matches no pattern and stays unassigned.
+    metadata = pd.DataFrame.from_dict(
+        {
+            "GSM1": {
+                "title": "OA1",
+                "source": (
+                    "Synovial biopsies (n = 4 to 6), obtained by needle "
+                    "arthroscopy from the swollen knee of a patient with "
+                    "osteoarthritis"
+                ),
+                "characteristics": (
+                    "tissue: synovial biopsies; disease: Osteoarthritis; "
+                    "age: 71; gender: f; treatment: NSAIDs"
+                ),
+            },
+            "GSM2": {
+                "title": "RA1",
+                "source": (
+                    "Synovial biopsies (n = 4 to 6), obtained by needle "
+                    "arthroscopy from the swollen knee of a patient with "
+                    "rheumatoid arthritis"
+                ),
+                "characteristics": (
+                    "tissue: synovial biopsies; disease: Rheumatoid "
+                    "arthritis; age: 52; gender: m; treatment: NSAIDs"
+                ),
+            },
+            "GSM3": {
+                "title": "SLE1",
+                "source": (
+                    "Synovial biopsies (n = 4 to 6), obtained by needle "
+                    "arthroscopy from the swollen knee of a patient with "
+                    "lupus arthritis"
+                ),
+                "characteristics": (
+                    "tissue: synovial biopsies; disease: Systemic lupus "
+                    "erythematosus; age: 38; gender: f; treatment: -"
+                ),
+            },
+        },
+        orient="index",
+    )
+    groups = assign_groups(metadata, GSE36700_GROUP_RULES)
+    assert groups["GSM1"] == "OA"
+    assert groups["GSM2"] == "RA"
+    assert pd.isna(groups["GSM3"])  # unassigned: matches no group pattern
+    assert DATASETS["GSE36700"]["samples"] == {"OA": 5, "RA": 7}
+
+
+def test_geo_gse55584_group_assignment():
+    import pandas as pd
+
+    # Metadata shaped like the real GSE55584 series: disease named in
+    # title, source and "clinical status" characteristic.
+    metadata = pd.DataFrame.from_dict(
+        {
+            "GSM1": {
+                "title": "Rheumatoid arthritis, synovial membrane patient K36 (U133A)",
+                "source": "synovial membrane patient K36 (rheumatoid arthritis)",
+                "characteristics": (
+                    "gender: male; age: 52; clinical status: rheumatoid arthritis"
+                ),
+            },
+            "GSM2": {
+                "title": "Osteoarthritis, synovial membrane patient R41 (U133A)",
+                "source": "synovial membrane patient R41 (osteoarthritis)",
+                "characteristics": (
+                    "gender: female; age: 71; clinical status: osteoarthritis"
+                ),
+            },
+        },
+        orient="index",
+    )
+    groups = assign_groups(metadata, GSE55584_GROUP_RULES)
+    assert groups["GSM1"] == "RA"
+    assert groups["GSM2"] == "OA"
+    assert DATASETS["GSE55584"]["samples"] == {"OA": 6, "RA": 10}
 
 
 def test_panel_genes_composition():
@@ -439,6 +573,72 @@ def test_geo_gse55235_panel_regression():
     gene_row = cyto[cyto["level"] == "gene"].iloc[0]
     for col in ("mean_Healthy", "mean_OA", "mean_RA"):
         assert rows.loc["IL1B", col] == pytest.approx(gene_row[col])
+
+
+# Real-data checks for the datasets added in the 2026-12-02 expansion
+# pass. Group counts are the counts verified against each series' own
+# sample metadata; the pinned means are the values the live panel runs
+# produced on 2026-12-02 (log2(x+1), rounded to 2 dp).
+EXPANSION_DATASETS = {
+    "GSE206848": {
+        "annot": "GPL570.annot.gz",
+        "unassigned": 0,
+        "pinned": {
+            ("IL6", "mean_Healthy"): 8.23,
+            ("IL6", "mean_OA"): 7.00,
+            ("IL6", "mean_RA"): 7.03,
+            ("PIEZO1", "log2fc_RA_vs_Healthy"): 0.14,
+            ("WWTR1", "log2fc_RA_vs_Healthy"): -0.84,
+        },
+    },
+    "GSE36700": {
+        "annot": "GPL570.annot.gz",
+        "unassigned": 13,
+        "pinned": {
+            ("IL1B", "mean_OA"): 5.42,
+            ("IL1B", "mean_RA"): 5.89,
+            ("TRPV4", "log2fc_RA_vs_OA"): -1.27,
+            ("PIEZO1", "log2fc_RA_vs_OA"): 0.24,
+        },
+    },
+    "GSE55584": {
+        "annot": "GPL96.annot.gz",
+        "unassigned": 0,
+        "pinned": {
+            ("PIEZO1", "mean_OA"): 9.73,
+            ("PIEZO1", "mean_RA"): 9.61,
+            ("CXCL8", "log2fc_RA_vs_OA"): 2.44,
+            ("YAP1", "log2fc_RA_vs_OA"): -0.76,
+        },
+    },
+}
+
+
+@pytest.mark.skipif(
+    not all(
+        (_WORKBENCH_DATA / f"{acc}_series_matrix.txt.gz").exists()
+        for acc in EXPANSION_DATASETS
+    ),
+    reason="real GEO data files not present (kept outside the repo)",
+)
+def test_geo_expansion_datasets_real_data_regression():
+    for accession, spec in EXPANSION_DATASETS.items():
+        matrix = _WORKBENCH_DATA / f"{accession}_series_matrix.txt.gz"
+        annot = _WORKBENCH_DATA / spec["annot"]
+        rules = group_rules_for_accession(accession)
+
+        _, metadata = parse_series_matrix(matrix)
+        groups = assign_groups(metadata, rules)
+        counts = groups.value_counts(dropna=False)
+        for group, n in DATASETS[accession]["samples"].items():
+            assert counts[group] == n, f"{accession} {group}"
+        assert int(groups.isna().sum()) == spec["unassigned"], accession
+
+        df = panel_table(matrix, annot, group_rules=rules)
+        rows = df.set_index("gene")
+        assert set(rows.index) == set(PANEL_GENES), accession
+        for (gene, col), value in spec["pinned"].items():
+            assert round(rows.loc[gene, col], 2) == value, f"{accession} {gene} {col}"
 
 
 # ---------------------------------------------------------------------------

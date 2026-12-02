@@ -151,6 +151,39 @@ GSE48780_GROUP_RULES: dict[str, list[str]] = {
     "RA": ["rheumatoid"],
 }
 
+# Group rules for the three datasets added in the 2026-12-02 expansion
+# pass. Each rule set was checked against the series' own sample
+# metadata and reproduces the GEO group counts exactly.
+#
+# GSE206848 (knee synovium): the characteristics name the groups
+# directly - "Normal synovium procured at autopsy" (7), "Late stage OA"
+# (7), "Late stage RA" (2). The RA group is only n = 2 (late-stage,
+# knee-replacement tissue), so its means carry a small-n caution (see
+# the registry entry).
+GSE206848_GROUP_RULES: dict[str, list[str]] = {
+    "Healthy": ["normal synovium"],
+    "OA": ["late stage oa"],
+    "RA": ["late stage ra"],
+}
+
+# GSE36700 (synovial biopsies, needle arthroscopy): the disease is in
+# the source name and the "disease:" characteristic. The series also
+# carries SLE (4), microcrystalline (5) and seronegative (4) arthritis
+# biopsies; no pattern matches them, so they stay unassigned and out
+# of the table. There is no healthy group, so OA is the reference.
+GSE36700_GROUP_RULES: dict[str, list[str]] = {
+    "OA": ["osteoarthritis"],
+    "RA": ["rheumatoid"],
+}
+
+# GSE55584 (synovial membrane): disease named in title, source and
+# "clinical status" characteristic. No healthy group, so OA is the
+# reference.
+GSE55584_GROUP_RULES: dict[str, list[str]] = {
+    "OA": ["osteoarthritis"],
+    "RA": ["rheumatoid"],
+}
+
 GROUP_RULES_BY_ACCESSION: dict[str, dict[str, list[str]]] = {
     "GSE55235": GSE55235_GROUP_RULES,
     "GSE55457": GSE55457_GROUP_RULES,
@@ -158,6 +191,9 @@ GROUP_RULES_BY_ACCESSION: dict[str, dict[str, list[str]]] = {
     "GSE1919": GSE1919_GROUP_RULES,
     "GSE12021": GSE12021_GROUP_RULES,
     "GSE48780": GSE48780_GROUP_RULES,
+    "GSE206848": GSE206848_GROUP_RULES,
+    "GSE36700": GSE36700_GROUP_RULES,
+    "GSE55584": GSE55584_GROUP_RULES,
 }
 
 # Verified facts about the wired datasets (checked against the GEO
@@ -167,10 +203,15 @@ GROUP_RULES_BY_ACCESSION: dict[str, dict[str, list[str]]] = {
 # overlaps GSE55235/GSE55457 (same EB/J patient series), so it is a
 # cross-check, not an independent cohort. GSE48780 is wired with its
 # limitation documented in its registry entry (RA-only, no comparison
-# group). GSE89408 (RNA-seq) has no series-matrix expression table and
-# GPL11154 has no GEO FTP annotation file, so it cannot use the
-# probe-based path; it is wired separately through its supplementary
-# count matrix - see COUNTS_DATASETS below.
+# group). The 2026-12-02 expansion pass added GSE206848, GSE36700 and
+# GSE55584 (all on already-verified platforms, GPL570/GPL96, so the
+# PANEL_PROBES mappings apply unchanged) and rejected GSE56409: its
+# samples are cultured stromal cells from synovium, skin and bone
+# marrow grown under low/high serum, with no healthy group - not
+# synovial-tissue expression. GSE89408 (RNA-seq) has no series-matrix
+# expression table and GPL11154 has no GEO FTP annotation file, so it
+# cannot use the probe-based path; it is wired separately through its
+# supplementary count matrix - see COUNTS_DATASETS below.
 DATASETS: dict[str, dict] = {
     "GSE55235": {
         "platform": "GPL96",
@@ -205,6 +246,36 @@ DATASETS: dict[str, dict] = {
             "RA-only cohort: all 83 samples are RA synovium, with no "
             "healthy or OA group, so this dataset supports RA-descriptive "
             "means only - no between-group comparison or fold change."
+        ),
+    },
+    "GSE206848": {
+        "platform": "GPL570",
+        "tissue": "Knee synovium",
+        "samples": {"Healthy": 7, "OA": 7, "RA": 2},
+        "note": (
+            "Small RA group: the RA arm is n = 2 (late-stage synovium "
+            "from knee replacement; healthy is autopsy synovium), so "
+            "RA means and fold changes rest on two samples and should "
+            "be read with that caution."
+        ),
+    },
+    "GSE36700": {
+        "platform": "GPL570",
+        "tissue": "Synovial biopsies",
+        "samples": {"OA": 5, "RA": 7},
+        "note": (
+            "No healthy group, so OA is the reference. The series also "
+            "contains SLE (4), microcrystalline (5) and seronegative (4) "
+            "arthritis biopsies; the group rules leave those 13 samples "
+            "unassigned and out of the table."
+        ),
+    },
+    "GSE55584": {
+        "platform": "GPL96",
+        "tissue": "Synovial membrane",
+        "samples": {"OA": 6, "RA": 10},
+        "note": (
+            "No healthy group, so OA is the reference for fold changes."
         ),
     },
 }
