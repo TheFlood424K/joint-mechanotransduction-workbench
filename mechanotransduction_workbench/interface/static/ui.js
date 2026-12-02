@@ -340,7 +340,7 @@ export const ui = {
                             <div class="fluent-space-y-40">
                                 <div>
                                     <label for="setting-api-endpoint" class="block fluent-text-body fluent-font-semibold fluent-text-neutral-l3 mb-20">Workbench Server URL</label>
-                                    <input type="text" id="setting-api-endpoint" value="${state.settings.apiEndpoint}" placeholder="http://127.0.0.1:8000" class="fluent-input w-full fluent-px-30 fluent-py-20 fluent-rounded-md fluent-border fluent-text-neutral-l1 focus:fluent-border-accent-default focus:outline-none focus:ring-1 focus:ring-fluent-accent-default">
+                                    <input type="text" id="setting-api-endpoint" placeholder="http://127.0.0.1:8000" class="fluent-input w-full fluent-px-30 fluent-py-20 fluent-rounded-md fluent-border fluent-text-neutral-l1 focus:fluent-border-accent-default focus:outline-none focus:ring-1 focus:ring-fluent-accent-default">
                                 </div>
 
                                 <div class="fluent-flex fluent-items-center fluent-gap-30">
@@ -460,7 +460,12 @@ export const ui = {
         }
 
         const manualNote = document.getElementById('setting-ai-manual-note');
-        if (manualNote) manualNote.hidden = !config.needs_manual_entry;
+        if (manualNote) {
+            manualNote.textContent = config.mcc_status === 'needs_key'
+                ? 'MCC was detected, but it needs an API key. Enter the API key below, then select Save AI Settings.'
+                : 'No MCC instance was detected. Enter the base URL and API key below, then select Save AI Settings.';
+            manualNote.hidden = !config.needs_manual_entry;
+        }
 
         const envBlocked = document.getElementById('setting-mcc-env-blocked');
         if (envBlocked) envBlocked.hidden = !config.mcc_env_blocked;
@@ -469,6 +474,9 @@ export const ui = {
     bindSettingsEvents() {
         const themeSelect = document.getElementById('setting-theme');
         themeSelect.value = state.settings.theme;
+
+        const apiEndpointInput = document.getElementById('setting-api-endpoint');
+        if (apiEndpointInput) apiEndpointInput.value = state.settings.apiEndpoint;
         themeSelect.addEventListener('change', (e) => {
             state.settings.theme = e.target.value;
             document.documentElement.setAttribute('data-theme', e.target.value);

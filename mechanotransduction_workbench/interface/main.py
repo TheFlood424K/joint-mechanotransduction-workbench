@@ -359,7 +359,8 @@ async def search_papers(request: PaperSearchRequest):
                 pubmed_papers = await client.fetch_details(pmids)
                 papers.extend(pubmed_papers)
         except Exception as e:
-            errors.append(f"PubMed: {e!s}")
+            logger.error(f"PubMed search failed: {e}")
+            errors.append("PubMed: search failed")
 
     if request.source in ["semantic_scholar", "both"]:
         try:
@@ -367,7 +368,8 @@ async def search_papers(request: PaperSearchRequest):
                 scholar_papers = await client.search(request.query, max_results=request.max_results)
                 papers.extend(scholar_papers)
         except Exception as e:
-            errors.append(f"Semantic Scholar: {e!s}")
+            logger.error(f"Semantic Scholar search failed: {e}")
+            errors.append("Semantic Scholar: search failed")
 
     # Deduplicate
     seen = set()
@@ -662,7 +664,7 @@ async def run_pipeline_sync(request: PipelineRequest):
         return PipelineResponse(
             success=False,
             stats={},
-            errors=[str(e)],
+            errors=["Pipeline failed"],
         )
 
 
