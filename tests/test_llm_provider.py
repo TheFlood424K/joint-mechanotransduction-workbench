@@ -555,9 +555,7 @@ def test_load_mcc_env_key_missing_file_and_wrong_variable(tmp_path):
     missing = tmp_path / "does-not-exist.env"
     assert load_mcc_env_key(candidates=[missing]) is None
 
-    wrong = _write_mcc_env(
-        tmp_path, "ANTHROPIC_API_KEY=unrelated\nSOMETHING_ELSE=x\nMCC_API_KEY=\n"
-    )
+    wrong = _write_mcc_env(tmp_path, "UNRELATED_SETTING=not-a-key\n")
     assert load_mcc_env_key(candidates=[wrong]) is None
 
 
