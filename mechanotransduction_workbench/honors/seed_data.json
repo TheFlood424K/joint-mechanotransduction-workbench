@@ -44,7 +44,34 @@
       "venue": "Journal of immunology (Baltimore, Md. : 1950)",
       "pmid": "10384145",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Journal of immunology (Baltimore, Md. : 1950), a peer-reviewed journal indexed in PubMed (PMID 10384145)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Journal of immunology (Baltimore, Md. : 1950) publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 10384145); Journal of immunology (Baltimore, Md. : 1950) is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -62,7 +89,34 @@
       "doi": "10.1016/s0014-5793(99)01717-2",
       "pmid": "10620700",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in FEBS letters, a peer-reviewed journal indexed in PubMed (PMID 10620700)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "FEBS letters publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 10620700); FEBS letters is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -79,7 +133,34 @@
       "doi": "10.4049/jimmunol.165.12.7199",
       "pmid": "11120852",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Journal of immunology (Baltimore, Md. : 1950), a peer-reviewed journal indexed in PubMed (PMID 11120852)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Comparative Study, Journal Article, Research Support, U.S. Gov't, P.H.S.): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (NIAMS NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Journal of immunology (Baltimore, Md. : 1950) publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 11120852); Journal of immunology (Baltimore, Md. : 1950) is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -92,7 +173,34 @@
       "doi": "10.1172/JCI11830",
       "pmid": "11134171",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in The Journal of clinical investigation, a peer-reviewed journal indexed in PubMed (PMID 11134171)."
+          },
+          "ability_to_observe": {
+            "status": "flag",
+            "note": "Secondary synthesis (Review): the authors review or pool other groups' primary data rather than reporting observations of their own."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "The Journal of clinical investigation publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 11134171); The Journal of clinical investigation is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -104,7 +212,34 @@
       "doi": "10.1126/science.289.5484.1550",
       "pmid": "11438035",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Arthritis research, a peer-reviewed journal indexed in PubMed (PMID 11438035)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, Non-U.S. Gov't, Research Support, U.S. Gov't, P.H.S.): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (NIAMS NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Arthritis research publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 11438035); Arthritis research is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -117,7 +252,34 @@
       "doi": "10.1073/pnas.0607939103",
       "pmid": "17088540",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Proceedings of the National Academy of Sciences of the United States of America, a peer-reviewed journal indexed in PubMed (PMID 17088540)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, N.I.H., Extramural, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (NIAID NIH HHS; NIAMS NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Proceedings of the National Academy of Sciences of the United States of America publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 17088540); Proceedings of the National Academy of Sciences of the United States of America is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -132,7 +294,34 @@
       "doi": "10.1016/j.amjmed.2006.07.036",
       "pmid": "17466654",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in The American journal of medicine, a peer-reviewed journal indexed in PubMed (PMID 17466654)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, N.I.H., Extramural, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (NLM NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "The American journal of medicine publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 17466654); The American journal of medicine is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -149,12 +338,39 @@
       "doi": "10.1152/ajpcell.00204.2009",
       "pmid": "19759329",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in American journal of physiology. Cell physiology, a peer-reviewed journal indexed in PubMed (PMID 19759329)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "American journal of physiology. Cell physiology publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 19759329); American journal of physiology. Cell physiology is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
         "Geir Smedslund",
-        "K\u00e5re Birger Hagen"
+        "Kåre Birger Hagen"
       ],
       "year": 2011,
       "title": "Does rain really cause pain? A systematic review of the associations between weather factors and severity of pain in people with rheumatoid arthritis.",
@@ -162,7 +378,34 @@
       "doi": "10.1016/j.ejpain.2010.05.003",
       "pmid": "20570193",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in European journal of pain (London, England), a peer-reviewed journal indexed in PubMed (PMID 20570193)."
+          },
+          "ability_to_observe": {
+            "status": "flag",
+            "note": "Secondary synthesis (Systematic Review): the authors review or pool other groups' primary data rather than reporting observations of their own."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "European journal of pain (London, England) publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 20570193); European journal of pain (London, England) is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -181,7 +424,34 @@
       "doi": "10.1126/science.1193270",
       "pmid": "20813920",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Science (New York, N.Y.), a peer-reviewed journal indexed in PubMed (PMID 20813920)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, N.I.H., Extramural, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (NIDCR NIH HHS; NINDS NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Science (New York, N.Y.) publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 20813920); Science (New York, N.Y.) is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -194,7 +464,34 @@
       "doi": "10.1056/NEJMra1004965",
       "pmid": "22150039",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in The New England journal of medicine, a peer-reviewed journal indexed in PubMed (PMID 22150039)."
+          },
+          "ability_to_observe": {
+            "status": "flag",
+            "note": "Secondary synthesis (Review): the authors review or pool other groups' primary data rather than reporting observations of their own."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "The New England journal of medicine publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 22150039); The New England journal of medicine is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -222,7 +519,34 @@
       "doi": "10.1093/nar/gks1193",
       "pmid": "23193258",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Nucleic acids research, a peer-reviewed journal indexed in PubMed (PMID 23193258)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, N.I.H., Intramural): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (Intramural NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Nucleic acids research publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 23193258); Nucleic acids research is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -241,7 +565,34 @@
       "doi": "10.1186/1471-2105-14-128",
       "pmid": "23586463",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in BMC bioinformatics, a peer-reviewed journal indexed in PubMed (PMID 23586463)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, N.I.H., Extramural): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (NHGRI NIH HHS; NIDDK NIH HHS; NIGMS NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "BMC bioinformatics publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 23586463); BMC bioinformatics is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -257,14 +608,41 @@
       "doi": "10.1073/pnas.1319569111",
       "pmid": "24474754",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Proceedings of the National Academy of Sciences of the United States of America, a peer-reviewed journal indexed in PubMed (PMID 24474754)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, N.I.H., Extramural, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (NIA NIH HHS; NIAMS NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Proceedings of the National Academy of Sciences of the United States of America publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 24474754); Proceedings of the National Academy of Sciences of the United States of America is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
         "Erik J Timmermans",
         "Suzan van der Pas",
         "Laura A Schaap",
-        "Mercedes S\u00e1nchez-Mart\u00ednez",
+        "Mercedes Sánchez-Martínez",
         "Sabina Zambon",
         "Richard Peter",
         "Nancy L Pedersen",
@@ -283,7 +661,34 @@
       "doi": "10.1186/1471-2474-15-66",
       "pmid": "24597710",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in BMC musculoskeletal disorders, a peer-reviewed journal indexed in PubMed (PMID 24597710)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Multicenter Study, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (Medical Research Council); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "BMC musculoskeletal disorders publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 24597710); BMC musculoskeletal disorders is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -297,7 +702,7 @@
         "Kellie N Beicker",
         "Jeffrey Coles",
         "Stefan Zauscher",
-        "J\u00f6rg Grandl",
+        "Jörg Grandl",
         "Frederick Sachs",
         "Farshid Guilak",
         "Wolfgang B Liedtke"
@@ -308,7 +713,34 @@
       "doi": "10.1073/pnas.1414298111",
       "pmid": "25385580",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Proceedings of the National Academy of Sciences of the United States of America, a peer-reviewed journal indexed in PubMed (PMID 25385580)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, N.I.H., Extramural): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (NHLBI NIH HHS; NIA NIH HHS; NIAMS NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Proceedings of the National Academy of Sciences of the United States of America publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 25385580); Proceedings of the National Academy of Sciences of the United States of America is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -322,7 +754,7 @@
         "Michael D Denkinger",
         "Mark H Edwards",
         "Federica Limongi",
-        "Mercedes S\u00e1nchez-Mart\u00ednez",
+        "Mercedes Sánchez-Martínez",
         "Paola Siviero",
         "Rocio Queipo",
         "Richard Peter",
@@ -336,12 +768,39 @@
       "doi": "10.3899/jrheum.141594",
       "pmid": "26329341",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in The Journal of rheumatology, a peer-reviewed journal indexed in PubMed (PMID 26329341)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Multicenter Study, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (Medical Research Council); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "The Journal of rheumatology publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 26329341); The Journal of rheumatology is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
         "Amanda H Lewis",
-        "J\u00f6rg Grandl"
+        "Jörg Grandl"
       ],
       "year": 2015,
       "title": "Mechanical sensitivity of Piezo1 ion channels can be tuned by cellular membrane tension.",
@@ -349,7 +808,34 @@
       "doi": "10.7554/eLife.12088",
       "pmid": "26646186",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in eLife, a peer-reviewed journal indexed in PubMed (PMID 26646186)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (NINDS NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "eLife publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 26646186); eLife is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -370,7 +856,34 @@
       "doi": "10.1038/ncomms10366",
       "pmid": "26785635",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Nature communications, a peer-reviewed journal indexed in PubMed (PMID 26785635)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, N.I.H., Extramural, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (NHLBI NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Nature communications publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 26785635); Nature communications is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -395,7 +908,34 @@
       "doi": "10.1093/nar/gkw377",
       "pmid": "27141961",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Nucleic acids research, a peer-reviewed journal indexed in PubMed (PMID 27141961)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, N.I.H., Extramural, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (NCI NIH HHS; NHLBI NIH HHS; NIGMS NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Nucleic acids research publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 27141961); Nucleic acids research is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -409,7 +949,34 @@
       "doi": "10.1016/S0140-6736(16)30173-8",
       "pmid": "27156434",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Lancet (London, England), a peer-reviewed journal indexed in PubMed (PMID 27156434)."
+          },
+          "ability_to_observe": {
+            "status": "flag",
+            "note": "Secondary synthesis (Review): the authors review or pool other groups' primary data rather than reporting observations of their own."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Lancet (London, England) publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 27156434); Lancet (London, England) is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -431,12 +998,39 @@
       "doi": "10.1038/srep29053",
       "pmid": "27388701",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Scientific reports, a peer-reviewed journal indexed in PubMed (PMID 27388701)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, N.I.H., Extramural, Research Support, Non-U.S. Gov't, Research Support, U.S. Gov't, Non-P.H.S.): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (NIA NIH HHS; NIAMS NIH HHS; NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Scientific reports publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 27388701); Scientific reports is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
         "Elina Nummenmaa",
-        "Mari H\u00e4m\u00e4l\u00e4inen",
+        "Mari Hämäläinen",
         "Lauri J Moilanen",
         "Erja-Leena Paukkeri",
         "Riina M Nieminen",
@@ -450,7 +1044,34 @@
       "doi": "10.1186/s13075-016-1080-4",
       "pmid": "27515912",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Arthritis research & therapy, a peer-reviewed journal indexed in PubMed (PMID 27515912)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Arthritis research & therapy publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 27515912); Arthritis research & therapy is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -468,7 +1089,34 @@
       "doi": "10.1016/j.celrep.2016.10.033",
       "pmid": "27829145",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Cell reports, a peer-reviewed journal indexed in PubMed (PMID 27829145)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, N.I.H., Extramural, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (Howard Hughes Medical Institute; NINDS NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Cell reports publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 27829145); Cell reports is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -481,7 +1129,34 @@
       "doi": "10.1016/j.immuni.2017.02.006",
       "pmid": "28228278",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Immunity, a peer-reviewed journal indexed in PubMed (PMID 28228278)."
+          },
+          "ability_to_observe": {
+            "status": "flag",
+            "note": "Secondary synthesis (Review): the authors review or pool other groups' primary data rather than reporting observations of their own."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (Medical Research Council; NIAID NIH HHS; NIAMS NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Immunity publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 28228278); Immunity is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -496,7 +1171,34 @@
       "doi": "10.1136/bmj.j5326",
       "pmid": "29237605",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in BMJ (Clinical research ed.), a peer-reviewed journal indexed in PubMed (PMID 29237605)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Observational Study, Research Support, N.I.H., Extramural): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (NIA NIH HHS; NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "BMJ (Clinical research ed.) publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 29237605); BMJ (Clinical research ed.) is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -518,7 +1220,34 @@
       "doi": "10.1038/nrdp.2018.1",
       "pmid": "29417936",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Nature reviews. Disease primers, a peer-reviewed journal indexed in PubMed (PMID 29417936)."
+          },
+          "ability_to_observe": {
+            "status": "flag",
+            "note": "Secondary synthesis (Review): the authors review or pool other groups' primary data rather than reporting observations of their own."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (Department of Health; Medical Research Council; Versus Arthritis); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Nature reviews. Disease primers publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 29417936); Nature reviews. Disease primers is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -531,7 +1260,34 @@
       "doi": "10.1001/jama.2018.13103",
       "pmid": "30285183",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in JAMA, a peer-reviewed journal indexed in PubMed (PMID 30285183)."
+          },
+          "ability_to_observe": {
+            "status": "flag",
+            "note": "Secondary synthesis (Review): the authors review or pool other groups' primary data rather than reporting observations of their own."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "JAMA publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 30285183); JAMA is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -562,7 +1318,34 @@
       "doi": "10.1038/s41746-019-0180-3",
       "pmid": "31667359",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in NPJ digital medicine, a peer-reviewed journal indexed in PubMed (PMID 31667359)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (Medical Research Council); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "NPJ digital medicine publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 31667359); NPJ digital medicine is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -575,7 +1358,34 @@
       "doi": "10.1038/s41584-020-0413-5",
       "pmid": "32393826",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Nature reviews. Rheumatology, a peer-reviewed journal indexed in PubMed (PMID 32393826)."
+          },
+          "ability_to_observe": {
+            "status": "flag",
+            "note": "Secondary synthesis (Review): the authors review or pool other groups' primary data rather than reporting observations of their own."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (NIAMS NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Nature reviews. Rheumatology publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 32393826); Nature reviews. Rheumatology is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -589,12 +1399,39 @@
         "M M Knight"
       ],
       "year": 2021,
-      "title": "Activation of TRPV4 by mechanical, osmotic or pharmaceutical stimulation is anti-inflammatory blocking IL-1\u03b2 mediated articular cartilage matrix destruction.",
+      "title": "Activation of TRPV4 by mechanical, osmotic or pharmaceutical stimulation is anti-inflammatory blocking IL-1β mediated articular cartilage matrix destruction.",
       "venue": "Osteoarthritis and cartilage",
       "doi": "10.1016/j.joca.2020.08.002",
       "pmid": "33395574",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Osteoarthritis and cartilage, a peer-reviewed journal indexed in PubMed (PMID 33395574)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (Biotechnology and Biological Sciences Research Council; Medical Research Council); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Osteoarthritis and cartilage publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 33395574); Osteoarthritis and cartilage is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -615,7 +1452,34 @@
       "doi": "10.1073/pnas.2001611118",
       "pmid": "33758095",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Proceedings of the National Academy of Sciences of the United States of America, a peer-reviewed journal indexed in PubMed (PMID 33758095)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, N.I.H., Extramural, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (NIA NIH HHS; NIAMS NIH HHS; NIDCR NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Proceedings of the National Academy of Sciences of the United States of America publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 33758095); Proceedings of the National Academy of Sciences of the United States of America is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -632,7 +1496,7 @@
         "Roger Chou",
         "Julie Glanville",
         "Jeremy M Grimshaw",
-        "Asbj\u00f8rn Hr\u00f3bjartsson",
+        "Asbjørn Hróbjartsson",
         "Manoj M Lalu",
         "Tianjing Li",
         "Elizabeth W Loder",
@@ -652,7 +1516,34 @@
       "doi": "10.1136/bmj.n71",
       "pmid": "33782057",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in BMJ (Clinical research ed.), a peer-reviewed journal indexed in PubMed (PMID 33782057)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, N.I.H., Extramural, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (NEI NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "BMJ (Clinical research ed.) publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 33782057); BMJ (Clinical research ed.) is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -666,7 +1557,7 @@
         "Mireille Thomas",
         "Arnaud Vanden-Bossche",
         "Laurent Navarro",
-        "Marie-Th\u00e9r\u00e8se Linossier",
+        "Marie-Thérèse Linossier",
         "Sylvie Peyroche",
         "Alain Guignandon",
         "Laurence Vico",
@@ -679,7 +1570,34 @@
       "doi": "10.3389/fimmu.2021.791907",
       "pmid": "34956224",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Frontiers in immunology, a peer-reviewed journal indexed in PubMed (PMID 34956224)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Frontiers in immunology publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 34956224); Frontiers in immunology is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -703,7 +1621,34 @@
       "doi": "10.1093/nar/gkac1000",
       "pmid": "36370105",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Nucleic acids research, a peer-reviewed journal indexed in PubMed (PMID 36370105)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Nucleic acids research publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 36370105); Nucleic acids research is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -719,7 +1664,34 @@
       "doi": "10.1080/07853890.2023.2196439",
       "pmid": "37078741",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Annals of medicine, a peer-reviewed journal indexed in PubMed (PMID 37078741)."
+          },
+          "ability_to_observe": {
+            "status": "flag",
+            "note": "Secondary synthesis (Meta-Analysis, Systematic Review): the authors review or pool other groups' primary data rather than reporting observations of their own."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Annals of medicine publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 37078741); Annals of medicine is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -747,7 +1719,34 @@
       "doi": "10.1093/nar/gkad965",
       "pmid": "37933855",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Nucleic acids research, a peer-reviewed journal indexed in PubMed (PMID 37933855)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, N.I.H., Extramural): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (NIH HHS; NLM NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Nucleic acids research publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 37933855); Nucleic acids research is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -764,7 +1763,34 @@
       "doi": "10.1016/j.semarthrit.2024.152392",
       "pmid": "38340613",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Seminars in arthritis and rheumatism, a peer-reviewed journal indexed in PubMed (PMID 38340613)."
+          },
+          "ability_to_observe": {
+            "status": "flag",
+            "note": "Secondary synthesis (Meta-Analysis, Systematic Review): the authors review or pool other groups' primary data rather than reporting observations of their own."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Seminars in arthritis and rheumatism publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 38340613); Seminars in arthritis and rheumatism is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -785,7 +1811,34 @@
       "doi": "10.1016/j.joca.2025.02.778",
       "pmid": "39978573",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Osteoarthritis and cartilage, a peer-reviewed journal indexed in PubMed (PMID 39978573)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Osteoarthritis and cartilage publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 39978573); Osteoarthritis and cartilage is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -800,12 +1853,39 @@
         "Peimin Wang"
       ],
       "year": 2025,
-      "title": "Mechanical stress overload promotes NF-\u03baB/NLRP3-mediated osteoarthritis synovitis and fibrosis through Piezo1.",
+      "title": "Mechanical stress overload promotes NF-κB/NLRP3-mediated osteoarthritis synovitis and fibrosis through Piezo1.",
       "venue": "Cellular signalling",
       "doi": "10.1016/j.cellsig.2025.111786",
       "pmid": "40221068",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Cellular signalling, a peer-reviewed journal indexed in PubMed (PMID 40221068)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Cellular signalling publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 40221068); Cellular signalling is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -818,7 +1898,34 @@
       "doi": "10.1073/pnas.93.7.2895",
       "pmid": "8610138",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Proceedings of the National Academy of Sciences of the United States of America, a peer-reviewed journal indexed in PubMed (PMID 8610138)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Comparative Study, Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Proceedings of the National Academy of Sciences of the United States of America publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 8610138); Proceedings of the National Academy of Sciences of the United States of America is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -832,16 +1939,43 @@
       "doi": "10.1136/ard.56.11.686",
       "pmid": "9462173",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Annals of the rheumatic diseases, a peer-reviewed journal indexed in PubMed (PMID 9462173)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Comparative Study, Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Annals of the rheumatic diseases publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 9462173); Annals of the rheumatic diseases is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
         "G Hartmann",
-        "M Tsch\u00f6p",
+        "M Tschöp",
         "R Fischer",
         "C Bidlingmaier",
         "R Riepl",
-        "K Tsch\u00f6p",
+        "K Tschöp",
         "H Hautmann",
         "S Endres",
         "M Toepfer"
@@ -852,7 +1986,34 @@
       "doi": "10.1006/cyto.1999.0533",
       "pmid": "10704252",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Cytokine, a peer-reviewed journal indexed in PubMed (PMID 10704252)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Cytokine publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 10704252); Cytokine is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -870,7 +2031,34 @@
       "doi": "10.1002/jcb.10317",
       "pmid": "12397608",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Journal of cellular biochemistry, a peer-reviewed journal indexed in PubMed (PMID 12397608)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, Non-U.S. Gov't, Research Support, U.S. Gov't, P.H.S.): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (NIAMS NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Journal of cellular biochemistry publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 12397608); Journal of cellular biochemistry is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -888,7 +2076,34 @@
       "doi": "10.1002/art.20369",
       "pmid": "16872525",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Arthritis research & therapy, a peer-reviewed journal indexed in PubMed (PMID 16872525)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Arthritis research & therapy publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 16872525); Arthritis research & therapy is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -908,7 +2123,34 @@
       "doi": "10.1093/rheumatology/kel414",
       "pmid": "17264092",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Rheumatology (Oxford, England), a peer-reviewed journal indexed in PubMed (PMID 17264092)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Rheumatology (Oxford, England) publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 17264092); Rheumatology (Oxford, England) is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -938,7 +2180,34 @@
       "doi": "10.1038/ng.166",
       "pmid": "18587396",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Nature genetics, a peer-reviewed journal indexed in PubMed (PMID 18587396)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, N.I.H., Extramural, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (NICHD NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Nature genetics publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 18587396); Nature genetics is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -963,12 +2232,39 @@
       "doi": "10.1096/fj.10-164277",
       "pmid": "20826544",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in FASEB journal : official publication of the Federation of American Societies for Experimental Biology, a peer-reviewed journal indexed in PubMed (PMID 20826544)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, N.I.H., Extramural): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (NIA NIH HHS; NIAMS NIH HHS; NIDDK NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "FASEB journal : official publication of the Federation of American Societies for Experimental Biology publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 20826544); FASEB journal : official publication of the Federation of American Societies for Experimental Biology is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
         "Lydia Abasolo",
-        "Aurelio Tob\u00edas",
+        "Aurelio Tobías",
         "Leticia Leon",
         "Loreto Carmona",
         "Jose Luis Fernandez-Rueda",
@@ -982,7 +2278,34 @@
       "doi": "10.1016/j.reuma.2012.09.006",
       "pmid": "23829960",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Reumatologia clinica, a peer-reviewed journal indexed in PubMed (PMID 23829960)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Reumatologia clinica publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 23829960); Reumatologia clinica is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1006,7 +2329,34 @@
       "doi": "10.1371/journal.pone.0085376",
       "pmid": "24454853",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in PloS one, a peer-reviewed journal indexed in PubMed (PMID 24454853)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "PloS one publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 24454853); PloS one is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1029,7 +2379,34 @@
       "doi": "10.1371/journal.pone.0094915",
       "pmid": "24733551",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in PloS one, a peer-reviewed journal indexed in PubMed (PMID 24733551)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (Department of Health; Medical Research Council); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "PloS one publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 24733551); PloS one is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1047,7 +2424,34 @@
       "doi": "10.1093/aje/kwu147",
       "pmid": "24993733",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in American journal of epidemiology, a peer-reviewed journal indexed in PubMed (PMID 24993733)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, N.I.H., Extramural, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (NIA NIH HHS; NIAMS NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "American journal of epidemiology publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 24993733); American journal of epidemiology is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1061,12 +2465,39 @@
         "K Nakata"
       ],
       "year": 2014,
-      "title": "Cyclic compressive loading on 3D tissue of human synovial fibroblasts upregulates prostaglandin E2 via COX-2 production without IL-1\u03b2 and TNF-\u03b1.",
+      "title": "Cyclic compressive loading on 3D tissue of human synovial fibroblasts upregulates prostaglandin E2 via COX-2 production without IL-1β and TNF-α.",
       "venue": "Bone & joint research",
       "doi": "10.1302/2046-3758.39.2000287",
       "pmid": "25237168",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Bone & joint research, a peer-reviewed journal indexed in PubMed (PMID 25237168)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Bone & joint research publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 25237168); Bone & joint research is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1083,15 +2514,42 @@
       "doi": "10.1007/s00296-014-3161-5",
       "pmid": "25342437",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Rheumatology international, a peer-reviewed journal indexed in PubMed (PMID 25342437)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Rheumatology international publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 25342437); Rheumatology international is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
         "Diego Iglesias",
-        "Leonardo G\u00f3mez Rosso",
+        "Leonardo Gómez Rosso",
         "Nora Vainstein",
-        "Tom\u00e1s Mero\u00f1o",
-        "Christian Lez\u00f3n",
+        "Tomás Meroño",
+        "Christian Lezón",
         "Fernando Brites"
       ],
       "year": 2015,
@@ -1100,7 +2558,34 @@
       "doi": "10.1016/j.clinbiochem.2015.06.007",
       "pmid": "26074444",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Clinical biochemistry, a peer-reviewed journal indexed in PubMed (PMID 26074444)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Clinical biochemistry publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 26074444); Clinical biochemistry is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1112,7 +2597,34 @@
       "doi": "10.3357/AMHP.4366.2017",
       "pmid": "28641682",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Aerospace medicine and human performance, a peer-reviewed journal indexed in PubMed (PMID 28641682)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Comparative Study, Journal Article, Observational Study): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Aerospace medicine and human performance publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 28641682); Aerospace medicine and human performance is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1133,7 +2645,34 @@
       "doi": "10.1186/s12891-019-2418-2",
       "pmid": "30658609",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in BMC musculoskeletal disorders, a peer-reviewed journal indexed in PubMed (PMID 30658609)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Multicenter Study, Observational Study): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (Grants of the Practical Research Project for Allergic Diseases and Immunology from Japan Agency for Medical Research and Development); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "BMC musculoskeletal disorders publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 30658609); BMC musculoskeletal disorders is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1151,7 +2690,7 @@
         "Martin A Schwartz",
         "Charles S Dela Cruz",
         "Noah W Palm",
-        "Ruaidhr\u00ed Jackson",
+        "Ruaidhrí Jackson",
         "Richard A Flavell"
       ],
       "year": 2019,
@@ -1160,7 +2699,34 @@
       "doi": "10.1038/s41586-019-1485-8",
       "pmid": "31435009",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Nature, a peer-reviewed journal indexed in PubMed (PMID 31435009)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (NCATS NIH HHS; NHLBI NIH HHS; NIGMS NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Nature publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 31435009); Nature is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1179,7 +2745,34 @@
       "doi": "10.1007/s10103-020-02977-5",
       "pmid": "32162133",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Lasers in medical science, a peer-reviewed journal indexed in PubMed (PMID 32162133)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (the National Major Project for the research task); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Lasers in medical science publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 32162133); Lasers in medical science is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1192,12 +2785,39 @@
         "Nidhi Bhutani"
       ],
       "year": 2021,
-      "title": "A dysfunctional TRPV4-GSK3\u03b2 pathway prevents osteoarthritic chondrocytes from sensing changes in extracellular matrix viscoelasticity.",
+      "title": "A dysfunctional TRPV4-GSK3β pathway prevents osteoarthritic chondrocytes from sensing changes in extracellular matrix viscoelasticity.",
       "venue": "Nature biomedical engineering",
       "doi": "10.1038/s41551-021-00691-3",
       "pmid": "33707778",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Nature biomedical engineering, a peer-reviewed journal indexed in PubMed (PMID 33707778)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, N.I.H., Extramural, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (NIAMS NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Nature biomedical engineering publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 33707778); Nature biomedical engineering is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1220,7 +2840,34 @@
       "doi": "10.1038/s41467-021-23482-5",
       "pmid": "34059671",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Nature communications, a peer-reviewed journal indexed in PubMed (PMID 34059671)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, N.I.H., Extramural, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (Howard Hughes Medical Institute; NCCIH NIH HHS; NHLBI NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Nature communications publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 34059671); Nature communications is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1240,7 +2887,34 @@
       "doi": "10.3389/fimmu.2021.689397",
       "pmid": "34630381",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Frontiers in immunology, a peer-reviewed journal indexed in PubMed (PMID 34630381)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, N.I.H., Extramural, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (NHLBI NIH HHS; NIAID NIH HHS; NIDCR NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Frontiers in immunology publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 34630381); Frontiers in immunology is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1271,7 +2945,34 @@
       "doi": "10.1136/annrheumdis-2021-220295",
       "pmid": "34663597",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Annals of the rheumatic diseases, a peer-reviewed journal indexed in PubMed (PMID 34663597)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, N.I.H., Extramural): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (NIAAA NIH HHS; NIAMS NIH HHS; NIDDK NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Annals of the rheumatic diseases publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 34663597); Annals of the rheumatic diseases is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1290,7 +2991,34 @@
       "doi": "10.1007/s00484-021-02207-9",
       "pmid": "34718869",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in International journal of biometeorology, a peer-reviewed journal indexed in PubMed (PMID 34718869)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (Emergency research project of novel coronavirus infection of Anhui Medical University; National Natural Science Foundation of China); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "International journal of biometeorology publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 34718869); International journal of biometeorology is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1310,7 +3038,34 @@
       "doi": "10.1186/s12889-021-11994-0",
       "pmid": "35078443",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in BMC public health, a peer-reviewed journal indexed in PubMed (PMID 35078443)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "BMC public health publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 35078443); BMC public health is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1328,7 +3083,34 @@
       "doi": "10.3389/fbioe.2022.862254",
       "pmid": "35782520",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Frontiers in bioengineering and biotechnology, a peer-reviewed journal indexed in PubMed (PMID 35782520)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Frontiers in bioengineering and biotechnology publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 35782520); Frontiers in bioengineering and biotechnology is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1349,7 +3131,34 @@
       "doi": "10.3389/fimmu.2022.976482",
       "pmid": "36119083",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Frontiers in immunology, a peer-reviewed journal indexed in PubMed (PMID 36119083)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Frontiers in immunology publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 36119083); Frontiers in immunology is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1371,7 +3180,34 @@
       "doi": "10.3390/antiox11122315",
       "pmid": "36552524",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Antioxidants (Basel, Switzerland), a peer-reviewed journal indexed in PubMed (PMID 36552524)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (Jiangsu Provincial Key Medical Talent Foundation, Six Talent Peaks Project of Jiangsu Province; Key Program of NSFC; National Science Foundation of China); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Antioxidants (Basel, Switzerland) publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 36552524); Antioxidants (Basel, Switzerland) is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1391,7 +3227,34 @@
       "doi": "10.3389/fmed.2023.1029021",
       "pmid": "36817783",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Frontiers in medicine, a peer-reviewed journal indexed in PubMed (PMID 36817783)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Frontiers in medicine publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 36817783); Frontiers in medicine is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1408,7 +3271,34 @@
       "doi": "10.1016/j.intimp.2023.110651",
       "pmid": "37506502",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in International immunopharmacology, a peer-reviewed journal indexed in PubMed (PMID 37506502)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "International immunopharmacology publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 37506502); International immunopharmacology is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1430,20 +3320,47 @@
       "doi": "10.1038/s41598-023-39894-w",
       "pmid": "37542110",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Scientific reports, a peer-reviewed journal indexed in PubMed (PMID 37542110)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Scientific reports publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 37542110); Scientific reports is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
-        "Cl\u00e9ment Leveque",
+        "Clément Leveque",
         "Simona Mrakic Sposta",
         "Sigrid Theunissen",
-        "Peter Germonpr\u00e9",
+        "Peter Germonpré",
         "Kate Lambrechts",
         "Alessandra Vezzoli",
         "Gerardo Bosco",
-        "Morgan L\u00e9v\u00e9nez",
-        "Pierre Laf\u00e8re",
-        "Fran\u00e7ois Guerrero",
+        "Morgan Lévénez",
+        "Pierre Lafère",
+        "François Guerrero",
         "Costantino Balestra"
       ],
       "year": 2023,
@@ -1452,7 +3369,34 @@
       "doi": "10.3390/ijms241512361",
       "pmid": "37569737",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in International journal of molecular sciences, a peer-reviewed journal indexed in PubMed (PMID 37569737)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "International journal of molecular sciences publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 37569737); International journal of molecular sciences is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1470,7 +3414,34 @@
       "doi": "10.3357/AMHP.6247.2023",
       "pmid": "37726900",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Aerospace medicine and human performance, a peer-reviewed journal indexed in PubMed (PMID 37726900)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Aerospace medicine and human performance publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 37726900); Aerospace medicine and human performance is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1489,7 +3460,34 @@
       "doi": "10.1126/sciimmunol.adf4699",
       "pmid": "38134241",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Science immunology, a peer-reviewed journal indexed in PubMed (PMID 38134241)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (European Research Council); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Science immunology publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 38134241); Science immunology is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1506,7 +3504,34 @@
       "doi": "10.3389/fendo.2023.1278596",
       "pmid": "38144567",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Frontiers in endocrinology, a peer-reviewed journal indexed in PubMed (PMID 38144567)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (Medical Research Council); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Frontiers in endocrinology publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 38144567); Frontiers in endocrinology is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1530,7 +3555,34 @@
       "doi": "10.1111/cpr.13640",
       "pmid": "38556840",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Cell proliferation, a peer-reviewed journal indexed in PubMed (PMID 38556840)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (the China Postdoctoral Science Foundation; the Key Project of Hubei Province; the National Key R&D Program of China); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Cell proliferation publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 38556840); Cell proliferation is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1551,7 +3603,34 @@
       "doi": "10.1126/sciadv.adj3289",
       "pmid": "38838160",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Science advances, a peer-reviewed journal indexed in PubMed (PMID 38838160)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Science advances publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 38838160); Science advances is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1567,7 +3646,34 @@
       "doi": "10.1096/fj.202400883R",
       "pmid": "38959010",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in FASEB journal : official publication of the Federation of American Societies for Experimental Biology, a peer-reviewed journal indexed in PubMed (PMID 38959010)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, N.I.H., Extramural): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (HHS | NIH | National Institute of Arthritis and Musculoskeletal and Skin Diseases (NIAMS); NIA NIH HHS; NIAMS NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "FASEB journal : official publication of the Federation of American Societies for Experimental Biology publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 38959010); FASEB journal : official publication of the Federation of American Societies for Experimental Biology is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1588,12 +3694,39 @@
       "doi": "10.3390/ijms252111367",
       "pmid": "39518919",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in International journal of molecular sciences, a peer-reviewed journal indexed in PubMed (PMID 39518919)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "International journal of molecular sciences publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 39518919); International journal of molecular sciences is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
         "Costantino Balestra",
-        "Cl\u00e9ment Leveque",
+        "Clément Leveque",
         "Simona Mrakic-Sposta",
         "Mathias Coulon",
         "Romain Tumbarello",
@@ -1608,7 +3741,34 @@
       "doi": "10.3390/ijms252212067",
       "pmid": "39596136",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in International journal of molecular sciences, a peer-reviewed journal indexed in PubMed (PMID 39596136)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (NINDS NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "International journal of molecular sciences publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 39596136); International journal of molecular sciences is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1624,7 +3784,34 @@
       "doi": "10.1016/j.jcmgh.2025.101495",
       "pmid": "40081571",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Cellular and molecular gastroenterology and hepatology, a peer-reviewed journal indexed in PubMed (PMID 40081571)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Cellular and molecular gastroenterology and hepatology publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 40081571); Cellular and molecular gastroenterology and hepatology is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1636,12 +3823,39 @@
         "Ken Nakata"
       ],
       "year": 2025,
-      "title": "Cyclic compression loading alters osteoarthritis-related gene expression in three-dimensionally cultured human articular chondrocytes via a different mechanism than interleukin-1\u03b2 induction.",
+      "title": "Cyclic compression loading alters osteoarthritis-related gene expression in three-dimensionally cultured human articular chondrocytes via a different mechanism than interleukin-1β induction.",
       "venue": "Journal of oral biosciences",
       "doi": "10.1016/j.job.2025.100653",
       "pmid": "40107355",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Journal of oral biosciences, a peer-reviewed journal indexed in PubMed (PMID 40107355)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "flag",
+            "note": "At least one author affiliation is a commercial company (Interstem Co., Ltd., 3-1-7 Myojincho, Hachioji, Tokyo, 192-0046, Japan.), a potential vested interest in the findings."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Journal of oral biosciences publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 40107355); Journal of oral biosciences is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1661,7 +3875,34 @@
       "doi": "10.1186/s13075-025-03562-3",
       "pmid": "40281642",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Arthritis research & therapy, a peer-reviewed journal indexed in PubMed (PMID 40281642)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (Henan Provincial Key Research and Development Program; Henan Provincial Medical Science and Technology Research Program); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Arthritis research & therapy publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 40281642); Arthritis research & therapy is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1676,7 +3917,34 @@
       "doi": "10.1080/03008207.2025.2498512",
       "pmid": "40395084",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Connective tissue research, a peer-reviewed journal indexed in PubMed (PMID 40395084)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, Non-U.S. Gov't, Research Support, N.I.H., Extramural): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (NIA NIH HHS; NIAMS NIH HHS; NIGMS NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Connective tissue research publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 40395084); Connective tissue research is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1692,7 +3960,34 @@
       "doi": "10.1111/odi.70050",
       "pmid": "40818146",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Oral diseases, a peer-reviewed journal indexed in PubMed (PMID 40818146)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (Beijing Municipal Natural Science Foundation; National Natural Science Foundation of China); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Oral diseases publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 40818146); Oral diseases is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1707,12 +4002,39 @@
         "Peng Zhang"
       ],
       "year": 2025,
-      "title": "Piezo1 promotes colitis progression by modulating the Nrf2/NF-\u03baB/NLRP3 signaling pathway.",
+      "title": "Piezo1 promotes colitis progression by modulating the Nrf2/NF-κB/NLRP3 signaling pathway.",
       "venue": "Biochemical pharmacology",
       "doi": "10.1016/j.bcp.2025.117293",
       "pmid": "40886854",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Biochemical pharmacology, a peer-reviewed journal indexed in PubMed (PMID 40886854)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Biochemical pharmacology publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 40886854); Biochemical pharmacology is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1730,7 +4052,34 @@
       "doi": "10.1016/j.autrev.2025.103941",
       "pmid": "41083015",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Autoimmunity reviews, a peer-reviewed journal indexed in PubMed (PMID 41083015)."
+          },
+          "ability_to_observe": {
+            "status": "flag",
+            "note": "Secondary synthesis (Meta-Analysis, Systematic Review): the authors review or pool other groups' primary data rather than reporting observations of their own."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Autoimmunity reviews publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 41083015); Autoimmunity reviews is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1751,7 +4100,34 @@
       "doi": "10.1021/acsomega.5c11605",
       "pmid": "41768742",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in ACS omega, a peer-reviewed journal indexed in PubMed (PMID 41768742)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "ACS omega publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 41768742); ACS omega is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1773,7 +4149,34 @@
       "doi": "10.1016/j.jot.2026.101053",
       "pmid": "41782854",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Journal of orthopaedic translation, a peer-reviewed journal indexed in PubMed (PMID 41782854)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Journal of orthopaedic translation publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 41782854); Journal of orthopaedic translation is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     },
     {
       "authors": [
@@ -1791,7 +4194,552 @@
       "doi": "10.1136/ard.57.4.231",
       "pmid": "9709180",
       "peer_reviewed": true,
-      "source_type": "journal article"
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Annals of the rheumatic diseases, a peer-reviewed journal indexed in PubMed (PMID 9709180)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Annals of the rheumatic diseases publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 9709180); Annals of the rheumatic diseases is a peer-reviewed journal.",
+      "verification_route": "pubmed"
+    },
+    {
+      "authors": [
+        "A Bottini",
+        "DJ Wu",
+        "R Ai",
+        "M Le Roux",
+        "B Bartok",
+        "M Bombardieri",
+        "KM Doody",
+        "V Zhang",
+        "C Sacchetti",
+        "M Zoccheddu",
+        "A Lonic",
+        "X Li",
+        "DL Boyle",
+        "D Hammaker",
+        "TC Meng",
+        "L Liu",
+        "M Corr",
+        "SM Stanford",
+        "M Lewis",
+        "W Wang",
+        "GS Firestein",
+        "Y Khew-Goodall",
+        "C Pitzalis",
+        "N Bottini"
+      ],
+      "year": 2019,
+      "title": "PTPN14 phosphatase and YAP promote TGFβ signalling in rheumatoid synoviocytes.",
+      "venue": "Annals of the rheumatic diseases",
+      "doi": "10.1136/annrheumdis-2018-213799",
+      "pmid": "30808624",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Annals of the rheumatic diseases, a peer-reviewed journal indexed in PubMed (PMID 30808624)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, N.I.H., Extramural, Research Support, U.S. Gov't, Non-P.H.S.): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (Medical Research Council; NIAID NIH HHS; NIAMS NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Annals of the rheumatic diseases publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 30808624); Annals of the rheumatic diseases is a peer-reviewed journal.",
+      "verification_route": "pubmed"
+    },
+    {
+      "authors": [
+        "SD de Wolde",
+        "RH Hulskes",
+        "SW de Jonge",
+        "MW Hollmann",
+        "RA van Hulst",
+        "RP Weenink",
+        "M Kox"
+      ],
+      "year": 2022,
+      "title": "The Effect of Hyperbaric Oxygen Therapy on Markers of Oxidative Stress and the Immune Response in Healthy Volunteers.",
+      "venue": "Frontiers in physiology",
+      "doi": "10.3389/fphys.2022.826163",
+      "pmid": "35173631",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Frontiers in physiology, a peer-reviewed journal indexed in PubMed (PMID 35173631)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Frontiers in physiology publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 35173631); Frontiers in physiology is a peer-reviewed journal.",
+      "verification_route": "pubmed"
+    },
+    {
+      "authors": [
+        "UA Walker",
+        "K Nettermann",
+        "S Walker",
+        "A Streeter",
+        "VK Jaeger"
+      ],
+      "year": 2025,
+      "title": "Meteorosensitivity of patients with rheumatic musculoskeletal diseases.",
+      "venue": "PloS one",
+      "doi": "10.1371/journal.pone.0333022",
+      "pmid": "41052077",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in PloS one, a peer-reviewed journal indexed in PubMed (PMID 41052077)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Multicenter Study, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "PloS one publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 41052077); PloS one is a peer-reviewed journal.",
+      "verification_route": "pubmed"
+    },
+    {
+      "authors": [
+        "J Wang",
+        "L Yu",
+        "J Deng",
+        "X Gao",
+        "Y Chen",
+        "M Shao",
+        "T Zhang",
+        "M Ni",
+        "F Pan"
+      ],
+      "year": 2022,
+      "title": "Short-term effect of meteorological factors on the risk of rheumatoid arthritis hospital admissions: A distributed lag non-linear analysis in Hefei, China.",
+      "venue": "Environmental research",
+      "doi": "10.1016/j.envres.2021.112168",
+      "pmid": "34655606",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Environmental research, a peer-reviewed journal indexed in PubMed (PMID 34655606)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Environmental research publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 34655606); Environmental research is a peer-reviewed journal.",
+      "verification_route": "pubmed"
+    },
+    {
+      "authors": [
+        "MC Trindade",
+        "J Shida",
+        "T Ikenoue",
+        "MS Lee",
+        "EY Lin",
+        "B Yaszay",
+        "S Yerby",
+        "SB Goodman",
+        "DJ Schurman",
+        "RL Smith"
+      ],
+      "year": 2004,
+      "title": "Intermittent hydrostatic pressure inhibits matrix metalloproteinase and pro-inflammatory mediator release from human osteoarthritic chondrocytes in vitro.",
+      "venue": "Osteoarthritis and cartilage",
+      "doi": "10.1016/j.joca.2004.05.008",
+      "pmid": "15325639",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Osteoarthritis and cartilage, a peer-reviewed journal indexed in PubMed (PMID 15325639)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, Non-U.S. Gov't, Research Support, U.S. Gov't, Non-P.H.S., Research Support, U.S. Gov't, P.H.S.): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (NIAMS NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Osteoarthritis and cartilage publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 15325639); Osteoarthritis and cartilage is a peer-reviewed journal.",
+      "verification_route": "pubmed"
+    },
+    {
+      "authors": [
+        "H Inoue",
+        "Y Arai",
+        "T Kishida",
+        "R Terauchi",
+        "K Honjo",
+        "S Nakagawa",
+        "S Tsuchida",
+        "T Matsuki",
+        "K Ueshima",
+        "H Fujiwara",
+        "O Mazda",
+        "T Kubo"
+      ],
+      "year": 2015,
+      "title": "Hydrostatic pressure influences HIF-2 alpha expression in chondrocytes.",
+      "venue": "International journal of molecular sciences",
+      "doi": "10.3390/ijms16011043",
+      "pmid": "25569085",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in International journal of molecular sciences, a peer-reviewed journal indexed in PubMed (PMID 25569085)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "International journal of molecular sciences publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 25569085); International journal of molecular sciences is a peer-reviewed journal.",
+      "verification_route": "pubmed"
+    },
+    {
+      "authors": [
+        "A Fioravanti",
+        "G Collodel",
+        "A Petraglia",
+        "F Nerucci",
+        "E Moretti",
+        "M Galeazzi"
+      ],
+      "year": 2010,
+      "title": "Effect of hydrostatic pressure of various magnitudes on osteoarthritic chondrocytes exposed to IL-1beta.",
+      "venue": "The Indian journal of medical research",
+      "pmid": "20716822",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in The Indian journal of medical research, a peer-reviewed journal indexed in PubMed (PMID 20716822)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "The Indian journal of medical research publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 20716822); The Indian journal of medical research is a peer-reviewed journal.",
+      "verification_route": "pubmed"
+    },
+    {
+      "authors": [
+        "T Kunitomo",
+        "KA Takahashi",
+        "Y Arai",
+        "K Sakao",
+        "K Honjo",
+        "M Saito",
+        "A Inoue",
+        "H Tonomura",
+        "T Morihara",
+        "O Mazda",
+        "J Imanishi",
+        "T Kubo"
+      ],
+      "year": 2009,
+      "title": "Influence of extracellular matrix on the expression of inflammatory cytokines, proteases, and apoptosis-related genes induced by hydrostatic pressure in three-dimensionally cultured chondrocytes.",
+      "venue": "Journal of orthopaedic science : official journal of the Japanese Orthopaedic Association",
+      "doi": "10.1007/s00776-009-1393-0",
+      "pmid": "19997826",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Journal of orthopaedic science : official journal of the Japanese Orthopaedic Association, a peer-reviewed journal indexed in PubMed (PMID 19997826)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, Non-U.S. Gov't): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Journal of orthopaedic science : official journal of the Japanese Orthopaedic Association publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 19997826); Journal of orthopaedic science : official journal of the Japanese Orthopaedic Association is a peer-reviewed journal.",
+      "verification_route": "pubmed"
+    },
+    {
+      "authors": [
+        "M Pendyala",
+        "PS Woods",
+        "DK Brubaker",
+        "EA Blaber",
+        "TA Schmidt",
+        "DD Chan"
+      ],
+      "year": 2022,
+      "title": "Endogenous production of hyaluronan, PRG4, and cytokines is sensitive to cyclic loading in synoviocytes.",
+      "venue": "PloS one",
+      "doi": "10.1371/journal.pone.0267921",
+      "pmid": "36576921",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in PloS one, a peer-reviewed journal indexed in PubMed (PMID 36576921)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, U.S. Gov't, Non-P.H.S.): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "PloS one publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 36576921); PloS one is a peer-reviewed journal.",
+      "verification_route": "pubmed"
+    },
+    {
+      "authors": [
+        "J Zhang",
+        "P Zhang",
+        "J Sun",
+        "X Zhang",
+        "L Deng",
+        "T Liu",
+        "C Wang"
+      ],
+      "year": 2026,
+      "title": "Multi-cohort and single-cell multi-omic analyses reveal multicellular mechanotransduction-immune remodeling in rheumatoid arthritis synovium.",
+      "venue": "Frontiers in immunology",
+      "doi": "10.3389/fimmu.2026.1979295",
+      "pmid": "43100796",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Frontiers in immunology, a peer-reviewed journal indexed in PubMed (PMID 43100796)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Frontiers in immunology publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 43100796); Frontiers in immunology is a peer-reviewed journal.",
+      "verification_route": "pubmed"
+    },
+    {
+      "authors": [
+        "Xiangyang Qu",
+        "Qinyong Song"
+      ],
+      "year": 2021,
+      "title": "Piezo 1 mediates apoptosis of fibroblast-like synovial cells in rheumatoid arthritis via MAPK/ERK5 signaling pathway",
+      "venue": "Chinese Journal of Tissue Engineering Research",
+      "doi": "10.12307/2021.114",
+      "pmid": null,
+      "url": "https://www.cjter.com/EN/10.12307/2021.114",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "peer_reviewed_basis": "Peer-reviewed journal article (2021;25(26):4156-4161) in the Chinese Journal of Tissue Engineering Research, a peer-reviewed Chinese journal that is not indexed in PubMed; verified via the publisher's page plus an independent citation-index record, with the DOI resolving.",
+      "verification_route": "publisher + citation index (not PubMed)",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "flag",
+            "note": "The journal is a peer-reviewed Chinese journal, but it is not indexed in PubMed or other international indexes; its standing could only be corroborated through the publisher's own site and a citation index, so independent confirmation of its peer review is limited."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary experimental report: the authors cultured rheumatoid arthritis fibroblast-like synoviocytes and ran the stretch-stress, Piezo1 knockdown/overexpression experiments themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding or conflict-of-interest information is available in the public records retrieved, and no commercial-company affiliation appears in the citation record; this could not be checked further outside the publisher's site."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "The authors publish on rheumatoid synoviocyte mechanobiology, and the journal's tissue-engineering scope covers the work."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard experimental report presenting methods and results; no advocacy format."
+          }
+        },
+        "overall": "flagged"
+      }
     }
   ],
   "gap_assessment": {
@@ -1802,5 +4750,17 @@
     "in_vitro_floor": "Lowest pressure with an inflammatory readout in joint cells: 40 kPa cyclic compression (Shimomura 2014, PMID 25237168; Hikida 2025, PMID 40107355) = 400 hPa, ~40x a large weather swing; hydrostatic studies run 1-50 MPa.",
     "human_floor": "A ~260 hPa drop sustained 8 h in 1,260 subjects did not move IL-6 (ICE Research Consortium 2017, PMID 28641682); the smallest exposure that moved systemic markers is ~350 hPa, mostly hypoxia-driven (Hartmann 2000, PMID 10704252).",
     "checklist_detail": "Gap stands: no weather-scale synovial cytokine study; floors 40 kPa in vitro, ~260-350 hPa in humans; Terao 2014 (PMID 24454853) swelling correction to packet section 5 recorded"
+  },
+  "raven_pass": {
+    "date": "2026-12-02",
+    "framework": "RAVEN (Reputation, Ability to observe, Vested interest, Expertise, Neutrality); a source is flagged when any criterion clearly fails, and flagged sources stay in the library with the reason recorded.",
+    "basis": "PubMed metadata fetched 2026-12-02 (publication types, grant agencies, author affiliations) for the 100 PubMed-indexed sources; publisher page plus independent citation-index record for the one non-PubMed source (Qu 2021).",
+    "summary": {
+      "total": 101,
+      "raven_pass": 88,
+      "raven_flagged": 13,
+      "peer_reviewed": 101,
+      "peer_reviewed_pct": 100.0
+    }
   }
 }

@@ -66,12 +66,21 @@ GSE12021_GROUP_RULES: dict[str, list[str]] = {
     "RA": ["rheumatoid"],
 }
 
+# GSE48780 is RA-only by design (83 synovial samples, all from RA
+# patients; verified from the series record on 2026-12-02). It is wired
+# for RA-descriptive use only: with a single group there is no control
+# or OA comparison and no fold change can be computed from it.
+GSE48780_GROUP_RULES: dict[str, list[str]] = {
+    "RA": ["rheumatoid"],
+}
+
 GROUP_RULES_BY_ACCESSION: dict[str, dict[str, list[str]]] = {
     "GSE55235": GSE55235_GROUP_RULES,
     "GSE55457": GSE55457_GROUP_RULES,
     "GSE77298": GSE77298_GROUP_RULES,
     "GSE1919": GSE1919_GROUP_RULES,
     "GSE12021": GSE12021_GROUP_RULES,
+    "GSE48780": GSE48780_GROUP_RULES,
 }
 
 # Verified facts about the wired datasets (checked against the GEO
@@ -79,11 +88,12 @@ GROUP_RULES_BY_ACCESSION: dict[str, dict[str, list[str]]] = {
 # counts are per group as assigned by the rules above. GSE12021 is
 # wired through its GPL96 series matrix only, and its cohort largely
 # overlaps GSE55235/GSE55457 (same EB/J patient series), so it is a
-# cross-check, not an independent cohort. Two further candidates were
-# checked and deliberately NOT wired: GSE89408 (RNA-seq; its series
-# matrix carries no expression table - counts live in a supplementary
-# file - and GPL11154 has no GEO FTP annotation file) and GSE48780
-# (83 synovial samples, all RA - no control or OA group).
+# cross-check, not an independent cohort. GSE48780 is wired with its
+# limitation documented in its registry entry (RA-only, no comparison
+# group). GSE89408 (RNA-seq) has no series-matrix expression table and
+# GPL11154 has no GEO FTP annotation file, so it cannot use the
+# probe-based path; it is wired separately through its supplementary
+# count matrix - see COUNTS_DATASETS below.
 DATASETS: dict[str, dict] = {
     "GSE55235": {
         "platform": "GPL96",
@@ -109,6 +119,44 @@ DATASETS: dict[str, dict] = {
         "platform": "GPL96",
         "tissue": "Synovial membrane (GPL96 subset)",
         "samples": {"Healthy": 9, "OA": 10, "RA": 12},
+    },
+    "GSE48780": {
+        "platform": "GPL570",
+        "tissue": "Synovial tissue",
+        "samples": {"RA": 83},
+        "note": (
+            "RA-only cohort: all 83 samples are RA synovium, with no "
+            "healthy or OA group, so this dataset supports RA-descriptive "
+            "means only - no between-group comparison or fold change."
+        ),
+    },
+}
+
+# RNA-seq datasets wired through their GEO supplementary count matrices
+# instead of a series matrix. GSE89408's count file
+# (GSE89408_GEO_count_matrix_rename.txt.gz) is gene-symbol indexed -
+# no probes and no platform annotation - and its sample columns are
+# renamed descriptively, so groups are assigned by column-name prefix.
+# The file's values are the GEO-distributed normalised counts; they are
+# used as distributed and transformed with log2(x + 1), the same
+# transform the microarray path applies. The file also carries
+# arthralgia (AG_tissue, 10) and undifferentiated arthritis
+# (undiff_tissue, 6) columns; they are excluded here so the table
+# matches the Healthy/OA/RA comparison of the other datasets. Column
+# counts were verified against the series' own sample titles on
+# 2026-12-02 (28 healthy / 22 OA / 152 RA of 218 total samples).
+COUNTS_GROUP_PREFIXES: dict[str, str] = {
+    "Healthy": "normal_tissue",
+    "OA": "OA_tissue",
+    "RA": "RA_tissue",
+}
+
+COUNTS_DATASETS: dict[str, dict] = {
+    "GSE89408": {
+        "platform": "GPL11154",
+        "type": "RNA-seq (supplementary count matrix)",
+        "tissue": "Synovial biopsies",
+        "samples": {"Healthy": 28, "OA": 22, "RA": 152},
     },
 }
 
@@ -374,6 +422,53 @@ def cytokine_table(
         for probe in probes:
             rows.append(summarise("probe", gene, probe, log_expr.loc[[probe]]))
         rows.append(summarise("gene", gene, "", log_expr.loc[probes]))
+    return pd.DataFrame(rows)
+
+
+def cytokine_table_from_counts(
+    counts_path: Path | str,
+    genes: list[str] = DEFAULT_GENES,
+    group_prefixes: dict[str, str] = COUNTS_GROUP_PREFIXES,
+) -> pd.DataFrame:
+    """Per-group mean expression from a GEO supplementary count matrix.
+
+    For RNA-seq datasets whose series matrix carries no expression
+    table (see COUNTS_DATASETS). The count file is gene-symbol indexed,
+    so genes are looked up directly - no probe mapping. Sample columns
+    are assigned to groups by name prefix (``group_prefixes``); columns
+    matching no prefix are ignored. Values are used as distributed and
+    transformed with log2(x + 1) before averaging, as in
+    :func:`cytokine_table`. The returned tidy DataFrame has one
+    gene-level row per gene with ``mean_<group>`` columns and
+    ``log2fc_<group>_vs_<reference>`` columns against the first group.
+    """
+    counts = pd.read_csv(counts_path, sep="\t", index_col=0)
+    counts.index = counts.index.astype(str)
+    if counts.index.has_duplicates:  # sum any duplicated gene rows (counts are additive)
+        counts = counts.groupby(level=0).sum()
+
+    group_columns: dict[str, list[str]] = {}
+    for group, prefix in group_prefixes.items():
+        cols = [c for c in counts.columns if str(c).startswith(prefix)]
+        if not cols:
+            raise ValueError(f"No count columns found for group {group} (prefix {prefix!r})")
+        group_columns[group] = cols
+    group_names = list(group_prefixes.keys())
+    reference = group_names[0]
+
+    log_counts = np.log2(counts + 1)
+    rows: list[dict] = []
+    for gene in genes:
+        if gene not in log_counts.index:
+            raise ValueError(f"Gene {gene} not found in count matrix {counts_path}")
+        row: dict = {"level": "gene", "gene": gene, "probe": ""}
+        means = {}
+        for group in group_names:
+            means[group] = float(log_counts.loc[gene, group_columns[group]].mean())
+            row[f"mean_{group}"] = means[group]
+        for group in group_names[1:]:
+            row[f"log2fc_{group}_vs_{reference}"] = means[group] - means[reference]
+        rows.append(row)
     return pd.DataFrame(rows)
 
 

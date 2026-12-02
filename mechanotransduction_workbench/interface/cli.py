@@ -855,6 +855,33 @@ def honors_geo_cytokines(
         console.print(f"\n[green]Table saved to {output}[/green]")
 
 
+@honors_app.command("geo-cytokines-counts")
+def honors_geo_cytokines_counts(
+    counts: Path = typer.Argument(..., help="GEO supplementary count matrix file (.txt or .txt.gz), gene-symbol indexed"),
+    genes: list[str] = typer.Option(["IL1B", "IL6", "TNF"], "--gene", "-g", help="Genes to summarise (can repeat)"),
+    output: Path | None = typer.Option(None, "--output", "-o", help="Also write the table to this CSV file"),
+):
+    """Print per-group cytokine means for an RNA-seq count matrix (e.g. GSE89408)."""
+    from mechanotransduction_workbench.honors.geo import (
+        cytokine_table_from_counts,
+        table_to_csv,
+        table_to_markdown,
+    )
+
+    try:
+        df = cytokine_table_from_counts(counts, genes=genes)
+    except ValueError as exc:
+        console.print(f"[red]{exc}[/red]")
+        raise typer.Exit(code=1)
+    if df.empty:
+        console.print("[red]No cytokine data produced[/red]")
+        return
+    console.print(table_to_markdown(df))
+    if output:
+        table_to_csv(df, output)
+        console.print(f"\n[green]Table saved to {output}[/green]")
+
+
 @honors_app.command("pathway-string")
 def honors_pathway_string(
     genes: list[str] = typer.Argument(..., help="Gene symbols, e.g. IL1B IL6 TNF NFKB1"),
@@ -941,7 +968,15 @@ def honors_sources_stats(
     table.add_row("Peer-reviewed %", f"{stats['peer_reviewed_pct']:.1f}%")
     table.add_row("Meets >= 30 sources", "Yes" if stats["meets_30"] else "No")
     table.add_row("Meets >= 70% peer-reviewed", "Yes" if stats["meets_peer_reviewed"] else "No")
+    table.add_row("RAVEN assessed", str(stats["raven_assessed"]))
+    table.add_row("RAVEN pass", str(stats["raven_pass"]))
+    table.add_row("RAVEN flagged", str(stats["raven_flagged"]))
     console.print(table)
+    for entry in stats["raven_flagged_sources"]:
+        ident = entry["pmid"] or entry["doi"] or ""
+        console.print(f"[yellow]Flagged:[/yellow] {entry['label']} {ident}".rstrip())
+        for criterion, note in entry["flags"].items():
+            console.print(f"  [bold]{criterion}[/bold]: {note}")
 
 
 @honors_app.command("scaffold")

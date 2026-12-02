@@ -11,12 +11,15 @@ import pytest
 from mechanotransduction_workbench.honors import pathways
 from mechanotransduction_workbench.honors.checklist import contract_checklist
 from mechanotransduction_workbench.honors.geo import (
+    COUNTS_DATASETS,
     DATASETS,
     GROUP_RULES_BY_ACCESSION,
+    GSE48780_GROUP_RULES,
     GSE55457_GROUP_RULES,
     GSE77298_GROUP_RULES,
     assign_groups,
     cytokine_table,
+    cytokine_table_from_counts,
     group_rules_for_accession,
     parse_series_matrix,
     platform_annot_url,
@@ -205,13 +208,67 @@ def test_geo_group_rules_registry():
         "GSE77298",
         "GSE1919",
         "GSE12021",
+        "GSE48780",
     }
     assert set(DATASETS) == set(GROUP_RULES_BY_ACCESSION)
     assert group_rules_for_accession("GSE77298") is GSE77298_GROUP_RULES
     assert group_rules_for_accession("GSE55457") is GSE55457_GROUP_RULES
-    # GSE89408 (RNA-seq, no series-matrix expression table) is not wired
+    assert group_rules_for_accession("GSE48780") is GSE48780_GROUP_RULES
+    # GSE89408 (RNA-seq) has no series-matrix group rules; it is wired
+    # through its supplementary count matrix instead (COUNTS_DATASETS).
     with pytest.raises(ValueError, match="GSE89408"):
         group_rules_for_accession("GSE89408")
+    assert set(COUNTS_DATASETS) == {"GSE89408"}
+    assert COUNTS_DATASETS["GSE89408"]["samples"] == {"Healthy": 28, "OA": 22, "RA": 152}
+
+
+def test_geo_gse48780_ra_only_assignment():
+    import pandas as pd
+
+    # Metadata shaped like the real GSE48780 series: every sample is an
+    # RA patient, so every sample lands in the single RA group.
+    metadata = pd.DataFrame.from_dict(
+        {
+            "GSM1": {
+                "title": "Rheumatoid Arthritis HF-27123",
+                "source": "Rheumatoid Arthritis patient",
+                "characteristics": "",
+            },
+            "GSM2": {
+                "title": "Rheumatoid Arthritis HF-21469",
+                "source": "Rheumatoid Arthritis patient",
+                "characteristics": "",
+            },
+        },
+        orient="index",
+    )
+    groups = assign_groups(metadata, GSE48780_GROUP_RULES)
+    assert list(groups) == ["RA", "RA"]
+    # The registry documents the RA-only limitation.
+    assert DATASETS["GSE48780"]["samples"] == {"RA": 83}
+    assert "RA-only" in DATASETS["GSE48780"]["note"]
+
+
+def test_geo_cytokine_table_from_counts(tmp_path: Path):
+    counts_text = (
+        "gene\tnormal_tissue_1\tnormal_tissue_2\tOA_tissue_1\tRA_tissue_1\tRA_tissue_2\tAG_tissue_1\n"
+        "IL1B\t7\t15\t3\t31\t31\t999\n"
+        "IL6\t1\t1\t7\t3\t3\t999\n"
+        "TNF\t0\t0\t1\t1\t1\t999\n"
+    )
+    counts_path = tmp_path / "counts.txt"
+    counts_path.write_text(counts_text)
+    df = cytokine_table_from_counts(counts_path)
+    rows = df.set_index("gene")
+    # log2(x+1): IL1B Healthy = mean(log2 8, log2 16) = 3.5; RA = log2 32 = 5
+    assert rows.loc["IL1B", "mean_Healthy"] == pytest.approx(3.5)
+    assert rows.loc["IL1B", "mean_RA"] == pytest.approx(5.0)
+    assert rows.loc["IL1B", "log2fc_RA_vs_Healthy"] == pytest.approx(1.5)
+    assert rows.loc["IL6", "mean_OA"] == pytest.approx(3.0)
+    # The arthralgia column (AG_tissue) matches no prefix and is ignored.
+    assert "mean_AG" not in df.columns
+    with pytest.raises(ValueError, match="NFKB1"):
+        cytokine_table_from_counts(counts_path, genes=["NFKB1"])
 
 
 def test_geo_new_dataset_group_assignment():
@@ -409,11 +466,15 @@ def test_sources_seed_loads_full_library(tmp_path: Path):
     loaded = load_seed_sources(store)
     # 42 packet sources (41 annotated + the Section 4 joint-pressure
     # paper) + 48 addendum sources (47 new + Rock 2008, verified off the
-    # packet's flagged list) = 90, each with PubMed metadata.
-    assert loaded == 90
-    assert len(store.sources) == 90
-    pmids = {s.pmid for s in store.sources}
-    assert len(pmids) == 90
+    # packet's flagged list) + 11 from the Dec 2 widening pass (the
+    # addendum's 3 excluded PMIDs re-verified on PubMed, 7 further
+    # PubMed records the addendum search did not retrieve, and Qu 2021
+    # verified via its publisher because it is not PubMed-indexed)
+    # = 101 sources.
+    assert loaded == 101
+    assert len(store.sources) == 101
+    pmids = {s.pmid for s in store.sources if s.pmid}
+    assert len(pmids) == 100  # Qu 2021 has no PMID
     # Spot-check one source from each collection and each addendum angle
     assert "31667359" in pmids  # Dixon 2019 (packet, epidemiology)
     assert "9462173" in pmids  # Jawed/Gaffney 1997 (packet, Section 4)
@@ -422,12 +483,80 @@ def test_sources_seed_loads_full_library(tmp_path: Path):
     assert "31435009" in pmids  # Solis 2019 (addendum, PIEZO1)
     assert "18587396" in pmids  # Rock 2008 (addendum, ex-flagged)
     assert "28641682" in pmids  # ICE 2017 (addendum, hypobaric)
+    # Widening pass: re-verified and newly retrieved sources
+    assert "30808624" in pmids  # Bottini 2019 (addendum-excluded on date)
+    assert "35173631" in pmids  # de Wolde 2022 (addendum could not open PubMed)
+    assert "41052077" in pmids  # Walker 2025 (addendum-excluded on outcome)
+    assert "34655606" in pmids  # Wang 2022 (meteorology, RA admissions)
+    assert "19997826" in pmids  # Kunitomo 2009 (hydrostatic pressure)
+    assert "43100796" in pmids  # Zhang 2026 (single-cell mechanotransduction)
+    qu = [s for s in store.sources if s.doi == "10.12307/2021.114"]
+    assert len(qu) == 1 and qu[0].pmid is None
+    assert qu[0].verification_route.startswith("publisher")
     stats = store.stats()
-    assert stats["total"] == 90
+    assert stats["total"] == 101
     assert stats["meets_30"] is True
     assert stats["meets_peer_reviewed"] is True
     # Idempotent
     assert load_seed_sources(store) == 0
+
+
+def test_sources_seed_raven_assessments(tmp_path: Path):
+    store = SourceStore(tmp_path / "sources.json")
+    load_seed_sources(store)
+    # Every seeded source carries a RAVEN assessment, a recorded
+    # peer-review basis, and a verification route.
+    for source in store.sources:
+        assert source.raven is not None
+        assert set(source.raven.criteria) == {
+            "reputation",
+            "ability_to_observe",
+            "vested_interest",
+            "expertise",
+            "neutrality",
+        }
+        assert source.peer_reviewed_basis
+        assert source.verification_route
+    stats = store.stats()
+    assert stats["raven_assessed"] == 101
+    assert stats["raven_pass"] + stats["raven_flagged"] == 101
+    assert stats["peer_reviewed_pct"] == 100.0
+    flagged = {entry["pmid"]: entry for entry in stats["raven_flagged_sources"]}
+    # A narrative review is secondary synthesis: flagged on ability to
+    # observe, honestly, and kept in the library.
+    assert "ability_to_observe" in flagged["22150039"]["flags"]
+    # A commercial-company author affiliation is a vested-interest flag.
+    assert "vested_interest" in flagged["40107355"]["flags"]
+    # The one non-PubMed source is flagged on reputation (journal not
+    # internationally indexed) and identified by DOI instead of PMID.
+    qu_entry = next(e for e in stats["raven_flagged_sources"] if e["doi"] == "10.12307/2021.114")
+    assert "reputation" in qu_entry["flags"]
+
+
+def test_sources_seed_refreshes_assessments_on_existing_entries(tmp_path: Path):
+    # A store seeded before RAVEN fields existed holds bare entries;
+    # re-seeding must fill in their assessments without duplicating.
+    store = SourceStore(tmp_path / "sources.json")
+    store.add(
+        Source(
+            authors=["K R Aupperle"],
+            year=1999,
+            title="NF-kappa B regulation by I kappa B kinase in primary fibroblast-like synoviocytes.",
+            venue="Journal of immunology (Baltimore, Md. : 1950)",
+            pmid="10384145",
+            peer_reviewed=True,
+        )
+    )
+    loaded = load_seed_sources(store)
+    assert loaded == 100  # the other 100 seed sources are new
+    assert len(store.sources) == 101
+    refreshed = next(s for s in store.sources if s.pmid == "10384145")
+    assert refreshed.raven is not None
+    assert refreshed.raven.overall == "pass"
+    assert refreshed.peer_reviewed_basis
+    # And a further seed run changes nothing.
+    assert load_seed_sources(store) == 0
+    assert store.stats()["raven_assessed"] == 101
 
 
 # ---------------------------------------------------------------------------

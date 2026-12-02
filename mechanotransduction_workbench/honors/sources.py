@@ -3,6 +3,16 @@
 Tracks candidate sources in a small JSON store, reports progress against
 the contract requirements (>= 30 sources, >= 70% peer-reviewed), and
 formats references in APA 7 style.
+
+Every seeded source also carries a RAVEN assessment (Reputation, Ability
+to observe, Vested interest, Expertise, Neutrality) and the recorded
+basis for its peer-reviewed status. A source is RAVEN-flagged when any
+criterion clearly fails; flagged sources stay in the library with the
+reason recorded rather than being silently passed or dropped. The seed
+assessments were generated on 2026-12-02 from PubMed metadata
+(publication types, grant agencies, author affiliations) for the
+PubMed-indexed sources, and from the publisher's page plus an
+independent citation-index record for the one non-PubMed source.
 """
 
 from __future__ import annotations
@@ -25,6 +35,42 @@ SourceType = Literal[
 _SMALL_WORDS = {"a", "an", "the", "and", "or", "of", "in", "on", "for", "to", "with", "by"}
 
 
+RAVEN_CRITERIA = (
+    "reputation",
+    "ability_to_observe",
+    "vested_interest",
+    "expertise",
+    "neutrality",
+)
+
+
+class RavenCriterion(BaseModel):
+    """One RAVEN criterion verdict for a source."""
+
+    status: Literal["pass", "flag"]
+    note: str = ""
+
+
+class RavenAssessment(BaseModel):
+    """RAVEN source evaluation: five criteria plus the overall verdict.
+
+    ``overall`` is "flagged" when any criterion is a clear fail (status
+    "flag"); flagged sources remain in the bibliography with the failing
+    criteria and their notes visible.
+    """
+
+    criteria: dict[str, RavenCriterion]
+    overall: Literal["pass", "flagged"]
+
+    def flags(self) -> dict[str, str]:
+        """Criterion name -> note, for the criteria that failed."""
+        return {
+            name: crit.note
+            for name, crit in self.criteria.items()
+            if crit.status == "flag"
+        }
+
+
 class Source(BaseModel):
     """One bibliography source."""
 
@@ -37,6 +83,13 @@ class Source(BaseModel):
     url: str | None = None
     peer_reviewed: bool = False
     source_type: SourceType = "journal article"
+    peer_reviewed_basis: str = Field(
+        "", description="Why this source counts as peer-reviewed (or not)"
+    )
+    verification_route: str = Field(
+        "", description="How the source's existence was verified, e.g. 'pubmed'"
+    )
+    raven: RavenAssessment | None = None
 
 
 class SourceStore:
@@ -59,16 +112,37 @@ class SourceStore:
         self.sources.append(source)
 
     def stats(self) -> dict:
-        """Progress against the contract bibliography requirements."""
+        """Progress against the contract bibliography requirements.
+
+        Includes the RAVEN roll-up: how many sources carry an
+        assessment, how many pass cleanly, and one entry per flagged
+        source naming the failing criteria and their notes.
+        """
         total = len(self.sources)
         peer = sum(1 for s in self.sources if s.peer_reviewed)
         pct = round(100.0 * peer / total, 1) if total else 0.0
+        assessed = [s for s in self.sources if s.raven is not None]
+        flagged = []
+        for source in assessed:
+            if source.raven.overall == "flagged":
+                flagged.append(
+                    {
+                        "label": _short_label(source),
+                        "pmid": source.pmid,
+                        "doi": source.doi,
+                        "flags": source.raven.flags(),
+                    }
+                )
         return {
             "total": total,
             "peer_reviewed": peer,
             "peer_reviewed_pct": pct,
             "meets_30": total >= 30,
             "meets_peer_reviewed": total > 0 and pct >= 70.0,
+            "raven_assessed": len(assessed),
+            "raven_pass": len(assessed) - len(flagged),
+            "raven_flagged": len(flagged),
+            "raven_flagged_sources": flagged,
         }
 
     def export_bibliography(self) -> str:
@@ -81,29 +155,50 @@ def load_seed_sources(store: SourceStore, seed_path: Path | str = SEED_PATH) -> 
     """Load the seed bibliography (seed_data.json) into a store.
 
     The seed holds the verified honors library: the research packet's
-    sources (Nov 29, 2026) followed by the literature addendum's sources
-    (Dec 2, 2026), each with its PubMed metadata. Returns the number of
-    sources loaded. Existing sources with the same PMID (or, for
-    PMID-less entries, the same title and year) are skipped so seeding
-    is idempotent.
+    sources (Nov 29, 2026), the literature addendum's sources (Dec 2,
+    2026), and the Dec 2 widening pass (the addendum's three excluded
+    PMIDs re-verified on PubMed, six further sources whose PubMed
+    records the addendum search did not retrieve, and one source
+    verified via its publisher's page plus a citation index because it
+    is not PubMed-indexed). Every entry carries its PubMed metadata
+    where available, a RAVEN assessment, and the basis for its
+    peer-reviewed status. Returns the number of sources loaded.
+    Existing sources with the same PMID (or, for PMID-less entries, the
+    same title and year) are skipped so seeding is idempotent.
     """
     data = json.loads(Path(seed_path).read_text())
-    existing_pmids = {s.pmid for s in store.sources if s.pmid}
-    existing_titles = {(s.title, s.year) for s in store.sources if not s.pmid}
+    by_pmid = {s.pmid: s for s in store.sources if s.pmid}
+    by_title = {(s.title, s.year): s for s in store.sources if not s.pmid}
     loaded = 0
+    updated = 0
     for item in data.get("sources", []):
         source = Source(**item)
+        existing = None
         if source.pmid:
-            if source.pmid in existing_pmids:
-                continue
-            existing_pmids.add(source.pmid)
-        elif (source.title, source.year) in existing_titles:
+            existing = by_pmid.get(source.pmid)
+        else:
+            existing = by_title.get((source.title, source.year))
+        if existing is not None:
+            # Already in the store: refresh the seed-carried assessment
+            # metadata (RAVEN, peer-review basis, verification route) so
+            # stores seeded before those fields existed catch up.
+            changed = False
+            for field in ("raven", "peer_reviewed_basis", "verification_route", "peer_reviewed"):
+                if getattr(existing, field) != getattr(source, field):
+                    setattr(existing, field, getattr(source, field))
+                    changed = True
+            if changed:
+                updated += 1
             continue
         store.add(source)
+        if source.pmid:
+            by_pmid[source.pmid] = source
+        else:
+            by_title[(source.title, source.year)] = source
         loaded += 1
-    if loaded:
+    if loaded or updated:
         store.save()
-    logger.info("Seeded {} sources into {}", loaded, store.path)
+    logger.info("Seeded {} new sources ({} existing updated) into {}", loaded, updated, store.path)
     return loaded
 
 
@@ -111,6 +206,14 @@ def _surname_key(source: Source) -> str:
     if not source.authors:
         return ""
     return source.authors[0].strip().split()[-1].lower()
+
+
+def _short_label(source: Source) -> str:
+    """'Firestein (1999)' style short label for reports."""
+    if not source.authors:
+        return f"({source.year})"
+    surname = source.authors[0].strip().split()[-1]
+    return f"{surname} ({source.year})"
 
 
 def _format_author(name: str) -> str:
