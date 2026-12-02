@@ -2,7 +2,10 @@
 
 Downloads GEO series matrices and platform annotations from NCBI FTP (with
 local caching), parses them, and summarises expression of a small gene set
-(by default the contract cytokines IL1B, IL6, TNF) per sample group.
+(by default the contract cytokines IL1B, IL6, TNF) per sample group. The
+mechanotransduction panel (:func:`panel_table` / :func:`panel_table_from_counts`)
+extends that set with the sensor/effector genes PIEZO1, TRPV4, YAP1, WWTR1,
+PTGS2, NLRP3, CCL2 and CXCL8.
 
 Transform note: series-matrix values are used exactly as distributed and
 then transformed with ``log2(x + 1)`` before any averaging. Group means and
@@ -26,6 +29,80 @@ from loguru import logger
 GEO_FTP = "https://ftp.ncbi.nlm.nih.gov/geo"
 DEFAULT_CACHE_DIR = Path("data/honors/geo_cache")
 DEFAULT_GENES = ["IL1B", "IL6", "TNF"]
+
+# Mechanotransduction panel: the contract cytokines plus the sensor and
+# effector genes of the pressure -> NF-kB -> cytokine chain (PIEZO1 and
+# TRPV4 are the candidate pressure sensors, YAP1/WWTR1 the Hippo-pathway
+# mechanotransducers, PTGS2/NLRP3 downstream effectors, CCL2/CXCL8 the
+# chemokine readouts). PANEL_GENES keeps the cytokines first so panel
+# tables line up with the cytokine tables.
+MECHANOTRANSDUCTION_GENES = [
+    "PIEZO1",
+    "TRPV4",
+    "YAP1",
+    "WWTR1",
+    "PTGS2",
+    "NLRP3",
+    "CCL2",
+    "CXCL8",
+]
+PANEL_GENES = DEFAULT_GENES + MECHANOTRANSDUCTION_GENES
+
+# Probe mapping for PANEL_GENES on each wired microarray platform,
+# verified on 2026-12-02 by running probe_map() over the GEO platform
+# annotation files (GPL96.annot.gz, GPL570.annot.gz, GPL91.annot.gz) -
+# the same annotation-derived standard as the cytokine probes. The
+# runtime still derives mappings from the annotation file it is given;
+# this record documents what that derivation yields. One gap: TRPV4 has
+# no probe on GPL91 (the HG-U95Av2 design predates the gene's
+# annotation), so GSE1919 panel tables carry the other ten genes only.
+PANEL_PROBES: dict[str, dict[str, list[str]]] = {
+    "GPL96": {
+        "IL1B": ["205067_at", "39402_at"],
+        "IL6": ["205207_at"],
+        "TNF": ["207113_s_at"],
+        "PIEZO1": ["202771_at"],
+        "TRPV4": ["219516_at"],
+        "YAP1": ["213342_at"],
+        "WWTR1": ["202132_at", "202133_at", "202134_s_at"],
+        "PTGS2": ["204748_at"],
+        "NLRP3": ["207075_at", "216015_s_at", "216016_at"],
+        "CCL2": ["216598_s_at"],
+        "CXCL8": ["202859_x_at", "211506_s_at"],
+    },
+    "GPL570": {
+        "IL1B": ["205067_at", "39402_at"],
+        "IL6": ["205207_at"],
+        "TNF": ["207113_s_at"],
+        "PIEZO1": ["1566110_at", "1566111_at", "202771_at"],
+        "TRPV4": ["219516_at"],
+        "YAP1": ["213342_at", "224894_at", "224895_at"],
+        "WWTR1": ["202132_at", "202133_at", "202134_s_at"],
+        "PTGS2": ["1554997_a_at", "204748_at"],
+        "NLRP3": ["207075_at", "216015_s_at", "216016_at"],
+        "CCL2": ["216598_s_at"],
+        "CXCL8": ["202859_x_at", "211506_s_at"],
+    },
+    "GPL91": {
+        "IL1B": ["1520_s_at", "39402_at"],
+        "IL6": ["38299_at"],
+        "TNF": ["1852_at", "259_s_at"],
+        "PIEZO1": ["37281_at"],
+        "TRPV4": [],
+        "YAP1": ["37979_at"],
+        "WWTR1": ["33876_at"],
+        "PTGS2": ["1069_at"],
+        "NLRP3": ["33598_r_at"],
+        "CCL2": ["34375_at", "874_at", "875_g_at"],
+        "CXCL8": ["1369_s_at", "35372_r_at"],
+    },
+}
+
+# Gene-symbol aliases for the count-matrix path. The GSE89408 count
+# matrix uses the pre-2018 symbol IL8 for CXCL8 (verified against the
+# file on 2026-12-02: it has an IL8 row and no CXCL8 row). Panel rows
+# are still labelled CXCL8.
+COUNTS_GENE_ALIASES: dict[str, str] = {"CXCL8": "IL8"}
 
 # Group rules for GSE55235 (synovial tissue; titles read e.g.
 # "Synovial tisssue from healthy joint 1 (ND_1)"). Patterns are matched
@@ -157,6 +234,7 @@ COUNTS_DATASETS: dict[str, dict] = {
         "type": "RNA-seq (supplementary count matrix)",
         "tissue": "Synovial biopsies",
         "samples": {"Healthy": 28, "OA": 22, "RA": 152},
+        "counts_file": "GSE89408_GEO_count_matrix_rename.txt.gz",
     },
 }
 
@@ -200,6 +278,18 @@ def platform_annot_url(platform: str) -> str:
     return f"{GEO_FTP}/platforms/{_stub(platform)}/{platform}/annot/{platform}.annot.gz"
 
 
+def counts_matrix_url(accession: str) -> str:
+    """GEO supplementary-file URL for a counts-wired dataset's matrix."""
+    try:
+        counts_file = COUNTS_DATASETS[accession]["counts_file"]
+    except KeyError:
+        raise ValueError(
+            f"No count matrix wired for {accession}; "
+            f"supported: {', '.join(sorted(COUNTS_DATASETS))}"
+        ) from None
+    return f"{GEO_FTP}/series/{_stub(accession)}/{accession}/suppl/{counts_file}"
+
+
 def _download(url: str, dest: Path) -> Path:
     if dest.exists():
         logger.debug("Using cached file {}", dest)
@@ -231,6 +321,15 @@ def fetch_platform_annotation(
     """Download (or fetch from cache) a GEO platform annotation file."""
     dest = Path(cache_dir) / f"{platform}.annot.gz"
     return _download(platform_annot_url(platform), dest)
+
+
+def fetch_counts_matrix(
+    accession: str, cache_dir: Path | str = DEFAULT_CACHE_DIR
+) -> Path:
+    """Download (or fetch from cache) a counts-wired dataset's count matrix."""
+    url = counts_matrix_url(accession)
+    dest = Path(cache_dir) / COUNTS_DATASETS[accession]["counts_file"]
+    return _download(url, dest)
 
 
 def _open_text(path: Path | str):
@@ -429,6 +528,7 @@ def cytokine_table_from_counts(
     counts_path: Path | str,
     genes: list[str] = DEFAULT_GENES,
     group_prefixes: dict[str, str] = COUNTS_GROUP_PREFIXES,
+    aliases: dict[str, str] | None = None,
 ) -> pd.DataFrame:
     """Per-group mean expression from a GEO supplementary count matrix.
 
@@ -441,6 +541,10 @@ def cytokine_table_from_counts(
     :func:`cytokine_table`. The returned tidy DataFrame has one
     gene-level row per gene with ``mean_<group>`` columns and
     ``log2fc_<group>_vs_<reference>`` columns against the first group.
+
+    ``aliases`` maps a requested gene symbol to the symbol the count
+    file actually uses (see COUNTS_GENE_ALIASES); the row is still
+    labelled with the requested symbol.
     """
     counts = pd.read_csv(counts_path, sep="\t", index_col=0)
     counts.index = counts.index.astype(str)
@@ -459,17 +563,57 @@ def cytokine_table_from_counts(
     log_counts = np.log2(counts + 1)
     rows: list[dict] = []
     for gene in genes:
-        if gene not in log_counts.index:
+        lookup = gene
+        if lookup not in log_counts.index and aliases and aliases.get(gene) in log_counts.index:
+            lookup = aliases[gene]
+        if lookup not in log_counts.index:
             raise ValueError(f"Gene {gene} not found in count matrix {counts_path}")
         row: dict = {"level": "gene", "gene": gene, "probe": ""}
         means = {}
         for group in group_names:
-            means[group] = float(log_counts.loc[gene, group_columns[group]].mean())
+            means[group] = float(log_counts.loc[lookup, group_columns[group]].mean())
             row[f"mean_{group}"] = means[group]
         for group in group_names[1:]:
             row[f"log2fc_{group}_vs_{reference}"] = means[group] - means[reference]
         rows.append(row)
     return pd.DataFrame(rows)
+
+
+def panel_table(
+    matrix_path: Path | str,
+    annot_path: Path | str,
+    genes: list[str] = PANEL_GENES,
+    group_rules: GroupRules = GSE55235_GROUP_RULES,
+) -> pd.DataFrame:
+    """Gene-level per-group means for the mechanotransduction panel.
+
+    Runs :func:`cytokine_table` over PANEL_GENES (the contract cytokines
+    plus PIEZO1, TRPV4, YAP1, WWTR1, PTGS2, NLRP3, CCL2, CXCL8) and keeps
+    only the gene-level rows - one row per gene, probe values averaged,
+    same log2(x + 1) convention. A gene with no probe on the platform
+    (TRPV4 on GPL91) is skipped with a warning by cytokine_table and is
+    simply absent from the result.
+    """
+    df = cytokine_table(matrix_path, annot_path, genes=genes, group_rules=group_rules)
+    if df.empty:
+        return df
+    return df[df["level"] == "gene"].reset_index(drop=True)
+
+
+def panel_table_from_counts(
+    counts_path: Path | str,
+    genes: list[str] = PANEL_GENES,
+    group_prefixes: dict[str, str] = COUNTS_GROUP_PREFIXES,
+) -> pd.DataFrame:
+    """Gene-level per-group means for the panel from a count matrix.
+
+    The counts counterpart of :func:`panel_table`, via
+    :func:`cytokine_table_from_counts` with COUNTS_GENE_ALIASES applied
+    (the GSE89408 matrix files CXCL8 under its legacy symbol IL8).
+    """
+    return cytokine_table_from_counts(
+        counts_path, genes=genes, group_prefixes=group_prefixes, aliases=COUNTS_GENE_ALIASES
+    )
 
 
 def table_to_markdown(df: pd.DataFrame, float_format: str = "%.2f") -> str:

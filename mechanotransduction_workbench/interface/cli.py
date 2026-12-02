@@ -882,6 +882,131 @@ def honors_geo_cytokines_counts(
         console.print(f"\n[green]Table saved to {output}[/green]")
 
 
+@honors_app.command("geo-panel")
+def honors_geo_panel(
+    matrix: Path = typer.Argument(..., help="GEO series matrix file (.txt or .txt.gz)"),
+    annot: Path = typer.Argument(..., help="GEO platform annotation file (.annot or .annot.gz)"),
+    dataset: str | None = typer.Option(None, "--dataset", help="GEO accession selecting the sample-group rules (default: GSE55235 rules)"),
+    output: Path | None = typer.Option(None, "--output", "-o", help="Also write the table to this CSV file"),
+):
+    """Print the mechanotransduction panel table (gene-level means) for a GEO dataset.
+
+    Panel: IL1B, IL6, TNF plus PIEZO1, TRPV4, YAP1, WWTR1, PTGS2, NLRP3,
+    CCL2, CXCL8. A gene with no probe on the platform (TRPV4 on GPL91)
+    is absent from the table.
+    """
+    from mechanotransduction_workbench.honors.geo import (
+        group_rules_for_accession,
+        panel_table,
+        table_to_csv,
+        table_to_markdown,
+    )
+
+    if dataset:
+        try:
+            rules = group_rules_for_accession(dataset)
+        except ValueError as exc:
+            console.print(f"[red]{exc}[/red]")
+            raise typer.Exit(code=1)
+        console.print(f"[bold]Dataset:[/bold] {dataset} (groups: {', '.join(rules)})")
+        df = panel_table(matrix, annot, group_rules=rules)
+    else:
+        df = panel_table(matrix, annot)
+    if df.empty:
+        console.print("[red]No panel data produced[/red]")
+        return
+    console.print(table_to_markdown(df))
+    if output:
+        table_to_csv(df, output)
+        console.print(f"\n[green]Table saved to {output}[/green]")
+
+
+@honors_app.command("geo-panel-counts")
+def honors_geo_panel_counts(
+    counts: Path = typer.Argument(..., help="GEO supplementary count matrix file (.txt or .txt.gz), gene-symbol indexed"),
+    output: Path | None = typer.Option(None, "--output", "-o", help="Also write the table to this CSV file"),
+):
+    """Print the mechanotransduction panel table for an RNA-seq count matrix (e.g. GSE89408)."""
+    from mechanotransduction_workbench.honors.geo import (
+        panel_table_from_counts,
+        table_to_csv,
+        table_to_markdown,
+    )
+
+    try:
+        df = panel_table_from_counts(counts)
+    except ValueError as exc:
+        console.print(f"[red]{exc}[/red]")
+        raise typer.Exit(code=1)
+    if df.empty:
+        console.print("[red]No panel data produced[/red]")
+        return
+    console.print(table_to_markdown(df))
+    if output:
+        table_to_csv(df, output)
+        console.print(f"\n[green]Table saved to {output}[/green]")
+
+
+@honors_app.command("geo-panel-all")
+def honors_geo_panel_all(
+    output_dir: Path | None = typer.Option(None, "--output-dir", help="Also write one panel CSV per dataset into this directory"),
+):
+    """Print the mechanotransduction panel table for every wired GEO dataset.
+
+    Series matrices and annotations come through the GEO cache
+    (downloaded from NCBI FTP on first use). GSE89408 is run through
+    its supplementary count matrix. GSE48780 is RA-only, so its table
+    has no comparison columns; TRPV4 is absent from GSE1919 (no GPL91
+    probe).
+    """
+    from mechanotransduction_workbench.honors.geo import (
+        COUNTS_DATASETS,
+        DATASETS,
+        fetch_counts_matrix,
+        fetch_platform_annotation,
+        fetch_series_matrix,
+        group_rules_for_accession,
+        panel_table,
+        panel_table_from_counts,
+        table_to_csv,
+        table_to_markdown,
+    )
+
+    for accession, info in DATASETS.items():
+        console.print(f"\n[bold]{accession}[/bold] ({info['platform']}, {info['tissue']})")
+        try:
+            matrix = fetch_series_matrix(accession)
+            annot = fetch_platform_annotation(info["platform"])
+            df = panel_table(matrix, annot, group_rules=group_rules_for_accession(accession))
+        except (RuntimeError, ValueError) as exc:
+            console.print(f"[red]{accession}: {exc}[/red]")
+            raise typer.Exit(code=1)
+        if df.empty:
+            console.print(f"[red]{accession}: no panel data produced[/red]")
+            raise typer.Exit(code=1)
+        console.print(table_to_markdown(df))
+        if output_dir:
+            table_to_csv(df, output_dir / f"{accession}_panel.csv")
+
+    for accession, info in COUNTS_DATASETS.items():
+        console.print(f"\n[bold]{accession}[/bold] ({info['platform']}, {info['type']}, {info['tissue']})")
+        try:
+            counts = fetch_counts_matrix(accession)
+            df = panel_table_from_counts(counts)
+        except (RuntimeError, ValueError) as exc:
+            console.print(f"[red]{accession}: {exc}[/red]")
+            raise typer.Exit(code=1)
+        if df.empty:
+            console.print(f"[red]{accession}: no panel data produced[/red]")
+            raise typer.Exit(code=1)
+        console.print(table_to_markdown(df))
+        if output_dir:
+            table_to_csv(df, output_dir / f"{accession}_panel.csv")
+
+    if output_dir:
+        console.print(f"\n[green]Panel CSVs saved to {output_dir}[/green]")
+
+
 @honors_app.command("pathway-string")
 def honors_pathway_string(
     genes: list[str] = typer.Argument(..., help="Gene symbols, e.g. IL1B IL6 TNF NFKB1"),

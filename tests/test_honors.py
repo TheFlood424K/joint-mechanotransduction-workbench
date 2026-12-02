@@ -12,15 +12,22 @@ from mechanotransduction_workbench.honors import pathways
 from mechanotransduction_workbench.honors.checklist import contract_checklist
 from mechanotransduction_workbench.honors.geo import (
     COUNTS_DATASETS,
+    COUNTS_GENE_ALIASES,
     DATASETS,
     GROUP_RULES_BY_ACCESSION,
     GSE48780_GROUP_RULES,
     GSE55457_GROUP_RULES,
     GSE77298_GROUP_RULES,
+    MECHANOTRANSDUCTION_GENES,
+    PANEL_GENES,
+    PANEL_PROBES,
     assign_groups,
+    counts_matrix_url,
     cytokine_table,
     cytokine_table_from_counts,
     group_rules_for_accession,
+    panel_table,
+    panel_table_from_counts,
     parse_series_matrix,
     platform_annot_url,
     probe_map,
@@ -310,6 +317,128 @@ def test_geo_gse77298_rules_on_fixture(matrix_path: Path, annot_path: Path):
     groups = assign_groups(metadata, GSE77298_GROUP_RULES)
     assert groups["GSM1"] == "Healthy"
     assert groups["GSM3"] == "RA"
+
+
+def test_panel_genes_composition():
+    # Cytokines first (matching the cytokine tables), then the eight
+    # mechanotransduction genes.
+    assert PANEL_GENES == ["IL1B", "IL6", "TNF"] + MECHANOTRANSDUCTION_GENES
+    assert MECHANOTRANSDUCTION_GENES == [
+        "PIEZO1",
+        "TRPV4",
+        "YAP1",
+        "WWTR1",
+        "PTGS2",
+        "NLRP3",
+        "CCL2",
+        "CXCL8",
+    ]
+
+
+def test_panel_probes_verified_record():
+    # PANEL_PROBES documents the annotation-derived mapping verified on
+    # 2026-12-02. Every panel gene is mapped on GPL96 and GPL570; on
+    # GPL91 every gene is mapped except TRPV4 (no probe on HG-U95Av2).
+    assert set(PANEL_PROBES) == {"GPL96", "GPL570", "GPL91"}
+    for platform in ("GPL96", "GPL570", "GPL91"):
+        assert set(PANEL_PROBES[platform]) == set(PANEL_GENES)
+    for platform in ("GPL96", "GPL570"):
+        assert all(PANEL_PROBES[platform][gene] for gene in PANEL_GENES)
+    assert PANEL_PROBES["GPL91"]["TRPV4"] == []
+    assert all(
+        PANEL_PROBES["GPL91"][gene] for gene in PANEL_GENES if gene != "TRPV4"
+    )
+    # Spot-check the exact verified probes.
+    assert PANEL_PROBES["GPL96"]["PIEZO1"] == ["202771_at"]
+    assert PANEL_PROBES["GPL570"]["PIEZO1"] == ["1566110_at", "1566111_at", "202771_at"]
+    assert PANEL_PROBES["GPL91"]["PIEZO1"] == ["37281_at"]
+    assert PANEL_PROBES["GPL96"]["IL1B"] == ["205067_at", "39402_at"]
+
+
+def test_panel_table_gene_level_only(matrix_path: Path, annot_path: Path):
+    df = panel_table(
+        matrix_path, annot_path, genes=["GENE1", "GENE2"], group_rules=GROUP_RULES
+    )
+    # Gene-level rows only - no probe rows.
+    assert set(df["level"]) == {"gene"}
+    rows = df.set_index("gene")
+    # Same hand-computed values as the cytokine table's gene rows.
+    assert rows.loc["GENE1", "mean_Healthy"] == pytest.approx(3.5)
+    assert rows.loc["GENE1", "mean_RA"] == pytest.approx(2.0)
+    assert rows.loc["GENE2", "log2fc_RA_vs_Healthy"] == pytest.approx(4.0)
+
+
+def test_panel_table_from_counts_uses_alias(tmp_path: Path):
+    # The count fixture files CXCL8 under its legacy symbol IL8, as the
+    # real GSE89408 matrix does; the panel row is labelled CXCL8.
+    counts_text = (
+        "gene\tnormal_tissue_1\tnormal_tissue_2\tOA_tissue_1\tRA_tissue_1\tRA_tissue_2\n"
+        "IL1B\t7\t15\t3\t31\t31\n"
+        "IL8\t1\t1\t7\t3\t3\n"
+        "PIEZO1\t0\t0\t1\t1\t1\n"
+    )
+    counts_path = tmp_path / "counts.txt"
+    counts_path.write_text(counts_text)
+    assert COUNTS_GENE_ALIASES == {"CXCL8": "IL8"}
+    df = panel_table_from_counts(counts_path, genes=["IL1B", "CXCL8", "PIEZO1"])
+    rows = df.set_index("gene")
+    assert set(rows.index) == {"IL1B", "CXCL8", "PIEZO1"}
+    # IL8 values: Healthy = log2(2) = 1; OA = log2(8) = 3; RA = log2(4) = 2
+    assert rows.loc["CXCL8", "mean_Healthy"] == pytest.approx(1.0)
+    assert rows.loc["CXCL8", "mean_OA"] == pytest.approx(3.0)
+    assert rows.loc["CXCL8", "mean_RA"] == pytest.approx(2.0)
+    assert rows.loc["PIEZO1", "mean_RA"] == pytest.approx(1.0)
+
+
+def test_counts_matrix_url_builder():
+    assert counts_matrix_url("GSE89408").endswith(
+        "series/GSE89nnn/GSE89408/suppl/GSE89408_GEO_count_matrix_rename.txt.gz"
+    )
+    with pytest.raises(ValueError, match="GSE55235"):
+        counts_matrix_url("GSE55235")
+
+
+# Known-good GSE55235 means (log2(x+1)) from the verified cytokine
+# runs. IL6 and TNF have a single GPL96 probe, so their gene-level rows
+# equal the known-good values; IL1B's known-good values are its
+# 205067_at probe row (the gene row averages 205067_at and 39402_at).
+GSE55235_KNOWN_GOOD_SINGLE_PROBE = {
+    "IL6": (8.74, 5.94, 7.01),
+    "TNF": (5.62, 4.51, 4.11),
+}
+GSE55235_IL1B_PROBE_205067 = (7.51, 6.45, 6.95)
+
+_WORKBENCH_DATA = Path.home() / "workspace" / "workbench-data"
+
+
+@pytest.mark.skipif(
+    not (_WORKBENCH_DATA / "GSE55235_series_matrix.txt.gz").exists(),
+    reason="real GEO data files not present (kept outside the repo)",
+)
+def test_geo_gse55235_panel_regression():
+    matrix = _WORKBENCH_DATA / "GSE55235_series_matrix.txt.gz"
+    annot = _WORKBENCH_DATA / "GPL96.annot.gz"
+    rules = group_rules_for_accession("GSE55235")
+
+    df = panel_table(matrix, annot, group_rules=rules)
+    rows = df.set_index("gene")
+    assert set(rows.index) == set(PANEL_GENES)
+    for gene, (healthy, oa, ra) in GSE55235_KNOWN_GOOD_SINGLE_PROBE.items():
+        assert round(rows.loc[gene, "mean_Healthy"], 2) == healthy
+        assert round(rows.loc[gene, "mean_OA"], 2) == oa
+        assert round(rows.loc[gene, "mean_RA"], 2) == ra
+
+    # The underlying cytokine table is unchanged: IL1B's 205067_at probe
+    # row still gives the known-good means, and the panel's IL1B gene
+    # row is exactly that table's gene row (the two-probe average).
+    cyto = cytokine_table(matrix, annot, genes=["IL1B"], group_rules=rules)
+    probe_row = cyto[cyto["probe"] == "205067_at"].iloc[0]
+    assert round(probe_row["mean_Healthy"], 2) == GSE55235_IL1B_PROBE_205067[0]
+    assert round(probe_row["mean_OA"], 2) == GSE55235_IL1B_PROBE_205067[1]
+    assert round(probe_row["mean_RA"], 2) == GSE55235_IL1B_PROBE_205067[2]
+    gene_row = cyto[cyto["level"] == "gene"].iloc[0]
+    for col in ("mean_Healthy", "mean_OA", "mean_RA"):
+        assert rows.loc["IL1B", col] == pytest.approx(gene_row[col])
 
 
 # ---------------------------------------------------------------------------
