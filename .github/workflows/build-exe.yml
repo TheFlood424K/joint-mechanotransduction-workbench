@@ -1,0 +1,66 @@
+name: Build Windows executable
+
+# Builds mechano.exe (the workbench CLI) with PyInstaller on a Windows
+# runner and uploads it as a workflow artifact. On version tags the exe
+# is also attached to the GitHub release.
+#
+# The main-branch paths trigger is a packaging self-check: it fires only
+# when the packaging files themselves change. Path filters are not
+# evaluated for tag pushes, so v* releases always build.
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+    branches:
+      - main
+    paths:
+      - ".github/workflows/build-exe.yml"
+      - "mechano_launcher.py"
+
+permissions:
+  contents: write
+
+jobs:
+  build-exe:
+    name: Build mechano.exe
+    runs-on: windows-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the project and PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          pip install . pyinstaller
+
+      - name: Build the executable
+        run: >
+          pyinstaller --onefile --name mechano
+          --add-data "mechanotransduction_workbench/honors/seed_data.json;mechanotransduction_workbench/honors"
+          mechano_launcher.py
+
+      - name: Smoke test the executable
+        shell: pwsh
+        run: |
+          ./dist/mechano.exe --help
+          ./dist/mechano.exe honors sources-seed
+          ./dist/mechano.exe honors sources-stats
+
+      - name: Upload the executable as a workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mechano-windows
+          path: dist/mechano.exe
+
+      - name: Attach the executable to the release (version tags only)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/mechano.exe
