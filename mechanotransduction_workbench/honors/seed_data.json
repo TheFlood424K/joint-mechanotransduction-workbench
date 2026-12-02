@@ -4834,6 +4834,491 @@
       },
       "peer_reviewed_basis": "PubMed-indexed journal article (PMID 43101765); Drug design, development and therapy is a peer-reviewed journal.",
       "verification_route": "pubmed + EBSCO/MEDLINE Complete"
+    },
+    {
+      "authors": [
+        "Jing-Chi Lin",
+        "Chun-Yen Lin",
+        "Chien-sheng Wu",
+        "Frank Lien",
+        "Ko-ming Lin",
+        "Ting-Hui Chang",
+        "Kuan-Yu Lin",
+        "Hui Ching Yang"
+      ],
+      "year": 2023,
+      "title": "Weather Variability and Rheumatoid Arthritis: Uncovering Associations with Atmospheric Pressure and Temperature Changes",
+      "venue": "Research Square (preprint)",
+      "doi": "10.21203/rs.3.rs-3471928/v1",
+      "pmid": null,
+      "url": "https://doi.org/10.21203/rs.3.rs-3471928/v1",
+      "peer_reviewed": false,
+      "source_type": "other",
+      "peer_reviewed_basis": "Preprint posted on Research Square (Nov 15, 2023); not peer-reviewed; no peer-reviewed version located.",
+      "verification_route": "Research Square record (DOI resolves with matching title/authors/date; author list cross-checked against the Crossref/OUCI record)",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "flag",
+            "note": "Research Square preprint; not peer-reviewed and not a journal of record."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary analysis of the authors' own TRACER registry cohort (n=567) with DAS28-ESR outcomes."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Academic hospital authors; no industry funding or competing interest indicated on the record."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Rheumatology group at Chang Gung Memorial Hospital / Far Eastern Memorial Hospital."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard registry analysis; reports associations without advocacy."
+          }
+        },
+        "overall": "flagged"
+      }
+    },
+    {
+      "authors": [
+        "T Simakou",
+        "M Doohan",
+        "C Huesa",
+        "K Woolcock",
+        "D Somma",
+        "W H Nyasulu",
+        "S Prakash",
+        "K Boyle",
+        "L Yang",
+        "B D Zhang",
+        "D Campobasso",
+        "C Di Mario",
+        "A Farthing",
+        "J Frew",
+        "L A Coletto",
+        "O Hardy",
+        "L Dunning",
+        "M R Gigante",
+        "L Petricca",
+        "V A Pacucci",
+        "S Arkison",
+        "Y Yamamura",
+        "I De Martino",
+        "M A D'Agostino",
+        "T D Otto",
+        "J Cole",
+        "R J Carmody",
+        "C S Goodyear",
+        "L MacDonald",
+        "N Basu",
+        "S Alivernini",
+        "M Kurowska-Stolarska"
+      ],
+      "year": 2026,
+      "title": "PIEZO1 mechano-transduction drives inflammation-permissive phenotypes of synovial tissue macrophages",
+      "venue": "Research Square (preprint)",
+      "doi": "10.21203/rs.3.rs-9495217/v1",
+      "pmid": null,
+      "url": "https://doi.org/10.21203/rs.3.rs-9495217/v1",
+      "peer_reviewed": false,
+      "source_type": "other",
+      "peer_reviewed_basis": "Preprint posted on Research Square (Apr 28, 2026); not peer-reviewed. A bioRxiv twin version, 'Synovial lining–expressed mechanosensor PIEZO1 drives inflammation-permissive macrophage phenotypes and joint inflammation' (posted Jan 13, 2026; Europe PMC PPR1227159), is the same work — seeded once, under the Research Square record.",
+      "verification_route": "Research Square record (DOI resolves with matching title/authors/date); bioRxiv twin confirmed via Europe PMC record PPR1227159",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "flag",
+            "note": "Preprint (Research Square, with a bioRxiv twin); not peer-reviewed."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary human RA synovial tissue and mouse data from the authors' own laboratories."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Academic groups (Glasgow and collaborators); no competing interest indicated on the record."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Established synovial macrophage / RA research group (Kurowska-Stolarska, Alivernini)."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard mechanistic report; no advocacy."
+          }
+        },
+        "overall": "flagged"
+      }
+    },
+    {
+      "authors": [
+        "Diyi Gan",
+        "Feng Y Lee",
+        "Guanghong Xiao"
+      ],
+      "year": 2026,
+      "title": "Piezo1 Regulates Synovial Inflammation and Offers a Therapeutic Target in Arthritis",
+      "venue": "Orthopaedic Research Society Annual Meeting 2026 (conference paper No. 991)",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.ors.org/wp-content/uploads/AM26/991.pdf",
+      "peer_reviewed": false,
+      "source_type": "other",
+      "peer_reviewed_basis": "Conference meeting paper (ORS 2026 Annual Meeting, Paper No. 991); conference abstracts are not peer-reviewed journal articles.",
+      "verification_route": "Publisher PDF on ors.org (resolves with matching title/authors/meeting)",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "flag",
+            "note": "Conference abstract/meeting paper; not peer-reviewed."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Authors' own mouse arthritis experiments."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Abstract disclosures list the first author as none; no industry funding declared on the abstract."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Orthopaedic research groups at Yale and Southern University of Science and Technology."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard scientific abstract; no advocacy."
+          }
+        },
+        "overall": "flagged"
+      }
+    },
+    {
+      "authors": [
+        "E Farrell",
+        "A Kahn",
+        "H Stabile",
+        "M Whitaker",
+        "L Lammlin",
+        "S Howser",
+        "I Smith",
+        "A Knights",
+        "C Capobianco",
+        "B Huynh",
+        "D Nguyen",
+        "H Tran",
+        "S Gonzales-Nolde",
+        "K Hankenson",
+        "T Maerz"
+      ],
+      "year": 2025,
+      "title": "PIEZO1 promotes synovial fibrosis and inflammation",
+      "venue": "Orthopaedic Research Society Annual Meeting 2025 (conference paper No. 7)",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.ors.org/wp-content/uploads/AM25/7.pdf",
+      "peer_reviewed": false,
+      "source_type": "other",
+      "peer_reviewed_basis": "Conference meeting paper (ORS 2025 Annual Meeting, Paper No. 7); not peer-reviewed.",
+      "verification_route": "Publisher PDF on ors.org (resolves; footer confirms 'ORS 2025 Annual Meeting Paper No. 7')",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "flag",
+            "note": "Conference abstract/meeting paper; not peer-reviewed."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Authors' own human synovial data mining, cell and mouse experiments."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Abstract states the authors have nothing to disclose."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "University of Michigan orthopaedic surgery / biomedical engineering group (Maerz)."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard scientific abstract; no advocacy."
+          }
+        },
+        "overall": "flagged"
+      }
+    },
+    {
+      "authors": [
+        "E C Farrell",
+        "A Kahn",
+        "S Y Kim",
+        "H Stabile",
+        "A A Giannone",
+        "D Nguyen",
+        "E Knight",
+        "M Whitaker",
+        "A Knights",
+        "L Han",
+        "R Mauck",
+        "C R Scanzello",
+        "K Hankenson",
+        "T Maerz"
+      ],
+      "year": 2024,
+      "title": "Piezo1 Overaction Induces a Myofibroblast Phenotype in Synovial Fibroblasts via YAP",
+      "venue": "Orthopaedic Research Society Annual Meeting 2024 (conference paper No. 615)",
+      "doi": null,
+      "pmid": null,
+      "url": "https://www.ors.org/wp-content/uploads/AM24/615.pdf",
+      "peer_reviewed": false,
+      "source_type": "other",
+      "peer_reviewed_basis": "Conference meeting paper (ORS 2024 Annual Meeting, Paper No. 615); not peer-reviewed.",
+      "verification_route": "Publisher PDF on ors.org (resolves with matching title/authors/meeting)",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "flag",
+            "note": "Conference abstract/meeting paper; not peer-reviewed."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Authors' own synovial fibroblast experiments."
+          },
+          "vested_interest": {
+            "status": "flag",
+            "note": "Abstract disclosures list senior author R. Mauck with industry relationships (JOR Spine; Mechanotherapeutics; 4Web Medical)."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Michigan / Penn orthopaedic mechanobiology groups."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard scientific abstract; no advocacy."
+          }
+        },
+        "overall": "flagged"
+      }
+    },
+    {
+      "authors": [
+        "E C Farrell",
+        "A Mohan",
+        "A Kahn",
+        "E Knight",
+        "H Stabile",
+        "M Whitaker",
+        "S Y Kim",
+        "L Lammlin",
+        "M D Newton",
+        "G Esteve",
+        "R R Singh",
+        "S C Howser",
+        "S Z Lin",
+        "H X Tran",
+        "D M Nguyen",
+        "K Bevc",
+        "S Gonzalez-Nolde",
+        "L Han",
+        "R L Mauck",
+        "C R Scanzello",
+        "K D Hankenson",
+        "A J Knights",
+        "T Maerz"
+      ],
+      "year": 2026,
+      "title": "PIEZO1 mediates mechanosensing and myofibroblastic activation of synovial fibroblasts in post-traumatic osteoarthritis",
+      "venue": "bioRxiv (preprint)",
+      "doi": "10.64898/2026.10.13.758946",
+      "pmid": "42999134",
+      "url": "https://doi.org/10.64898/2026.10.13.758946",
+      "peer_reviewed": false,
+      "source_type": "other",
+      "peer_reviewed_basis": "bioRxiv preprint (posted Oct 15, 2026); PubMed record PMID 42999134 is explicitly typed 'Preprint' — indexed is not peer-reviewed.",
+      "verification_route": "PubMed record 42999134 (typed 'Preprint'; matching title, full author list, DOI, date) + bioRxiv record",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "flag",
+            "note": "bioRxiv preprint; PubMed-indexed as a preprint only, not peer-reviewed."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary human/murine synovium multi-omics and in vitro phenotyping from the authors' laboratories; NIH/VA funded (grant list on the PubMed record)."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No competing interest recorded on the preprint record; note the group's companion ORS 2024 abstract discloses senior-author (Mauck) industry relationships."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Michigan / Penn / ETH Zürich mechanobiology groups."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard mechanistic report; no advocacy."
+          }
+        },
+        "overall": "flagged"
+      }
+    },
+    {
+      "authors": [
+        "E R Bernstein",
+        "G Kotsaris",
+        "A A Silverman",
+        "T Bahlibi",
+        "B Croen",
+        "R Flaugh",
+        "C Scanzello",
+        "L Miller",
+        "J D Boerckel",
+        "N A Dyment",
+        "R L Mauck"
+      ],
+      "year": 2026,
+      "title": "Mechano-activated synovial cells instigate OA-like disease progression in the absence of joint injury",
+      "venue": "bioRxiv (preprint)",
+      "doi": "10.64898/2026.10.06.756770",
+      "pmid": null,
+      "url": "https://doi.org/10.64898/2026.10.06.756770",
+      "peer_reviewed": false,
+      "source_type": "other",
+      "peer_reviewed_basis": "bioRxiv preprint; not peer-reviewed.",
+      "verification_route": "bioRxiv record (DOI resolves with matching title/authors) + Europe PMC record PPR1342251",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "flag",
+            "note": "bioRxiv preprint; not peer-reviewed."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Authors' own mouse genetic experiments."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Preprint record declares no competing interest."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Penn mechanobiology group (Mauck, Boerckel, Dyment)."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard mechanistic report; no advocacy."
+          }
+        },
+        "overall": "flagged"
+      }
+    },
+    {
+      "authors": [
+        "M Umeda",
+        "Y Endo",
+        "T Michitsuji",
+        "A Nishino",
+        "S Kawashiri",
+        "S Morimoto",
+        "M Tuboi",
+        "N Matsuoka",
+        "K Fujikawa",
+        "A Mizokami",
+        "Y Arinobu",
+        "T Tsuru",
+        "H Takaoka",
+        "T Yoshitama",
+        "T Asano",
+        "J Ishizaki",
+        "A Kawakami"
+      ],
+      "year": 2023,
+      "title": "Meteorological Conditions Contribute to the Joint Ultrasound Findings in Patients with Rheumatoid Arthritis: Kyushu Multicenter Rheumatoid Arthritis Ultrasound Prospective Observational Cohort Study",
+      "venue": "ACR Convergence 2023 (meeting abstract No. 0407)",
+      "doi": null,
+      "pmid": null,
+      "url": "https://acr23.eventscribe.net/fsPopup.asp?PresentationID=1324450&mode=presInfo",
+      "peer_reviewed": false,
+      "source_type": "other",
+      "peer_reviewed_basis": "Conference meeting abstract (ACR Convergence 2023, No. 0407); meeting abstracts are not peer-reviewed journal articles; no journal version located.",
+      "verification_route": "ACR Convergence 2023 programme (events​cribe, PresentationID 1324450) + ACR abstracts archive (abstract No. 0407; matching title, authors, cohort n=308)",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "flag",
+            "note": "Conference meeting abstract; not peer-reviewed."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Authors' own multicentre prospective ultrasound cohort (n=308) linked to national meteorological records."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Author disclosures on the abstract begin with 'None' for the named authors; academic cohort study."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Kyushu multicentre rheumatology ultrasound consortium (Kawakami group, Nagasaki)."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Reports null pressure result alongside positive wind/temperature findings; no advocacy."
+          }
+        },
+        "overall": "flagged"
+      }
+    },
+    {
+      "authors": [
+        "E Dalix",
+        "M Maalouf",
+        "R Caire",
+        "G Courbon",
+        "V Dumas",
+        "S Peyroche",
+        "M T Linossier",
+        "M Thomas",
+        "C A Arthaud",
+        "A Vanden-Bossche",
+        "H Marotte"
+      ],
+      "year": 2023,
+      "title": "Prevention of Arthritis Development by Mechanical Unloading Through Inhibition of CCL2 and YAP-mediated Inflammation in the Rat Adjuvant-induced Arthritis Model",
+      "venue": "ACR Convergence 2023 (meeting abstract No. 1713)",
+      "doi": null,
+      "pmid": null,
+      "url": "https://acrabstracts.org/abstract/prevention-of-arthritis-development-by-mechanical-unloading-through-inhibition-of-ccl2-and-yap-mediated-inflammation-in-the-rat-adjuvant-induced-arthritis-model/",
+      "peer_reviewed": false,
+      "source_type": "other",
+      "peer_reviewed_basis": "Conference meeting abstract (ACR Convergence 2023, No. 1713); not peer-reviewed; no journal version located.",
+      "verification_route": "ACR abstracts archive (acrabstracts.org, abstract No. 1713; matching title, authors, full text; disclosures all 'None')",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "flag",
+            "note": "Conference meeting abstract; not peer-reviewed."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Authors' own RA FLS organoid and rat experiments, reported with methods detail unusual for an abstract."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "All author disclosures on the abstract are 'None'."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "INSERM / Université Jean Monnet Saint-Étienne rheumatology-mechanobiology group (Marotte)."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Reports a YAP-null result against the authors' own hypothesis framing; no advocacy."
+          }
+        },
+        "overall": "flagged"
+      }
     }
   ],
   "gap_assessment": {
@@ -4848,13 +5333,13 @@
   "raven_pass": {
     "date": "2026-12-02",
     "framework": "RAVEN (Reputation, Ability to observe, Vested interest, Expertise, Neutrality); a source is flagged when any criterion clearly fails, and flagged sources stay in the library with the reason recorded.",
-    "basis": "PubMed metadata fetched 2026-12-02 (publication types, grant agencies, author affiliations) for the PubMed-indexed sources; EBSCO/MEDLINE Complete records from Alex's authenticated WCU session (2026-12-02) cross-checked the three addendum PMIDs and surfaced two further sources; publisher page plus independent citation-index record for the one non-PubMed source (Qu 2021), which is absent from MEDLINE Complete.",
+    "basis": "PubMed metadata fetched 2026-12-02 (publication types, grant agencies, author affiliations) for the PubMed-indexed sources; EBSCO/MEDLINE Complete records from Alex's authenticated WCU session (2026-12-02) cross-checked the three addendum PMIDs and surfaced two further sources; publisher page plus independent citation-index record for the one non-PubMed source (Qu 2021), which is absent from MEDLINE Complete. A Dec 2, 2026 mining pass over preprint servers (Research Square, bioRxiv) and conference programmes (ORS Annual Meetings 2024-2026, ACR Convergence 2023) added a 9-item non-peer-reviewed tier, each item verified at its DOI or stable programme page and RAVEN-assessed the same way; all 9 are flagged on reputation, as expected for preprints and meeting abstracts, and stay in the library with the reason recorded.",
     "summary": {
-      "total": 103,
+      "total": 112,
       "raven_pass": 88,
-      "raven_flagged": 15,
+      "raven_flagged": 24,
       "peer_reviewed": 103,
-      "peer_reviewed_pct": 100.0
+      "peer_reviewed_pct": 91.96
     }
   }
 }

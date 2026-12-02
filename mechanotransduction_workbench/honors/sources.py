@@ -13,6 +13,13 @@ assessments were generated on 2026-12-02 from PubMed metadata
 (publication types, grant agencies, author affiliations) for the
 PubMed-indexed sources, and from the publisher's page plus an
 independent citation-index record for the one non-PubMed source.
+
+The library also holds a small non-peer-reviewed tier (preprints and
+conference meeting abstracts, mined 2026-12-02), each verified at its
+DOI or stable programme page, carrying ``peer_reviewed=False`` with the
+basis recorded, and RAVEN-flagged on reputation. ``stats()`` reports
+that tier's size and share alongside the contract's >= 70%
+peer-reviewed requirement, which the tier does not endanger.
 """
 
 from __future__ import annotations
@@ -116,11 +123,16 @@ class SourceStore:
 
         Includes the RAVEN roll-up: how many sources carry an
         assessment, how many pass cleanly, and one entry per flagged
-        source naming the failing criteria and their notes.
+        source naming the failing criteria and their notes. Also
+        reports the non-peer-reviewed tier (preprints and conference
+        abstracts): its count and its share of the library, next to
+        the overall peer-reviewed percentage.
         """
         total = len(self.sources)
         peer = sum(1 for s in self.sources if s.peer_reviewed)
         pct = round(100.0 * peer / total, 1) if total else 0.0
+        non_peer = total - peer
+        non_peer_pct = round(100.0 * non_peer / total, 1) if total else 0.0
         assessed = [s for s in self.sources if s.raven is not None]
         flagged = []
         for source in assessed:
@@ -137,6 +149,8 @@ class SourceStore:
             "total": total,
             "peer_reviewed": peer,
             "peer_reviewed_pct": pct,
+            "non_peer_reviewed": non_peer,
+            "non_peer_reviewed_pct": non_peer_pct,
             "meets_30": total >= 30,
             "meets_peer_reviewed": total > 0 and pct >= 70.0,
             "raven_assessed": len(assessed),
@@ -156,11 +170,14 @@ def load_seed_sources(store: SourceStore, seed_path: Path | str = SEED_PATH) -> 
 
     The seed holds the verified honors library: the research packet's
     sources (Nov 29, 2026), the literature addendum's sources (Dec 2,
-    2026), and the Dec 2 widening pass (the addendum's three excluded
+    2026), the Dec 2 widening pass (the addendum's three excluded
     PMIDs re-verified on PubMed, six further sources whose PubMed
     records the addendum search did not retrieve, and one source
     verified via its publisher's page plus a citation index because it
-    is not PubMed-indexed). Every entry carries its PubMed metadata
+    is not PubMed-indexed), and the Dec 2 non-peer-reviewed tier
+    (preprints and conference meeting abstracts, each verified at its
+    DOI or stable programme page and seeded with
+    ``peer_reviewed=False``). Every entry carries its PubMed metadata
     where available, a RAVEN assessment, and the basis for its
     peer-reviewed status. Returns the number of sources loaded.
     Existing sources with the same PMID (or, for PMID-less entries, the

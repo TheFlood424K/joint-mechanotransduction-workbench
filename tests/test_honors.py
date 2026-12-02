@@ -471,11 +471,14 @@ def test_sources_seed_loads_full_library(tmp_path: Path):
     # PubMed records the addendum search did not retrieve, and Qu 2021
     # verified via its publisher because it is not PubMed-indexed)
     # = 101 sources; the EBSCO fold-in then added 2 more (Kurauchi 2024,
-    # Wang 2026) for 103.
-    assert loaded == 103
-    assert len(store.sources) == 103
+    # Wang 2026) for 103; the Dec 2 non-peer-reviewed mining pass then
+    # added a 9-item tier of preprints and conference abstracts for 112.
+    assert loaded == 112
+    assert len(store.sources) == 112
     pmids = {s.pmid for s in store.sources if s.pmid}
-    assert len(pmids) == 102  # Qu 2021 has no PMID
+    # Qu 2021 has no PMID; the Farrell 2026 bioRxiv preprint does (its
+    # PubMed record is typed "Preprint"), so 103 PMIDs over 112 sources.
+    assert len(pmids) == 103
     # Spot-check one source from each collection and each addendum angle
     assert "31667359" in pmids  # Dixon 2019 (packet, epidemiology)
     assert "9462173" in pmids  # Jawed/Gaffney 1997 (packet, Section 4)
@@ -493,11 +496,12 @@ def test_sources_seed_loads_full_library(tmp_path: Path):
     assert "43100796" in pmids  # Zhang 2026 (single-cell mechanotransduction)
     assert "39608847" in pmids  # Kurauchi 2024 (EBSCO-surfaced, low-pressure pain model)
     assert "43101765" in pmids  # Wang 2026 (EBSCO-surfaced, mechanobiology review)
+    assert "42999134" in pmids  # Farrell 2026 (bioRxiv preprint, PubMed-typed "Preprint")
     qu = [s for s in store.sources if s.doi == "10.12307/2021.114"]
     assert len(qu) == 1 and qu[0].pmid is None
     assert qu[0].verification_route.startswith("publisher")
     stats = store.stats()
-    assert stats["total"] == 103
+    assert stats["total"] == 112
     assert stats["meets_30"] is True
     assert stats["meets_peer_reviewed"] is True
     # Idempotent
@@ -521,11 +525,11 @@ def test_sources_seed_raven_assessments(tmp_path: Path):
         assert source.peer_reviewed_basis
         assert source.verification_route
     stats = store.stats()
-    assert stats["raven_assessed"] == 103
+    assert stats["raven_assessed"] == 112
     assert stats["raven_pass"] == 88
-    assert stats["raven_flagged"] == 15
-    assert stats["raven_pass"] + stats["raven_flagged"] == 103
-    assert stats["peer_reviewed_pct"] == 100.0
+    assert stats["raven_flagged"] == 24
+    assert stats["raven_pass"] + stats["raven_flagged"] == 112
+    assert stats["peer_reviewed_pct"] == 92.0
     flagged = {entry["pmid"]: entry for entry in stats["raven_flagged_sources"]}
     # A narrative review is secondary synthesis: flagged on ability to
     # observe, honestly, and kept in the library.
@@ -558,15 +562,52 @@ def test_sources_seed_refreshes_assessments_on_existing_entries(tmp_path: Path):
         )
     )
     loaded = load_seed_sources(store)
-    assert loaded == 102  # the other 102 seed sources are new
-    assert len(store.sources) == 103
+    assert loaded == 111  # the other 111 seed sources are new
+    assert len(store.sources) == 112
     refreshed = next(s for s in store.sources if s.pmid == "10384145")
     assert refreshed.raven is not None
     assert refreshed.raven.overall == "pass"
     assert refreshed.peer_reviewed_basis
     # And a further seed run changes nothing.
     assert load_seed_sources(store) == 0
-    assert store.stats()["raven_assessed"] == 103
+    assert store.stats()["raven_assessed"] == 112
+
+
+def test_sources_seed_nonpeer_tier(tmp_path: Path):
+    store = SourceStore(tmp_path / "sources.json")
+    load_seed_sources(store)
+    # The Dec 2, 2026 mining pass added a non-peer-reviewed tier:
+    # preprints (Research Square, bioRxiv) and conference meeting
+    # abstracts (ORS, ACR Convergence), each verified at its DOI or
+    # stable programme page and seeded as peer_reviewed=False with the
+    # basis naming its status.
+    nonpeer = [s for s in store.sources if not s.peer_reviewed]
+    assert len(nonpeer) == 9
+    for source in nonpeer:
+        basis = source.peer_reviewed_basis.lower()
+        assert "preprint" in basis or "conference" in basis
+        assert source.verification_route
+        # Every tier item is RAVEN-flagged, on reputation at minimum:
+        # a preprint server or meeting programme is not a journal of
+        # record, and the flag is recorded rather than hidden.
+        assert source.raven is not None
+        assert source.raven.overall == "flagged"
+        assert "reputation" in source.raven.flags()
+    stats = store.stats()
+    assert stats["non_peer_reviewed"] == 9
+    assert stats["non_peer_reviewed_pct"] == 8.0
+    # The tier leaves the contract's >= 70% peer-reviewed rule intact.
+    assert stats["peer_reviewed"] == 103
+    assert stats["peer_reviewed_pct"] == 92.0
+    assert stats["meets_peer_reviewed"] is True
+    # The Farrell ORS 2024 abstract additionally discloses senior-author
+    # industry relationships: flagged on vested interest as well.
+    ors24 = next(s for s in nonpeer if s.url and "AM24/615" in s.url)
+    assert "vested_interest" in ors24.raven.flags()
+    # Dalix 2023 is the tier's nearest touch on the gap: RA FLS
+    # organoids under a real pressure stimulus with an IL6 readout.
+    dalix = next(s for s in nonpeer if s.authors and s.authors[0] == "E Dalix")
+    assert dalix.year == 2023 and "1713" in dalix.venue
 
 
 # ---------------------------------------------------------------------------

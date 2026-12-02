@@ -966,6 +966,8 @@ def honors_sources_stats(
     table.add_row("Total sources", str(stats["total"]))
     table.add_row("Peer-reviewed", str(stats["peer_reviewed"]))
     table.add_row("Peer-reviewed %", f"{stats['peer_reviewed_pct']:.1f}%")
+    table.add_row("Non-peer-reviewed (preprints / abstracts)", str(stats["non_peer_reviewed"]))
+    table.add_row("Non-peer-reviewed %", f"{stats['non_peer_reviewed_pct']:.1f}%")
     table.add_row("Meets >= 30 sources", "Yes" if stats["meets_30"] else "No")
     table.add_row("Meets >= 70% peer-reviewed", "Yes" if stats["meets_peer_reviewed"] else "No")
     table.add_row("RAVEN assessed", str(stats["raven_assessed"]))
