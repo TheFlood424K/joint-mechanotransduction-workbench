@@ -5319,6 +5319,155 @@
         },
         "overall": "flagged"
       }
+    },
+    {
+      "authors": [
+        "Yuya Kondo",
+        "Saori Abe",
+        "Hirofumi Toko",
+        "Tomoya Hirota",
+        "Hiroyuki Takahashi",
+        "Masaru Shimizu",
+        "Hisashi Noma",
+        "Hiroto Tsuboi",
+        "Isao Matsumoto",
+        "Toshiro Inaba",
+        "Takayuki Sumida"
+      ],
+      "year": 2023,
+      "title": "Effect of climatic environment on immunological features of rheumatoid arthritis.",
+      "venue": "Scientific reports",
+      "doi": "10.1038/s41598-022-27153-3",
+      "pmid": "36693893",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Scientific reports, a peer-reviewed journal indexed in PubMed (PMID 36693893)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Multicenter Study): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Scientific reports publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 36693893); Scientific reports is a peer-reviewed journal.",
+      "verification_route": "pubmed"
+    },
+    {
+      "authors": [
+        "Alireza Savadipour",
+        "Robert J Nims",
+        "Neda Rashidi",
+        "Jaquelin M Garcia-Castorena",
+        "Ruhang Tang",
+        "Gabrielle K Marushack",
+        "Sara J Oswald",
+        "Wolfgang B Liedtke",
+        "Farshid Guilak"
+      ],
+      "year": 2023,
+      "title": "Membrane stretch as the mechanism of activation of PIEZO1 ion channels in chondrocytes.",
+      "venue": "Proceedings of the National Academy of Sciences of the United States of America",
+      "doi": "10.1073/pnas.2221958120",
+      "pmid": "37459546",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Proceedings of the National Academy of Sciences of the United States of America, a peer-reviewed journal indexed in PubMed (PMID 37459546)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, Non-U.S. Gov't, Research Support, N.I.H., Extramural): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is public or charitable (NIAMS NIH HHS; NIA NIH HHS); no author affiliation is a commercial company."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Proceedings of the National Academy of Sciences of the United States of America publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 37459546); Proceedings of the National Academy of Sciences of the United States of America is a peer-reviewed journal.",
+      "verification_route": "pubmed"
+    },
+    {
+      "authors": [
+        "Paipai Guo",
+        "Ji Jiang",
+        "Rui Chu",
+        "Feng He",
+        "Mingli Ge",
+        "Ruhong Fang",
+        "Qiuyun Guan",
+        "Huijuan Cheng",
+        "Chunru Jiang",
+        "Tiantian Su",
+        "Zhenduo Zhu",
+        "Hao Liu",
+        "Wei Wei",
+        "Shihao Zhang",
+        "Qingtong Wang"
+      ],
+      "year": 2024,
+      "title": "GRK2 mediated degradation of SAV1 initiates hyperplasia of fibroblast-like synoviocytes in rheumatoid arthritis.",
+      "venue": "Acta pharmaceutica Sinica. B",
+      "doi": "10.1016/j.apsb.2023.12.007",
+      "pmid": "38486990",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Acta pharmaceutica Sinica. B, a peer-reviewed journal indexed in PubMed (PMID 38486990)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Acta pharmaceutica Sinica. B publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 38486990); Acta pharmaceutica Sinica. B is a peer-reviewed journal.",
+      "verification_route": "pubmed"
     }
   ],
   "gap_assessment": {
@@ -5333,13 +5482,13 @@
   "raven_pass": {
     "date": "2026-12-02",
     "framework": "RAVEN (Reputation, Ability to observe, Vested interest, Expertise, Neutrality); a source is flagged when any criterion clearly fails, and flagged sources stay in the library with the reason recorded.",
-    "basis": "PubMed metadata fetched 2026-12-02 (publication types, grant agencies, author affiliations) for the PubMed-indexed sources; EBSCO/MEDLINE Complete records from Alex's authenticated WCU session (2026-12-02) cross-checked the three addendum PMIDs and surfaced two further sources; publisher page plus independent citation-index record for the one non-PubMed source (Qu 2021), which is absent from MEDLINE Complete. A Dec 2, 2026 mining pass over preprint servers (Research Square, bioRxiv) and conference programmes (ORS Annual Meetings 2024-2026, ACR Convergence 2023) added a 9-item non-peer-reviewed tier, each item verified at its DOI or stable programme page and RAVEN-assessed the same way; all 9 are flagged on reputation, as expected for preprints and meeting abstracts, and stay in the library with the reason recorded.",
+    "basis": "PubMed metadata fetched 2026-12-02 (publication types, grant agencies, author affiliations) for the PubMed-indexed sources; EBSCO/MEDLINE Complete records from Alex's authenticated WCU session (2026-12-02) cross-checked the three addendum PMIDs and surfaced two further sources; publisher page plus independent citation-index record for the one non-PubMed source (Qu 2021), which is absent from MEDLINE Complete. A Dec 2, 2026 mining pass over preprint servers (Research Square, bioRxiv) and conference programmes (ORS Annual Meetings 2024-2026, ACR Convergence 2023) added a 9-item non-peer-reviewed tier, each item verified at its DOI or stable programme page and RAVEN-assessed the same way; all 9 are flagged on reputation, as expected for preprints and meeting abstracts, and stay in the library with the reason recorded. A Dec 2, 2026 forward-citation chase over the project's key works then added three further peer-reviewed sources (Kondo 2023; Savadipour 2023; Guo 2024), each verified on PubMed and RAVEN-assessed the same way; three further chase finds (Nims 2024; Yan 2026; Zhang 2026) were already in the library and were not duplicated.",
     "summary": {
-      "total": 112,
-      "raven_pass": 88,
+      "total": 115,
+      "raven_pass": 91,
       "raven_flagged": 24,
-      "peer_reviewed": 103,
-      "peer_reviewed_pct": 91.96
+      "peer_reviewed": 106,
+      "peer_reviewed_pct": 92.17
     }
   }
 }

@@ -601,13 +601,15 @@ def test_sources_seed_loads_full_library(tmp_path: Path):
     # verified via its publisher because it is not PubMed-indexed)
     # = 101 sources; the EBSCO fold-in then added 2 more (Kurauchi 2024,
     # Wang 2026) for 103; the Dec 2 non-peer-reviewed mining pass then
-    # added a 9-item tier of preprints and conference abstracts for 112.
-    assert loaded == 112
-    assert len(store.sources) == 112
+    # added a 9-item tier of preprints and conference abstracts for 112;
+    # a Dec 2 forward-citation chase then added 3 more peer-reviewed
+    # sources (Kondo 2023, Savadipour 2023, Guo 2024) for 115.
+    assert loaded == 115
+    assert len(store.sources) == 115
     pmids = {s.pmid for s in store.sources if s.pmid}
     # Qu 2021 has no PMID; the Farrell 2026 bioRxiv preprint does (its
-    # PubMed record is typed "Preprint"), so 103 PMIDs over 112 sources.
-    assert len(pmids) == 103
+    # PubMed record is typed "Preprint"), so 106 PMIDs over 115 sources.
+    assert len(pmids) == 106
     # Spot-check one source from each collection and each addendum angle
     assert "31667359" in pmids  # Dixon 2019 (packet, epidemiology)
     assert "9462173" in pmids  # Jawed/Gaffney 1997 (packet, Section 4)
@@ -626,11 +628,15 @@ def test_sources_seed_loads_full_library(tmp_path: Path):
     assert "39608847" in pmids  # Kurauchi 2024 (EBSCO-surfaced, low-pressure pain model)
     assert "43101765" in pmids  # Wang 2026 (EBSCO-surfaced, mechanobiology review)
     assert "42999134" in pmids  # Farrell 2026 (bioRxiv preprint, PubMed-typed "Preprint")
+    # Forward-citation chase (Dec 2): three new peer-reviewed sources
+    assert "36693893" in pmids  # Kondo 2023 (altitude/pressure, immune features)
+    assert "37459546" in pmids  # Savadipour 2023 (PIEZO1 membrane-stretch threshold)
+    assert "38486990" in pmids  # Guo 2024 (GRK2/SAV1/YAP in RA FLS)
     qu = [s for s in store.sources if s.doi == "10.12307/2021.114"]
     assert len(qu) == 1 and qu[0].pmid is None
     assert qu[0].verification_route.startswith("publisher")
     stats = store.stats()
-    assert stats["total"] == 112
+    assert stats["total"] == 115
     assert stats["meets_30"] is True
     assert stats["meets_peer_reviewed"] is True
     # Idempotent
@@ -654,11 +660,11 @@ def test_sources_seed_raven_assessments(tmp_path: Path):
         assert source.peer_reviewed_basis
         assert source.verification_route
     stats = store.stats()
-    assert stats["raven_assessed"] == 112
-    assert stats["raven_pass"] == 88
+    assert stats["raven_assessed"] == 115
+    assert stats["raven_pass"] == 91
     assert stats["raven_flagged"] == 24
-    assert stats["raven_pass"] + stats["raven_flagged"] == 112
-    assert stats["peer_reviewed_pct"] == 92.0
+    assert stats["raven_pass"] + stats["raven_flagged"] == 115
+    assert stats["peer_reviewed_pct"] == 92.2
     flagged = {entry["pmid"]: entry for entry in stats["raven_flagged_sources"]}
     # A narrative review is secondary synthesis: flagged on ability to
     # observe, honestly, and kept in the library.
@@ -691,15 +697,15 @@ def test_sources_seed_refreshes_assessments_on_existing_entries(tmp_path: Path):
         )
     )
     loaded = load_seed_sources(store)
-    assert loaded == 111  # the other 111 seed sources are new
-    assert len(store.sources) == 112
+    assert loaded == 114  # the other 114 seed sources are new
+    assert len(store.sources) == 115
     refreshed = next(s for s in store.sources if s.pmid == "10384145")
     assert refreshed.raven is not None
     assert refreshed.raven.overall == "pass"
     assert refreshed.peer_reviewed_basis
     # And a further seed run changes nothing.
     assert load_seed_sources(store) == 0
-    assert store.stats()["raven_assessed"] == 112
+    assert store.stats()["raven_assessed"] == 115
 
 
 def test_sources_seed_nonpeer_tier(tmp_path: Path):
@@ -724,10 +730,10 @@ def test_sources_seed_nonpeer_tier(tmp_path: Path):
         assert "reputation" in source.raven.flags()
     stats = store.stats()
     assert stats["non_peer_reviewed"] == 9
-    assert stats["non_peer_reviewed_pct"] == 8.0
+    assert stats["non_peer_reviewed_pct"] == 7.8
     # The tier leaves the contract's >= 70% peer-reviewed rule intact.
-    assert stats["peer_reviewed"] == 103
-    assert stats["peer_reviewed_pct"] == 92.0
+    assert stats["peer_reviewed"] == 106
+    assert stats["peer_reviewed_pct"] == 92.2
     assert stats["meets_peer_reviewed"] is True
     # The Farrell ORS 2024 abstract additionally discloses senior-author
     # industry relationships: flagged on vested interest as well.

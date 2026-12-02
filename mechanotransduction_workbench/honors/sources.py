@@ -174,10 +174,14 @@ def load_seed_sources(store: SourceStore, seed_path: Path | str = SEED_PATH) -> 
     PMIDs re-verified on PubMed, six further sources whose PubMed
     records the addendum search did not retrieve, and one source
     verified via its publisher's page plus a citation index because it
-    is not PubMed-indexed), and the Dec 2 non-peer-reviewed tier
+    is not PubMed-indexed), the Dec 2 non-peer-reviewed tier
     (preprints and conference meeting abstracts, each verified at its
     DOI or stable programme page and seeded with
-    ``peer_reviewed=False``). Every entry carries its PubMed metadata
+    ``peer_reviewed=False``), and three further peer-reviewed sources
+    from a Dec 2 forward-citation chase over the project's key works
+    (Kondo 2023; Savadipour 2023; Guo 2024 — three other chase finds,
+    Nims 2024, Yan 2026, and Zhang 2026, were already in the library).
+    Every entry carries its PubMed metadata
     where available, a RAVEN assessment, and the basis for its
     peer-reviewed status. Returns the number of sources loaded.
     Existing sources with the same PMID (or, for PMID-less entries, the
