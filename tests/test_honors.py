@@ -470,11 +470,12 @@ def test_sources_seed_loads_full_library(tmp_path: Path):
     # addendum's 3 excluded PMIDs re-verified on PubMed, 7 further
     # PubMed records the addendum search did not retrieve, and Qu 2021
     # verified via its publisher because it is not PubMed-indexed)
-    # = 101 sources.
-    assert loaded == 101
-    assert len(store.sources) == 101
+    # = 101 sources; the EBSCO fold-in then added 2 more (Kurauchi 2024,
+    # Wang 2026) for 103.
+    assert loaded == 103
+    assert len(store.sources) == 103
     pmids = {s.pmid for s in store.sources if s.pmid}
-    assert len(pmids) == 100  # Qu 2021 has no PMID
+    assert len(pmids) == 102  # Qu 2021 has no PMID
     # Spot-check one source from each collection and each addendum angle
     assert "31667359" in pmids  # Dixon 2019 (packet, epidemiology)
     assert "9462173" in pmids  # Jawed/Gaffney 1997 (packet, Section 4)
@@ -490,11 +491,13 @@ def test_sources_seed_loads_full_library(tmp_path: Path):
     assert "34655606" in pmids  # Wang 2022 (meteorology, RA admissions)
     assert "19997826" in pmids  # Kunitomo 2009 (hydrostatic pressure)
     assert "43100796" in pmids  # Zhang 2026 (single-cell mechanotransduction)
+    assert "39608847" in pmids  # Kurauchi 2024 (EBSCO-surfaced, low-pressure pain model)
+    assert "43101765" in pmids  # Wang 2026 (EBSCO-surfaced, mechanobiology review)
     qu = [s for s in store.sources if s.doi == "10.12307/2021.114"]
     assert len(qu) == 1 and qu[0].pmid is None
     assert qu[0].verification_route.startswith("publisher")
     stats = store.stats()
-    assert stats["total"] == 101
+    assert stats["total"] == 103
     assert stats["meets_30"] is True
     assert stats["meets_peer_reviewed"] is True
     # Idempotent
@@ -518,8 +521,10 @@ def test_sources_seed_raven_assessments(tmp_path: Path):
         assert source.peer_reviewed_basis
         assert source.verification_route
     stats = store.stats()
-    assert stats["raven_assessed"] == 101
-    assert stats["raven_pass"] + stats["raven_flagged"] == 101
+    assert stats["raven_assessed"] == 103
+    assert stats["raven_pass"] == 88
+    assert stats["raven_flagged"] == 15
+    assert stats["raven_pass"] + stats["raven_flagged"] == 103
     assert stats["peer_reviewed_pct"] == 100.0
     flagged = {entry["pmid"]: entry for entry in stats["raven_flagged_sources"]}
     # A narrative review is secondary synthesis: flagged on ability to
@@ -527,6 +532,11 @@ def test_sources_seed_raven_assessments(tmp_path: Path):
     assert "ability_to_observe" in flagged["22150039"]["flags"]
     # A commercial-company author affiliation is a vested-interest flag.
     assert "vested_interest" in flagged["40107355"]["flags"]
+    # Kurauchi 2024: a Kobayashi Pharmaceutical co-author on a paper
+    # evaluating a Kampo drug product - vested interest, kept and flagged.
+    assert "vested_interest" in flagged["39608847"]["flags"]
+    # Wang 2026 is a narrative review: ability-to-observe flag.
+    assert "ability_to_observe" in flagged["43101765"]["flags"]
     # The one non-PubMed source is flagged on reputation (journal not
     # internationally indexed) and identified by DOI instead of PMID.
     qu_entry = next(e for e in stats["raven_flagged_sources"] if e["doi"] == "10.12307/2021.114")
@@ -548,15 +558,15 @@ def test_sources_seed_refreshes_assessments_on_existing_entries(tmp_path: Path):
         )
     )
     loaded = load_seed_sources(store)
-    assert loaded == 100  # the other 100 seed sources are new
-    assert len(store.sources) == 101
+    assert loaded == 102  # the other 102 seed sources are new
+    assert len(store.sources) == 103
     refreshed = next(s for s in store.sources if s.pmid == "10384145")
     assert refreshed.raven is not None
     assert refreshed.raven.overall == "pass"
     assert refreshed.peer_reviewed_basis
     # And a further seed run changes nothing.
     assert load_seed_sources(store) == 0
-    assert store.stats()["raven_assessed"] == 101
+    assert store.stats()["raven_assessed"] == 103
 
 
 # ---------------------------------------------------------------------------

@@ -4283,7 +4283,7 @@
         "overall": "pass"
       },
       "peer_reviewed_basis": "PubMed-indexed journal article (PMID 30808624); Annals of the rheumatic diseases is a peer-reviewed journal.",
-      "verification_route": "pubmed"
+      "verification_route": "pubmed + EBSCO/MEDLINE Complete"
     },
     {
       "authors": [
@@ -4328,7 +4328,7 @@
         "overall": "pass"
       },
       "peer_reviewed_basis": "PubMed-indexed journal article (PMID 35173631); Frontiers in physiology is a peer-reviewed journal.",
-      "verification_route": "pubmed"
+      "verification_route": "pubmed + EBSCO/MEDLINE Complete"
     },
     {
       "authors": [
@@ -4371,7 +4371,7 @@
         "overall": "pass"
       },
       "peer_reviewed_basis": "PubMed-indexed journal article (PMID 41052077); PloS one is a peer-reviewed journal.",
-      "verification_route": "pubmed"
+      "verification_route": "pubmed + EBSCO/MEDLINE Complete"
     },
     {
       "authors": [
@@ -4714,7 +4714,7 @@
       "peer_reviewed": true,
       "source_type": "journal article",
       "peer_reviewed_basis": "Peer-reviewed journal article (2021;25(26):4156-4161) in the Chinese Journal of Tissue Engineering Research, a peer-reviewed Chinese journal that is not indexed in PubMed; verified via the publisher's page plus an independent citation-index record, with the DOI resolving.",
-      "verification_route": "publisher + citation index (not PubMed)",
+      "verification_route": "publisher/DOI + citation index (non-indexed journal; absent from MEDLINE Complete)",
       "raven": {
         "criteria": {
           "reputation": {
@@ -4740,6 +4740,100 @@
         },
         "overall": "flagged"
       }
+    },
+    {
+      "authors": [
+        "Y Kurauchi",
+        "K Inoue",
+        "T Kawakami",
+        "M Ueda",
+        "T Yamaguchi",
+        "J Akaki",
+        "M Komorisono",
+        "H Katsuki"
+      ],
+      "year": 2024,
+      "title": "Analgesic effect of Keishinieppiittokajutsubu on low barometric pressure-induced pain response in arthritic model rats.",
+      "venue": "Journal of pharmacological sciences",
+      "doi": "10.1016/j.jphs.2024.10.002",
+      "pmid": "39608847",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Journal of pharmacological sciences, a peer-reviewed journal indexed in PubMed (PMID 39608847)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "flag",
+            "note": "At least one author affiliation is a commercial company (Kobayashi Pharmaceutical Co., Ltd., Ibaraki, Osaka, Japan. Electronic address: ma.ueda@kobayashi.co.jp.), a potential vested interest in the findings."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Journal of pharmacological sciences publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 39608847); Journal of pharmacological sciences is a peer-reviewed journal.",
+      "verification_route": "pubmed + EBSCO/MEDLINE Complete"
+    },
+    {
+      "authors": [
+        "P Wang",
+        "Y Zhang",
+        "J Yang",
+        "F Jin",
+        "X Su",
+        "D Lu",
+        "Y Wang",
+        "F Nian",
+        "W Li",
+        "H Wang"
+      ],
+      "year": 2026,
+      "title": "Mechanobiology Informed Target Qualification for Rheumatoid Arthritis Drug Discovery.",
+      "venue": "Drug design, development and therapy",
+      "doi": "10.2147/DDDT.S658417",
+      "pmid": "43101765",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Drug design, development and therapy, a peer-reviewed journal indexed in PubMed (PMID 43101765)."
+          },
+          "ability_to_observe": {
+            "status": "flag",
+            "note": "Secondary synthesis (Review): the authors review or pool other groups' primary data rather than reporting observations of their own."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No funding and no commercial-company author affiliation is recorded on PubMed for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Drug design, development and therapy publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 43101765); Drug design, development and therapy is a peer-reviewed journal.",
+      "verification_route": "pubmed + EBSCO/MEDLINE Complete"
     }
   ],
   "gap_assessment": {
@@ -4754,12 +4848,12 @@
   "raven_pass": {
     "date": "2026-12-02",
     "framework": "RAVEN (Reputation, Ability to observe, Vested interest, Expertise, Neutrality); a source is flagged when any criterion clearly fails, and flagged sources stay in the library with the reason recorded.",
-    "basis": "PubMed metadata fetched 2026-12-02 (publication types, grant agencies, author affiliations) for the 100 PubMed-indexed sources; publisher page plus independent citation-index record for the one non-PubMed source (Qu 2021).",
+    "basis": "PubMed metadata fetched 2026-12-02 (publication types, grant agencies, author affiliations) for the PubMed-indexed sources; EBSCO/MEDLINE Complete records from Alex's authenticated WCU session (2026-12-02) cross-checked the three addendum PMIDs and surfaced two further sources; publisher page plus independent citation-index record for the one non-PubMed source (Qu 2021), which is absent from MEDLINE Complete.",
     "summary": {
-      "total": 101,
+      "total": 103,
       "raven_pass": 88,
-      "raven_flagged": 13,
-      "peer_reviewed": 101,
+      "raven_flagged": 15,
+      "peer_reviewed": 103,
       "peer_reviewed_pct": 100.0
     }
   }
