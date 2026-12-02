@@ -44,6 +44,7 @@ jobs:
         run: >
           pyinstaller --onefile --name mechano
           --add-data "mechanotransduction_workbench/honors/seed_data.json;mechanotransduction_workbench/honors"
+          --add-data "mechanotransduction_workbench/interface/static;mechanotransduction_workbench/interface/static"
           mechano_launcher.py
 
       - name: Smoke test the executable
