@@ -16,6 +16,7 @@ from loguru import logger
 from pydantic import BaseModel, Field
 
 DEFAULT_SOURCES_PATH = Path("data/honors/sources.json")
+SEED_PATH = Path(__file__).with_name("seed_data.json")
 
 SourceType = Literal[
     "journal article", "methods paper", "dataset", "guideline", "other"
@@ -74,6 +75,36 @@ class SourceStore:
         """All sources as APA references, sorted by first author surname."""
         ordered = sorted(self.sources, key=_surname_key)
         return "\n\n".join(apa_reference(s) for s in ordered)
+
+
+def load_seed_sources(store: SourceStore, seed_path: Path | str = SEED_PATH) -> int:
+    """Load the seed bibliography (seed_data.json) into a store.
+
+    The seed holds the verified honors library: the research packet's
+    sources (Nov 29, 2026) followed by the literature addendum's sources
+    (Dec 2, 2026), each with its PubMed metadata. Returns the number of
+    sources loaded. Existing sources with the same PMID (or, for
+    PMID-less entries, the same title and year) are skipped so seeding
+    is idempotent.
+    """
+    data = json.loads(Path(seed_path).read_text())
+    existing_pmids = {s.pmid for s in store.sources if s.pmid}
+    existing_titles = {(s.title, s.year) for s in store.sources if not s.pmid}
+    loaded = 0
+    for item in data.get("sources", []):
+        source = Source(**item)
+        if source.pmid:
+            if source.pmid in existing_pmids:
+                continue
+            existing_pmids.add(source.pmid)
+        elif (source.title, source.year) in existing_titles:
+            continue
+        store.add(source)
+        loaded += 1
+    if loaded:
+        store.save()
+    logger.info("Seeded {} sources into {}", loaded, store.path)
+    return loaded
 
 
 def _surname_key(source: Source) -> str:

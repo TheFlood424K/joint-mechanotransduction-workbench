@@ -1,1 +1,1806 @@
-{"searches":[{"database":"PubMed","date_run":"2026-11-30","hits":1797,"label":"String 1 (broad): barometric pressure / weather AND joint pain / arthritis AND inflammation","query":"((\"Atmospheric Pressure\"[Mesh] OR \"barometric pressure\"[tiab] OR \"atmospheric pressure\"[tiab] OR \"air pressure\"[tiab] OR Weather[Mesh] OR weather[tiab]) AND (\"Arthralgia\"[Mesh] OR \"joint pain\"[tiab] OR \"Arthritis\"[Mesh] OR arthritis[tiab] OR \"Osteoarthritis\"[Mesh] OR osteoarthritis[tiab] OR \"Arthritis, Rheumatoid\"[Mesh] OR \"rheumatoid arthritis\"[tiab] OR \"Pain\"[Mesh] OR pain[tiab]) AND (\"Inflammation\"[Mesh] OR inflammation[tiab] OR inflammatory[tiab] OR synovitis[tiab]))"},{"database":"PubMed","date_run":"2026-11-30","hits":86,"label":"String 1 (narrow): barometric pressure AND joint disease headings","query":"((\"Atmospheric Pressure\"[Mesh] OR \"barometric pressure\"[tiab] OR \"atmospheric pressure\"[tiab]) AND (\"Arthralgia\"[Mesh] OR \"Osteoarthritis\"[Mesh] OR \"Arthritis, Rheumatoid\"[Mesh] OR arthritis[tiab] OR \"joint pain\"[tiab]))"},{"database":"PubMed","date_run":"2026-11-30","hits":274,"label":"String 2: mechanotransduction AND synovial fibroblasts AND inflammatory signalling","query":"((\"Mechanotransduction, Cellular\"[Mesh] OR mechanotransduction[tiab] OR mechanosensing[tiab] OR \"mechanical stress\"[tiab] OR \"Piezo1\"[tiab] OR \"Piezo2\"[tiab] OR \"TRPV4\"[tiab]) AND (\"Fibroblasts\"[Mesh] OR \"synovial fibroblast*\"[tiab] OR \"fibroblast-like synoviocyte*\"[tiab] OR \"Synovial Membrane\"[Mesh] OR synovium[tiab]) AND (\"Inflammation\"[Mesh] OR inflammation[tiab] OR \"NF-kappa B\"[Mesh] OR \"NF-kappa B\"[tiab] OR \"Interleukin-6\"[Mesh] OR IL-6[tiab] OR \"Interleukin-1beta\"[tiab] OR IL1B[tiab] OR \"Tumor Necrosis Factor-alpha\"[Mesh] OR TNF[tiab] OR cytokine*[tiab]))"},{"database":"Scopus","date_run":"2026-11-30","hits":null,"label":"Scopus string (drafted, not yet run)","query":"TITLE-ABS-KEY(\"barometric pressure\" OR \"atmospheric pressure\" OR \"air pressure\" OR weather) AND TITLE-ABS-KEY(\"joint pain\" OR arthralgia OR arthritis OR osteoarthritis OR \"rheumatoid arthritis\") AND TITLE-ABS-KEY(inflammation OR inflammatory OR synovitis OR pain)"}]}
+{
+  "searches": [
+    {
+      "database": "PubMed",
+      "date_run": "2026-11-30",
+      "hits": 1797,
+      "label": "String 1 (broad): barometric pressure / weather AND joint pain / arthritis AND inflammation",
+      "query": "((\"Atmospheric Pressure\"[Mesh] OR \"barometric pressure\"[tiab] OR \"atmospheric pressure\"[tiab] OR \"air pressure\"[tiab] OR Weather[Mesh] OR weather[tiab]) AND (\"Arthralgia\"[Mesh] OR \"joint pain\"[tiab] OR \"Arthritis\"[Mesh] OR arthritis[tiab] OR \"Osteoarthritis\"[Mesh] OR osteoarthritis[tiab] OR \"Arthritis, Rheumatoid\"[Mesh] OR \"rheumatoid arthritis\"[tiab] OR \"Pain\"[Mesh] OR pain[tiab]) AND (\"Inflammation\"[Mesh] OR inflammation[tiab] OR inflammatory[tiab] OR synovitis[tiab]))"
+    },
+    {
+      "database": "PubMed",
+      "date_run": "2026-11-30",
+      "hits": 86,
+      "label": "String 1 (narrow): barometric pressure AND joint disease headings",
+      "query": "((\"Atmospheric Pressure\"[Mesh] OR \"barometric pressure\"[tiab] OR \"atmospheric pressure\"[tiab]) AND (\"Arthralgia\"[Mesh] OR \"Osteoarthritis\"[Mesh] OR \"Arthritis, Rheumatoid\"[Mesh] OR arthritis[tiab] OR \"joint pain\"[tiab]))"
+    },
+    {
+      "database": "PubMed",
+      "date_run": "2026-11-30",
+      "hits": 274,
+      "label": "String 2: mechanotransduction AND synovial fibroblasts AND inflammatory signalling",
+      "query": "((\"Mechanotransduction, Cellular\"[Mesh] OR mechanotransduction[tiab] OR mechanosensing[tiab] OR \"mechanical stress\"[tiab] OR \"Piezo1\"[tiab] OR \"Piezo2\"[tiab] OR \"TRPV4\"[tiab]) AND (\"Fibroblasts\"[Mesh] OR \"synovial fibroblast*\"[tiab] OR \"fibroblast-like synoviocyte*\"[tiab] OR \"Synovial Membrane\"[Mesh] OR synovium[tiab]) AND (\"Inflammation\"[Mesh] OR inflammation[tiab] OR \"NF-kappa B\"[Mesh] OR \"NF-kappa B\"[tiab] OR \"Interleukin-6\"[Mesh] OR IL-6[tiab] OR \"Interleukin-1beta\"[tiab] OR IL1B[tiab] OR \"Tumor Necrosis Factor-alpha\"[Mesh] OR TNF[tiab] OR cytokine*[tiab]))"
+    },
+    {
+      "database": "Scopus",
+      "date_run": "2026-11-30",
+      "hits": null,
+      "label": "Scopus string (drafted, not yet run)",
+      "query": "TITLE-ABS-KEY(\"barometric pressure\" OR \"atmospheric pressure\" OR \"air pressure\" OR weather) AND TITLE-ABS-KEY(\"joint pain\" OR arthralgia OR arthritis OR osteoarthritis OR \"rheumatoid arthritis\") AND TITLE-ABS-KEY(inflammation OR inflammatory OR synovitis OR pain)"
+    }
+  ],
+  "sources": [
+    {
+      "authors": [
+        "K R Aupperle",
+        "B L Bennett",
+        "D L Boyle",
+        "P P Tak",
+        "A M Manning",
+        "G S Firestein"
+      ],
+      "year": 1999,
+      "title": "NF-kappa B regulation by I kappa B kinase in primary fibroblast-like synoviocytes.",
+      "venue": "Journal of immunology (Baltimore, Md. : 1950)",
+      "pmid": "10384145",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "M Suzuki",
+        "T Tetsuka",
+        "S Yoshida",
+        "N Watanabe",
+        "M Kobayashi",
+        "N Matsui",
+        "T Okamoto"
+      ],
+      "year": 2000,
+      "title": "The role of p38 mitogen-activated protein kinase in IL-6 and IL-8 production from the TNF-alpha- or IL-1beta-stimulated rheumatoid synovial fibroblasts.",
+      "venue": "FEBS letters",
+      "doi": "10.1016/s0014-5793(99)01717-2",
+      "pmid": "10620700",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "C Georganas",
+        "H Liu",
+        "H Perlman",
+        "A Hoffmann",
+        "B Thimmapaya",
+        "R M Pope"
+      ],
+      "year": 2000,
+      "title": "Regulation of IL-6 and IL-8 expression in rheumatoid arthritis synovial fibroblasts: the dominant role for NF-kappa B but not C/EBP beta or c-Jun.",
+      "venue": "Journal of immunology (Baltimore, Md. : 1950)",
+      "doi": "10.4049/jimmunol.165.12.7199",
+      "pmid": "11120852",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "P P Tak",
+        "G S Firestein"
+      ],
+      "year": 2001,
+      "title": "NF-kappaB: a key role in inflammatory diseases.",
+      "venue": "The Journal of clinical investigation",
+      "doi": "10.1172/JCI11830",
+      "pmid": "11134171",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "S S Makarov"
+      ],
+      "year": 2001,
+      "title": "NF-kappa B in rheumatoid arthritis: a pivotal regulator of inflammation, hyperplasia, and tissue destruction.",
+      "venue": "Arthritis research",
+      "doi": "10.1126/science.289.5484.1550",
+      "pmid": "11438035",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Xiangli Li",
+        "Sergei S Makarov"
+      ],
+      "year": 2006,
+      "title": "An essential role of NF-kappaB in the \"tumor-like\" phenotype of arthritic synoviocytes.",
+      "venue": "Proceedings of the National Academy of Sciences of the United States of America",
+      "doi": "10.1073/pnas.0607939103",
+      "pmid": "17088540",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Tim McAlindon",
+        "Margaret Formica",
+        "Christopher H Schmid",
+        "Jeremiah Fletcher"
+      ],
+      "year": 2007,
+      "title": "Changes in barometric pressure and ambient temperature influence osteoarthritis pain.",
+      "venue": "The American journal of medicine",
+      "doi": "10.1016/j.amjmed.2006.07.036",
+      "pmid": "17466654",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Yuka Itoh",
+        "Noriyuki Hatano",
+        "Hidetoshi Hayashi",
+        "Kikuo Onozaki",
+        "Keiji Miyazawa",
+        "Katsuhiko Muraki"
+      ],
+      "year": 2009,
+      "title": "An environmental sensor, TRPV4 is a novel regulator of intracellular Ca2+ in human synoviocytes.",
+      "venue": "American journal of physiology. Cell physiology",
+      "doi": "10.1152/ajpcell.00204.2009",
+      "pmid": "19759329",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Geir Smedslund",
+        "K\u00e5re Birger Hagen"
+      ],
+      "year": 2011,
+      "title": "Does rain really cause pain? A systematic review of the associations between weather factors and severity of pain in people with rheumatoid arthritis.",
+      "venue": "European journal of pain (London, England)",
+      "doi": "10.1016/j.ejpain.2010.05.003",
+      "pmid": "20570193",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Bertrand Coste",
+        "Jayanti Mathur",
+        "Manuela Schmidt",
+        "Taryn J Earley",
+        "Sanjeev Ranade",
+        "Matt J Petrus",
+        "Adrienne E Dubin",
+        "Ardem Patapoutian"
+      ],
+      "year": 2010,
+      "title": "Piezo1 and Piezo2 are essential components of distinct mechanically activated cation channels.",
+      "venue": "Science (New York, N.Y.)",
+      "doi": "10.1126/science.1193270",
+      "pmid": "20813920",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Iain B McInnes",
+        "Georg Schett"
+      ],
+      "year": 2011,
+      "title": "The pathogenesis of rheumatoid arthritis.",
+      "venue": "The New England journal of medicine",
+      "doi": "10.1056/NEJMra1004965",
+      "pmid": "22150039",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Tanya Barrett",
+        "Stephen E Wilhite",
+        "Pierre Ledoux",
+        "Carlos Evangelista",
+        "Irene F Kim",
+        "Maxim Tomashevsky",
+        "Kimberly A Marshall",
+        "Katherine H Phillippy",
+        "Patti M Sherman",
+        "Michelle Holko",
+        "Andrey Yefanov",
+        "Hyeseung Lee",
+        "Naigong Zhang",
+        "Cynthia L Robertson",
+        "Nadezhda Serova",
+        "Sean Davis",
+        "Alexandra Soboleva"
+      ],
+      "year": 2013,
+      "title": "NCBI GEO: archive for functional genomics data sets--update.",
+      "venue": "Nucleic acids research",
+      "doi": "10.1093/nar/gks1193",
+      "pmid": "23193258",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Edward Y Chen",
+        "Christopher M Tan",
+        "Yan Kou",
+        "Qiaonan Duan",
+        "Zichen Wang",
+        "Gabriela Vaz Meirelles",
+        "Neil R Clark",
+        "Avi Ma'ayan"
+      ],
+      "year": 2013,
+      "title": "Enrichr: interactive and collaborative HTML5 gene list enrichment analysis tool.",
+      "venue": "BMC bioinformatics",
+      "doi": "10.1186/1471-2105-14-128",
+      "pmid": "23586463",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Christopher J O'Conor",
+        "Holly A Leddy",
+        "Halei C Benefield",
+        "Wolfgang B Liedtke",
+        "Farshid Guilak"
+      ],
+      "year": 2014,
+      "title": "TRPV4-mediated mechanotransduction regulates the metabolic response of chondrocytes to dynamic loading.",
+      "venue": "Proceedings of the National Academy of Sciences of the United States of America",
+      "doi": "10.1073/pnas.1319569111",
+      "pmid": "24474754",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Erik J Timmermans",
+        "Suzan van der Pas",
+        "Laura A Schaap",
+        "Mercedes S\u00e1nchez-Mart\u00ednez",
+        "Sabina Zambon",
+        "Richard Peter",
+        "Nancy L Pedersen",
+        "Elaine M Dennison",
+        "Michael Denkinger",
+        "Maria Victoria Castell",
+        "Paola Siviero",
+        "Florian Herbolsheimer",
+        "Mark H Edwards",
+        "Angel Otero",
+        "Dorly J H Deeg"
+      ],
+      "year": 2014,
+      "title": "Self-perceived weather sensitivity and joint pain in older people with osteoarthritis in six European countries: results from the European Project on OSteoArthritis (EPOSA).",
+      "venue": "BMC musculoskeletal disorders",
+      "doi": "10.1186/1471-2474-15-66",
+      "pmid": "24597710",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Whasil Lee",
+        "Holly A Leddy",
+        "Yong Chen",
+        "Suk Hee Lee",
+        "Nicole A Zelenski",
+        "Amy L McNulty",
+        "Jason Wu",
+        "Kellie N Beicker",
+        "Jeffrey Coles",
+        "Stefan Zauscher",
+        "J\u00f6rg Grandl",
+        "Frederick Sachs",
+        "Farshid Guilak",
+        "Wolfgang B Liedtke"
+      ],
+      "year": 2014,
+      "title": "Synergy between Piezo1 and Piezo2 channels confers high-strain mechanosensitivity to articular cartilage.",
+      "venue": "Proceedings of the National Academy of Sciences of the United States of America",
+      "doi": "10.1073/pnas.1414298111",
+      "pmid": "25385580",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Erik J Timmermans",
+        "Laura A Schaap",
+        "Florian Herbolsheimer",
+        "Elaine M Dennison",
+        "Stefania Maggi",
+        "Nancy L Pedersen",
+        "Maria Victoria Castell",
+        "Michael D Denkinger",
+        "Mark H Edwards",
+        "Federica Limongi",
+        "Mercedes S\u00e1nchez-Mart\u00ednez",
+        "Paola Siviero",
+        "Rocio Queipo",
+        "Richard Peter",
+        "Suzan van der Pas",
+        "Dorly J H Deeg",
+        "EPOSA Research Group"
+      ],
+      "year": 2015,
+      "title": "The Influence of Weather Conditions on Joint Pain in Older People with Osteoarthritis: Results from the European Project on OSteoArthritis.",
+      "venue": "The Journal of rheumatology",
+      "doi": "10.3899/jrheum.141594",
+      "pmid": "26329341",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Amanda H Lewis",
+        "J\u00f6rg Grandl"
+      ],
+      "year": 2015,
+      "title": "Mechanical sensitivity of Piezo1 ion channels can be tuned by cellular membrane tension.",
+      "venue": "eLife",
+      "doi": "10.7554/eLife.12088",
+      "pmid": "26646186",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Charles D Cox",
+        "Chilman Bae",
+        "Lynn Ziegler",
+        "Silas Hartley",
+        "Vesna Nikolova-Krstevski",
+        "Paul R Rohde",
+        "Chai-Ann Ng",
+        "Frederick Sachs",
+        "Philip A Gottlieb",
+        "Boris Martinac"
+      ],
+      "year": 2016,
+      "title": "Removal of the mechanoprotective influence of the cytoskeleton reveals PIEZO1 is gated by bilayer tension.",
+      "venue": "Nature communications",
+      "doi": "10.1038/ncomms10366",
+      "pmid": "26785635",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Maxim V Kuleshov",
+        "Matthew R Jones",
+        "Andrew D Rouillard",
+        "Nicolas F Fernandez",
+        "Qiaonan Duan",
+        "Zichen Wang",
+        "Simon Koplev",
+        "Sherry L Jenkins",
+        "Kathleen M Jagodnik",
+        "Alexander Lachmann",
+        "Michael G McDermott",
+        "Caroline D Monteiro",
+        "Gregory W Gundersen",
+        "Avi Ma'ayan"
+      ],
+      "year": 2016,
+      "title": "Enrichr: a comprehensive gene set enrichment analysis web server 2016 update.",
+      "venue": "Nucleic acids research",
+      "doi": "10.1093/nar/gkw377",
+      "pmid": "27141961",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Josef S Smolen",
+        "Daniel Aletaha",
+        "Iain B McInnes"
+      ],
+      "year": 2016,
+      "title": "Rheumatoid arthritis.",
+      "venue": "Lancet (London, England)",
+      "doi": "10.1016/S0140-6736(16)30173-8",
+      "pmid": "27156434",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Christopher J O'Conor",
+        "Sendhilnathan Ramalingam",
+        "Nicole A Zelenski",
+        "Halei C Benefield",
+        "Isaura Rigo",
+        "Dianne Little",
+        "Chia-Lung Wu",
+        "Di Chen",
+        "Wolfgang Liedtke",
+        "Amy L McNulty",
+        "Farshid Guilak"
+      ],
+      "year": 2016,
+      "title": "Cartilage-Specific Knockout of the Mechanosensory Ion Channel TRPV4 Decreases Age-Related Osteoarthritis.",
+      "venue": "Scientific reports",
+      "doi": "10.1038/srep29053",
+      "pmid": "27388701",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Elina Nummenmaa",
+        "Mari H\u00e4m\u00e4l\u00e4inen",
+        "Lauri J Moilanen",
+        "Erja-Leena Paukkeri",
+        "Riina M Nieminen",
+        "Teemu Moilanen",
+        "Katriina Vuolteenaho",
+        "Eeva Moilanen"
+      ],
+      "year": 2016,
+      "title": "Transient receptor potential ankyrin 1 (TRPA1) is functionally expressed in primary human osteoarthritic chondrocytes.",
+      "venue": "Arthritis research & therapy",
+      "doi": "10.1186/s13075-016-1080-4",
+      "pmid": "27515912",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Ruhma Syeda",
+        "Maria N Florendo",
+        "Charles D Cox",
+        "Jennifer M Kefauver",
+        "Jose S Santos",
+        "Boris Martinac",
+        "Ardem Patapoutian"
+      ],
+      "year": 2016,
+      "title": "Piezo1 Channels Are Inherently Mechanosensitive.",
+      "venue": "Cell reports",
+      "doi": "10.1016/j.celrep.2016.10.033",
+      "pmid": "27829145",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Gary S Firestein",
+        "Iain B McInnes"
+      ],
+      "year": 2017,
+      "title": "Immunopathogenesis of Rheumatoid Arthritis.",
+      "venue": "Immunity",
+      "doi": "10.1016/j.immuni.2017.02.006",
+      "pmid": "28228278",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Anupam B Jena",
+        "Andrew R Olenski",
+        "David Molitor",
+        "Nolan Miller"
+      ],
+      "year": 2017,
+      "title": "Association between rainfall and diagnoses of joint or back pain: retrospective claims analysis.",
+      "venue": "BMJ (Clinical research ed.)",
+      "doi": "10.1136/bmj.j5326",
+      "pmid": "29237605",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Josef S Smolen",
+        "Daniel Aletaha",
+        "Anne Barton",
+        "Gerd R Burmester",
+        "Paul Emery",
+        "Gary S Firestein",
+        "Arthur Kavanaugh",
+        "Iain B McInnes",
+        "Daniel H Solomon",
+        "Vibeke Strand",
+        "Kazuhiko Yamamoto"
+      ],
+      "year": 2018,
+      "title": "Rheumatoid arthritis.",
+      "venue": "Nature reviews. Disease primers",
+      "doi": "10.1038/nrdp.2018.1",
+      "pmid": "29417936",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Daniel Aletaha",
+        "Josef S Smolen"
+      ],
+      "year": 2018,
+      "title": "Diagnosis and Management of Rheumatoid Arthritis: A Review.",
+      "venue": "JAMA",
+      "doi": "10.1001/jama.2018.13103",
+      "pmid": "30285183",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "William G Dixon",
+        "Anna L Beukenhorst",
+        "Belay B Yimer",
+        "Louise Cook",
+        "Antonio Gasparrini",
+        "Tal El-Hay",
+        "Bruce Hellman",
+        "Ben James",
+        "Ana M Vicedo-Cabrera",
+        "Malcolm Maclure",
+        "Ricardo Silva",
+        "John Ainsworth",
+        "Huai Leng Pisaniello",
+        "Thomas House",
+        "Mark Lunt",
+        "Carolyn Gamble",
+        "Caroline Sanders",
+        "David M Schultz",
+        "Jamie C Sergeant",
+        "John McBeth"
+      ],
+      "year": 2019,
+      "title": "How the weather affects the pain of citizen scientists using a smartphone app.",
+      "venue": "NPJ digital medicine",
+      "doi": "10.1038/s41746-019-0180-3",
+      "pmid": "31667359",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Gyrid Nygaard",
+        "Gary S Firestein"
+      ],
+      "year": 2020,
+      "title": "Restoring synovial homeostasis in rheumatoid arthritis by targeting fibroblast-like synoviocytes.",
+      "venue": "Nature reviews. Rheumatology",
+      "doi": "10.1038/s41584-020-0413-5",
+      "pmid": "32393826",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "S Fu",
+        "H Meng",
+        "S Inamdar",
+        "B Das",
+        "H Gupta",
+        "W Wang",
+        "C L Thompson",
+        "M M Knight"
+      ],
+      "year": 2021,
+      "title": "Activation of TRPV4 by mechanical, osmotic or pharmaceutical stimulation is anti-inflammatory blocking IL-1\u03b2 mediated articular cartilage matrix destruction.",
+      "venue": "Osteoarthritis and cartilage",
+      "doi": "10.1016/j.joca.2020.08.002",
+      "pmid": "33395574",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Whasil Lee",
+        "Robert J Nims",
+        "Alireza Savadipour",
+        "Qiaojuan Zhang",
+        "Holly A Leddy",
+        "Fang Liu",
+        "Amy L McNulty",
+        "Yong Chen",
+        "Farshid Guilak",
+        "Wolfgang B Liedtke"
+      ],
+      "year": 2021,
+      "title": "Inflammatory signaling sensitizes Piezo1 mechanotransduction in articular chondrocytes as a pathogenic feed-forward mechanism in osteoarthritis.",
+      "venue": "Proceedings of the National Academy of Sciences of the United States of America",
+      "doi": "10.1073/pnas.2001611118",
+      "pmid": "33758095",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Matthew J Page",
+        "Joanne E McKenzie",
+        "Patrick M Bossuyt",
+        "Isabelle Boutron",
+        "Tammy C Hoffmann",
+        "Cynthia D Mulrow",
+        "Larissa Shamseer",
+        "Jennifer M Tetzlaff",
+        "Elie A Akl",
+        "Sue E Brennan",
+        "Roger Chou",
+        "Julie Glanville",
+        "Jeremy M Grimshaw",
+        "Asbj\u00f8rn Hr\u00f3bjartsson",
+        "Manoj M Lalu",
+        "Tianjing Li",
+        "Elizabeth W Loder",
+        "Evan Mayo-Wilson",
+        "Steve McDonald",
+        "Luke A McGuinness",
+        "Lesley A Stewart",
+        "James Thomas",
+        "Andrea C Tricco",
+        "Vivian A Welch",
+        "Penny Whiting",
+        "David Moher"
+      ],
+      "year": 2021,
+      "title": "The PRISMA 2020 statement: an updated guideline for reporting systematic reviews.",
+      "venue": "BMJ (Clinical research ed.)",
+      "doi": "10.1136/bmj.n71",
+      "pmid": "33782057",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Robin Caire",
+        "Estelle Audoux",
+        "Guillaume Courbon",
+        "Eva Michaud",
+        "Claudie Petit",
+        "Elisa Dalix",
+        "Marwa Chafchafi",
+        "Mireille Thomas",
+        "Arnaud Vanden-Bossche",
+        "Laurent Navarro",
+        "Marie-Th\u00e9r\u00e8se Linossier",
+        "Sylvie Peyroche",
+        "Alain Guignandon",
+        "Laurence Vico",
+        "Stephane Paul",
+        "Hubert Marotte"
+      ],
+      "year": 2021,
+      "title": "YAP/TAZ: Key Players for Rheumatoid Arthritis Severity by Driving Fibroblast Like Synoviocytes Phenotype and Fibro-Inflammatory Response.",
+      "venue": "Frontiers in immunology",
+      "doi": "10.3389/fimmu.2021.791907",
+      "pmid": "34956224",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Damian Szklarczyk",
+        "Rebecca Kirsch",
+        "Mikaela Koutrouli",
+        "Katerina Nastou",
+        "Farrokh Mehryary",
+        "Radja Hachilif",
+        "Annika L Gable",
+        "Tao Fang",
+        "Nadezhda T Doncheva",
+        "Sampo Pyysalo",
+        "Peer Bork",
+        "Lars J Jensen",
+        "Christian von Mering"
+      ],
+      "year": 2023,
+      "title": "The STRING database in 2023: protein-protein association networks and functional enrichment analyses for any sequenced genome of interest.",
+      "venue": "Nucleic acids research",
+      "doi": "10.1093/nar/gkac1000",
+      "pmid": "36370105",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Lin Wang",
+        "Qinguang Xu",
+        "Yan Chen",
+        "Zhaohua Zhu",
+        "Yuelong Cao"
+      ],
+      "year": 2023,
+      "title": "Associations between weather conditions and osteoarthritis pain: a systematic review and meta-analysis.",
+      "venue": "Annals of medicine",
+      "doi": "10.1080/07853890.2023.2196439",
+      "pmid": "37078741",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Emily Clough",
+        "Tanya Barrett",
+        "Stephen E Wilhite",
+        "Pierre Ledoux",
+        "Carlos Evangelista",
+        "Irene F Kim",
+        "Maxim Tomashevsky",
+        "Kimberly A Marshall",
+        "Katherine H Phillippy",
+        "Patti M Sherman",
+        "Hyeseung Lee",
+        "Naigong Zhang",
+        "Nadezhda Serova",
+        "Lukas Wagner",
+        "Vadim Zalunin",
+        "Andrey Kochergin",
+        "Alexandra Soboleva"
+      ],
+      "year": 2024,
+      "title": "NCBI GEO: archive for gene expression and epigenomics data sets: 23-year update.",
+      "venue": "Nucleic acids research",
+      "doi": "10.1093/nar/gkad965",
+      "pmid": "37933855",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Manuela L Ferreira",
+        "David J Hunter",
+        "Allan Fu",
+        "Shahreen Raihana",
+        "Donna Urquhart",
+        "Paulo H Ferreira"
+      ],
+      "year": 2024,
+      "title": "Come rain or shine: Is weather a risk factor for musculoskeletal pain? A systematic review with meta-analysis of case-crossover studies.",
+      "venue": "Seminars in arthritis and rheumatism",
+      "doi": "10.1016/j.semarthrit.2024.152392",
+      "pmid": "38340613",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Lin Sun",
+        "Yao Wang",
+        "Tianyou Kan",
+        "Han Wang",
+        "Junqi Cui",
+        "Liao Wang",
+        "Chenglei Liu",
+        "Hanjun Li",
+        "Zhifeng Yu",
+        "Mengning Yan"
+      ],
+      "year": 2025,
+      "title": "Elevated expression of Piezo1 activates the cGAS-STING pathway in chondrocytes by releasing mitochondrial DNA.",
+      "venue": "Osteoarthritis and cartilage",
+      "doi": "10.1016/j.joca.2025.02.778",
+      "pmid": "39978573",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Likai Yu",
+        "Di Tian",
+        "Zishan Su",
+        "Li Zhang",
+        "Lishi Jie",
+        "Shaobo Guo",
+        "Wenhui Zhu",
+        "Nongshan Zhang",
+        "Peimin Wang"
+      ],
+      "year": 2025,
+      "title": "Mechanical stress overload promotes NF-\u03baB/NLRP3-mediated osteoarthritis synovitis and fibrosis through Piezo1.",
+      "venue": "Cellular signalling",
+      "doi": "10.1016/j.cellsig.2025.111786",
+      "pmid": "40221068",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "D A Redelmeier",
+        "A Tversky"
+      ],
+      "year": 1996,
+      "title": "On the belief that arthritis pain is related to the weather.",
+      "venue": "Proceedings of the National Academy of Sciences of the United States of America",
+      "doi": "10.1073/pnas.93.7.2895",
+      "pmid": "8610138",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "S Jawed",
+        "K Gaffney",
+        "D R Blake"
+      ],
+      "year": 1997,
+      "title": "Intra-articular pressure profile of the knee joint in a spectrum of inflammatory arthropathies.",
+      "venue": "Annals of the rheumatic diseases",
+      "doi": "10.1136/ard.56.11.686",
+      "pmid": "9462173",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "G Hartmann",
+        "M Tsch\u00f6p",
+        "R Fischer",
+        "C Bidlingmaier",
+        "R Riepl",
+        "K Tsch\u00f6p",
+        "H Hautmann",
+        "S Endres",
+        "M Toepfer"
+      ],
+      "year": 2000,
+      "title": "High altitude increases circulating interleukin-6, interleukin-1 receptor antagonist and C-reactive protein.",
+      "venue": "Cytokine",
+      "doi": "10.1006/cyto.1999.0533",
+      "pmid": "10704252",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Najmul Islam",
+        "Tariq M Haqqi",
+        "Karl J Jepsen",
+        "Matthew Kraay",
+        "Jean F Welter",
+        "Victor M Goldberg",
+        "Charles J Malemud"
+      ],
+      "year": 2002,
+      "title": "Hydrostatic pressure induces apoptosis in human chondrocytes from osteoarthritic cartilage through up-regulation of tumor necrosis factor-alpha, inducible nitric oxide synthase, p53, c-myc, and bax-alpha, and suppression of bcl-2.",
+      "venue": "Journal of cellular biochemistry",
+      "doi": "10.1002/jcb.10317",
+      "pmid": "12397608",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Marjolaine Gosset",
+        "Francis Berenbaum",
+        "Arlette Levy",
+        "Audrey Pigenet",
+        "Sylvie Thirion",
+        "Jean-Louis Saffar",
+        "Claire Jacques"
+      ],
+      "year": 2006,
+      "title": "Prostaglandin E2 synthesis in cartilage explants under compression: mPGES-1 is a mechanosensitive gene.",
+      "venue": "Arthritis research & therapy",
+      "doi": "10.1002/art.20369",
+      "pmid": "16872525",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "N Iikuni",
+        "A Nakajima",
+        "E Inoue",
+        "E Tanaka",
+        "H Okamoto",
+        "M Hara",
+        "T Tomatsu",
+        "N Kamatani",
+        "H Yamanaka"
+      ],
+      "year": 2007,
+      "title": "What's in season for rheumatoid arthritis patients? Seasonal fluctuations in disease activity.",
+      "venue": "Rheumatology (Oxford, England)",
+      "doi": "10.1093/rheumatology/kel414",
+      "pmid": "17264092",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Matthew J Rock",
+        "Jean Prenen",
+        "Vincent A Funari",
+        "Tara L Funari",
+        "Barry Merriman",
+        "Stanley F Nelson",
+        "Ralph S Lachman",
+        "William R Wilcox",
+        "Soraya Reyno",
+        "Roberto Quadrelli",
+        "Alicia Vaglio",
+        "Grzegorz Owsianik",
+        "Annelies Janssens",
+        "Thomas Voets",
+        "Shiro Ikegawa",
+        "Toshiro Nagai",
+        "David L Rimoin",
+        "Bernd Nilius",
+        "Daniel H Cohn"
+      ],
+      "year": 2008,
+      "title": "Gain-of-function mutations in TRPV4 cause autosomal dominant brachyolmia.",
+      "venue": "Nature genetics",
+      "doi": "10.1038/ng.166",
+      "pmid": "18587396",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Daniel J Leong",
+        "Yong H Li",
+        "Xiang I Gu",
+        "Li Sun",
+        "Zuping Zhou",
+        "Philip Nasser",
+        "Damien M Laudier",
+        "Jameel Iqbal",
+        "Robert J Majeska",
+        "Mitchell B Schaffler",
+        "Mary B Goldring",
+        "Luis Cardoso",
+        "Mone Zaidi",
+        "Hui B Sun"
+      ],
+      "year": 2011,
+      "title": "Physiological loading of joints prevents cartilage degradation through CITED2.",
+      "venue": "FASEB journal : official publication of the Federation of American Societies for Experimental Biology",
+      "doi": "10.1096/fj.10-164277",
+      "pmid": "20826544",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Lydia Abasolo",
+        "Aurelio Tob\u00edas",
+        "Leticia Leon",
+        "Loreto Carmona",
+        "Jose Luis Fernandez-Rueda",
+        "Ana Belen Rodriguez",
+        "Benjamin Fernandez-Gutierrez",
+        "Juan Angel Jover"
+      ],
+      "year": 2013,
+      "title": "Weather conditions may worsen symptoms in rheumatoid arthritis patients: the possible effect of temperature.",
+      "venue": "Reumatologia clinica",
+      "doi": "10.1016/j.reuma.2012.09.006",
+      "pmid": "23829960",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Chikashi Terao",
+        "Motomu Hashimoto",
+        "Moritoshi Furu",
+        "Shuichiro Nakabo",
+        "Koichiro Ohmura",
+        "Ran Nakashima",
+        "Yoshitaka Imura",
+        "Naoichiro Yukawa",
+        "Hajime Yoshifuji",
+        "Fumihiko Matsuda",
+        "Hiromu Ito",
+        "Takao Fujii",
+        "Tsuneyo Mimori"
+      ],
+      "year": 2014,
+      "title": "Inverse association between air pressure and rheumatoid arthritis synovitis.",
+      "venue": "PloS one",
+      "doi": "10.1371/journal.pone.0085376",
+      "pmid": "24454853",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Mario Siervo",
+        "Heather L Riley",
+        "Bernadette O Fernandez",
+        "Carl A Leckstrom",
+        "Daniel S Martin",
+        "Kay Mitchell",
+        "Denny Z H Levett",
+        "Hugh E Montgomery",
+        "Monty G Mythen",
+        "Michael P W Grocott",
+        "Martin Feelisch",
+        "Caudwell Xtreme Everest Research Group"
+      ],
+      "year": 2014,
+      "title": "Effects of prolonged exposure to hypobaric hypoxia on oxidative stress, inflammation and gluco-insular regulation: the not-so-sweet price for good regulation.",
+      "venue": "PloS one",
+      "doi": "10.1371/journal.pone.0094915",
+      "pmid": "24733551",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Tuhina Neogi",
+        "Clara Chen",
+        "Jingbo Niu",
+        "Christine Chaisson",
+        "David J Hunter",
+        "Hyon Choi",
+        "Yuqing Zhang"
+      ],
+      "year": 2014,
+      "title": "Relation of temperature and humidity to the risk of recurrent gout attacks.",
+      "venue": "American journal of epidemiology",
+      "doi": "10.1093/aje/kwu147",
+      "pmid": "24993733",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "K Shimomura",
+        "T Kanamoto",
+        "K Kita",
+        "Y Akamine",
+        "N Nakamura",
+        "T Mae",
+        "H Yoshikawa",
+        "K Nakata"
+      ],
+      "year": 2014,
+      "title": "Cyclic compressive loading on 3D tissue of human synovial fibroblasts upregulates prostaglandin E2 via COX-2 production without IL-1\u03b2 and TNF-\u03b1.",
+      "venue": "Bone & joint research",
+      "doi": "10.1302/2046-3758.39.2000287",
+      "pmid": "25237168",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "E M Savage",
+        "D McCormick",
+        "S McDonald",
+        "O Moore",
+        "M Stevenson",
+        "A P Cairns"
+      ],
+      "year": 2015,
+      "title": "Does rheumatoid arthritis disease activity correlate with weather conditions?",
+      "venue": "Rheumatology international",
+      "doi": "10.1007/s00296-014-3161-5",
+      "pmid": "25342437",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Diego Iglesias",
+        "Leonardo G\u00f3mez Rosso",
+        "Nora Vainstein",
+        "Tom\u00e1s Mero\u00f1o",
+        "Christian Lez\u00f3n",
+        "Fernando Brites"
+      ],
+      "year": 2015,
+      "title": "Vascular reactivity and biomarkers of endothelial function in healthy subjects exposed to acute hypobaric hypoxia.",
+      "venue": "Clinical biochemistry",
+      "doi": "10.1016/j.clinbiochem.2015.06.007",
+      "pmid": "26074444",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Ideal Cabin Environment (ICE) Research Consortium"
+      ],
+      "year": 2017,
+      "title": "Health Effects of Airline Cabin Environments in Simulated 8-Hour Flights.",
+      "venue": "Aerospace medicine and human performance",
+      "doi": "10.3357/AMHP.4366.2017",
+      "pmid": "28641682",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Hiroaki Mori",
+        "Tetsuji Sawada",
+        "Susumu Nishiyama",
+        "Kota Shimada",
+        "Koichiro Tahara",
+        "Haeru Hayashi",
+        "Eri Kato",
+        "Mayu Tago",
+        "Toshihiro Matsui",
+        "Shigeto Tohma"
+      ],
+      "year": 2019,
+      "title": "Influence of seasonal changes on disease activity and distribution of affected joints in rheumatoid arthritis.",
+      "venue": "BMC musculoskeletal disorders",
+      "doi": "10.1186/s12891-019-2418-2",
+      "pmid": "30658609",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Angel G Solis",
+        "Piotr Bielecki",
+        "Holly R Steach",
+        "Lokesh Sharma",
+        "Christian C D Harman",
+        "Sanguk Yun",
+        "Marcel R de Zoete",
+        "James N Warnock",
+        "S D Filip To",
+        "Autumn G York",
+        "Matthias Mack",
+        "Martin A Schwartz",
+        "Charles S Dela Cruz",
+        "Noah W Palm",
+        "Ruaidhr\u00ed Jackson",
+        "Richard A Flavell"
+      ],
+      "year": 2019,
+      "title": "Mechanosensation of cyclical force by PIEZO1 is essential for innate immunity.",
+      "venue": "Nature",
+      "doi": "10.1038/s41586-019-1485-8",
+      "pmid": "31435009",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Caiyun Meng",
+        "Qing Xia",
+        "Hao Wu",
+        "He Huang",
+        "Hailiang Liu",
+        "Yujun Li",
+        "Fengmin Zhang",
+        "Wuqi Song"
+      ],
+      "year": 2020,
+      "title": "Photobiomodulation with 630-nm LED radiation inhibits the proliferation of human synoviocyte MH7A cells possibly via TRPV4/PI3K/AKT/mTOR signaling pathway.",
+      "venue": "Lasers in medical science",
+      "doi": "10.1007/s10103-020-02977-5",
+      "pmid": "32162133",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Pranay Agarwal",
+        "Hong-Pyo Lee",
+        "Piera Smeriglio",
+        "Fiorella Grandi",
+        "Stuart Goodman",
+        "Ovijit Chaudhuri",
+        "Nidhi Bhutani"
+      ],
+      "year": 2021,
+      "title": "A dysfunctional TRPV4-GSK3\u03b2 pathway prevents osteoarthritic chondrocytes from sensing changes in extracellular matrix viscoelasticity.",
+      "venue": "Nature biomedical engineering",
+      "doi": "10.1038/s41551-021-00691-3",
+      "pmid": "33707778",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Hamza Atcha",
+        "Amit Jairaman",
+        "Jesse R Holt",
+        "Vijaykumar S Meli",
+        "Raji R Nagalla",
+        "Praveen Krishna Veerasubramanian",
+        "Kyle T Brumm",
+        "Huy E Lim",
+        "Shivashankar Othy",
+        "Michael D Cahalan",
+        "Medha M Pathak",
+        "Wendy F Liu"
+      ],
+      "year": 2021,
+      "title": "Mechanically activated ion channel Piezo1 modulates macrophage polarization and stiffness sensing.",
+      "venue": "Nature communications",
+      "doi": "10.1038/s41467-021-23482-5",
+      "pmid": "34059671",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Hamza Atcha",
+        "Vijaykumar S Meli",
+        "Chase T Davis",
+        "Kyle T Brumm",
+        "Sara Anis",
+        "Jessica Chin",
+        "Kevin Jiang",
+        "Medha M Pathak",
+        "Wendy F Liu"
+      ],
+      "year": 2021,
+      "title": "Crosstalk Between CD11b and Piezo1 Mediates Macrophage Responses to Mechanical Cues.",
+      "venue": "Frontiers in immunology",
+      "doi": "10.3389/fimmu.2021.689397",
+      "pmid": "34630381",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Zhou Lan",
+        "Lvyi Chen",
+        "Jing Feng",
+        "Zili Xie",
+        "Zhiyong Liu",
+        "Fang Wang",
+        "Peng Liu",
+        "Xueping Yue",
+        "Lixia Du",
+        "Yonghui Zhao",
+        "Pu Yang",
+        "Jialie Luo",
+        "Zhe Zhu",
+        "Xueming Hu",
+        "Liang Cao",
+        "Ping Lu",
+        "Rajan Sah",
+        "Kory Lavine",
+        "Brian Kim",
+        "Hongzhen Hu"
+      ],
+      "year": 2021,
+      "title": "Mechanosensitive TRPV4 is required for crystal-induced inflammation.",
+      "venue": "Annals of the rheumatic diseases",
+      "doi": "10.1136/annrheumdis-2021-220295",
+      "pmid": "34663597",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Li-Juan Huang",
+        "Jun-Jing Zha",
+        "Nv-Wei Cao",
+        "Hao-Yue Zhou",
+        "Xiu-Jie Chu",
+        "Hua Wang",
+        "Xian-Bao Li",
+        "Bao-Zhu Li"
+      ],
+      "year": 2022,
+      "title": "Temperature might increase the hospital admission risk for rheumatoid arthritis patients in Anqing, China: a time-series study.",
+      "venue": "International journal of biometeorology",
+      "doi": "10.1007/s00484-021-02207-9",
+      "pmid": "34718869",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Desheng Zhao",
+        "Jian Cheng",
+        "Ping Bao",
+        "Yanwu Zhang",
+        "Fengjuan Liang",
+        "Hao Wang",
+        "Xu Wang",
+        "Shiyuan Fang",
+        "Hong Su"
+      ],
+      "year": 2022,
+      "title": "Effect of ambient temperature on outpatient admission for osteoarthritis and rheumatoid arthritis in a subtropical Chinese city.",
+      "venue": "BMC public health",
+      "doi": "10.1186/s12889-021-11994-0",
+      "pmid": "35078443",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Elisa Assirelli",
+        "Paolo Caravaggi",
+        "Antonio Mazzotti",
+        "Francesco Ursini",
+        "Alberto Leardini",
+        "Claudio Belvedere",
+        "Simona Neri"
+      ],
+      "year": 2022,
+      "title": "Location-Dependent Human Osteoarthritis Cartilage Response to Realistic Cyclic Loading: Ex-Vivo Analysis on Different Knee Compartments.",
+      "venue": "Frontiers in bioengineering and biotechnology",
+      "doi": "10.3389/fbioe.2022.862254",
+      "pmid": "35782520",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Shaoqiu Leng",
+        "Xiaoyu Zhang",
+        "Shuwen Wang",
+        "Jing Qin",
+        "Qiang Liu",
+        "Anli Liu",
+        "Zi Sheng",
+        "Qi Feng",
+        "Xiang Hu",
+        "Jun Peng"
+      ],
+      "year": 2022,
+      "title": "Ion channel Piezo1 activation promotes aerobic glycolysis in macrophages.",
+      "venue": "Frontiers in immunology",
+      "doi": "10.3389/fimmu.2022.976482",
+      "pmid": "36119083",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Heng Sun",
+        "Ziying Sun",
+        "Xingquan Xu",
+        "Zhongyang Lv",
+        "Jiawei Li",
+        "Rui Wu",
+        "Yuxiang Fei",
+        "Guihua Tan",
+        "Zizheng Liu",
+        "Yuan Liu",
+        "Dongquan Shi"
+      ],
+      "year": 2022,
+      "title": "Blocking TRPV4 Ameliorates Osteoarthritis by Inhibiting M1 Macrophage Polarization via the ROS/NLRP3 Signaling Pathway.",
+      "venue": "Antioxidants (Basel, Switzerland)",
+      "doi": "10.3390/antiox11122315",
+      "pmid": "36552524",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Brianne E Barker",
+        "Megan M Hanlon",
+        "Viviana Marzaioli",
+        "Conor M Smith",
+        "Clare C Cunningham",
+        "Jean M Fletcher",
+        "Douglas J Veale",
+        "Ursula Fearon",
+        "Mary Canavan"
+      ],
+      "year": 2023,
+      "title": "The mammalian target of rapamycin contributes to synovial fibroblast pathogenicity in rheumatoid arthritis.",
+      "venue": "Frontiers in medicine",
+      "doi": "10.3389/fmed.2023.1029021",
+      "pmid": "36817783",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Zijian Yan",
+        "Zili He",
+        "Hongyi Jiang",
+        "Yu Zhang",
+        "Yitie Xu",
+        "Yingze Zhang"
+      ],
+      "year": 2023,
+      "title": "TRPV4-mediated mitochondrial dysfunction induces pyroptosis and cartilage degradation in osteoarthritis via the Drp1-HK2 axis.",
+      "venue": "International immunopharmacology",
+      "doi": "10.1016/j.intimp.2023.110651",
+      "pmid": "37506502",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Takayuki Nishimura",
+        "Midori Motoi",
+        "Hideo Toyoshima",
+        "Fumi Kishida",
+        "Sora Shin",
+        "Takafumi Katsumura",
+        "Kazuhiro Nakayama",
+        "Hiroki Oota",
+        "Shigekazu Higuchi",
+        "Shigeki Watanuki",
+        "Takafumi Maeda"
+      ],
+      "year": 2023,
+      "title": "Endocrine, inflammatory and immune responses and individual differences in acute hypobaric hypoxia in lowlanders.",
+      "venue": "Scientific reports",
+      "doi": "10.1038/s41598-023-39894-w",
+      "pmid": "37542110",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Cl\u00e9ment Leveque",
+        "Simona Mrakic Sposta",
+        "Sigrid Theunissen",
+        "Peter Germonpr\u00e9",
+        "Kate Lambrechts",
+        "Alessandra Vezzoli",
+        "Gerardo Bosco",
+        "Morgan L\u00e9v\u00e9nez",
+        "Pierre Laf\u00e8re",
+        "Fran\u00e7ois Guerrero",
+        "Costantino Balestra"
+      ],
+      "year": 2023,
+      "title": "Oxidative Stress Response Kinetics after 60 Minutes at Different (1.4 ATA and 2.5 ATA) Hyperbaric Hyperoxia Exposures.",
+      "venue": "International journal of molecular sciences",
+      "doi": "10.3390/ijms241512361",
+      "pmid": "37569737",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Desmond M Connolly",
+        "Leigh A Madden",
+        "Victoria C Edwards",
+        "Timothy J D'Oyly",
+        "Stephen D R Harridge",
+        "Thomas G Smith",
+        "Vivienne M Lee"
+      ],
+      "year": 2023,
+      "title": "Early Human Pathophysiological Responses to Exertional Hypobaric Decompression Stress.",
+      "venue": "Aerospace medicine and human performance",
+      "doi": "10.3357/AMHP.6247.2023",
+      "pmid": "37726900",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Li Ran",
+        "Tao Ye",
+        "Eric Erbs",
+        "Stephan Ehl",
+        "Nathalie Spassky",
+        "Izabela Sumara",
+        "Zhirong Zhang",
+        "Romeo Ricci"
+      ],
+      "year": 2023,
+      "title": "KCNN4 links PIEZO-dependent mechanotransduction to NLRP3 inflammasome activation.",
+      "venue": "Science immunology",
+      "doi": "10.1126/sciimmunol.adf4699",
+      "pmid": "38134241",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Lucie E Bourne",
+        "Andrew Hesketh",
+        "Aikta Sharma",
+        "Giselda Bucca",
+        "Peter G Bush",
+        "Katherine A Staines"
+      ],
+      "year": 2023,
+      "title": "The effects of physiological and injurious hydrostatic pressure on murine ex vivo articular and growth plate cartilage explants: an RNAseq study.",
+      "venue": "Frontiers in endocrinology",
+      "doi": "10.3389/fendo.2023.1278596",
+      "pmid": "38144567",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Feng Mei",
+        "Yaru Guo",
+        "Yu Wang",
+        "Yingying Zhou",
+        "Boon Chin Heng",
+        "Mengru Xie",
+        "Xiaofei Huang",
+        "Shihan Zhang",
+        "Shuai Ding",
+        "Fangyong Liu",
+        "Xuliang Deng",
+        "Lili Chen",
+        "Cheng Yang"
+      ],
+      "year": 2024,
+      "title": "Matrix stiffness regulates macrophage polarisation via the Piezo1-YAP signalling axis.",
+      "venue": "Cell proliferation",
+      "doi": "10.1111/cpr.13640",
+      "pmid": "38556840",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Yang Wang",
+        "Jin Wang",
+        "Jiahao Zhang",
+        "Yina Wang",
+        "Yuanyuan Wang",
+        "Haixia Kang",
+        "Wenying Zhao",
+        "Wenjuan Bai",
+        "Naijun Miao",
+        "Jing Wang"
+      ],
+      "year": 2024,
+      "title": "Stiffness sensing via Piezo1 enhances macrophage efferocytosis and promotes the resolution of liver fibrosis.",
+      "venue": "Science advances",
+      "doi": "10.1126/sciadv.adj3289",
+      "pmid": "38838160",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Robert Nims",
+        "Daniel R Palmer",
+        "Jordan Kassab",
+        "Bo Zhang",
+        "Farshid Guilak"
+      ],
+      "year": 2024,
+      "title": "The chondrocyte \"mechanome\": Activation of the mechanosensitive ion channels TRPV4 and PIEZO1 drives unique transcriptional signatures.",
+      "venue": "FASEB journal : official publication of the Federation of American Societies for Experimental Biology",
+      "doi": "10.1096/fj.202400883R",
+      "pmid": "38959010",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Simona Mrakic-Sposta",
+        "Andrea Brizzolari",
+        "Alessandra Vezzoli",
+        "Carmela Graci",
+        "Attilio Cimmino",
+        "Tommaso Antonio Giacon",
+        "Cinzia Dellanoce",
+        "Alessandra Barassi",
+        "Giovanni Sesana",
+        "Gerardo Bosco"
+      ],
+      "year": 2024,
+      "title": "Decompression Illness After Technical Diving Session in Mediterranean Sea: Oxidative Stress, Inflammation, and HBO Therapy.",
+      "venue": "International journal of molecular sciences",
+      "doi": "10.3390/ijms252111367",
+      "pmid": "39518919",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Costantino Balestra",
+        "Cl\u00e9ment Leveque",
+        "Simona Mrakic-Sposta",
+        "Mathias Coulon",
+        "Romain Tumbarello",
+        "Alessandra Vezzoli",
+        "Gerardo Bosco",
+        "Zuha Imtiyaz",
+        "Stephen R Thom"
+      ],
+      "year": 2024,
+      "title": "Inert Gas Mild Pressure Action on Healthy Humans: The \"IPA\" Study.",
+      "venue": "International journal of molecular sciences",
+      "doi": "10.3390/ijms252212067",
+      "pmid": "39596136",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Yuman Wang",
+        "Tianjiao Chu",
+        "Chengzhen Meng",
+        "Yifei Bian",
+        "Jing Li"
+      ],
+      "year": 2025,
+      "title": "Piezo1-specific Deletion in Macrophage Protects the Progression of Chronic Inflammatory Bowel Disease in Mice.",
+      "venue": "Cellular and molecular gastroenterology and hepatology",
+      "doi": "10.1016/j.jcmgh.2025.101495",
+      "pmid": "40081571",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Minami Hikida",
+        "Takashi Kanamoto",
+        "Yoshihito Tachi",
+        "Kosuke Ebina",
+        "Masahiro Nakajima",
+        "Ken Nakata"
+      ],
+      "year": 2025,
+      "title": "Cyclic compression loading alters osteoarthritis-related gene expression in three-dimensionally cultured human articular chondrocytes via a different mechanism than interleukin-1\u03b2 induction.",
+      "venue": "Journal of oral biosciences",
+      "doi": "10.1016/j.job.2025.100653",
+      "pmid": "40107355",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Haoran Kong",
+        "Yushuang Qiao",
+        "Dahu Qi",
+        "Shixin Zhao",
+        "Zhiming Cao",
+        "Junhao Feng",
+        "Yitong Li",
+        "Yunke Liu",
+        "Tao Liu"
+      ],
+      "year": 2025,
+      "title": "circ_0002970 promotes fibroblast-like synoviocytes invasion and the inflammatory response through Hippo/YAP signaling to induce CTGF/CCN1 expression in rheumatoid arthritis.",
+      "venue": "Arthritis research & therapy",
+      "doi": "10.1186/s13075-025-03562-3",
+      "pmid": "40281642",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Daniel R Palmer",
+        "Robert Nims",
+        "Bo Zhang",
+        "Farshid Guilak"
+      ],
+      "year": 2025,
+      "title": "Activation of the mechanosensitive ion channels TRPV4 and PIEZO1 downregulates key regulatory systems in the chondrocyte mechanome.",
+      "venue": "Connective tissue research",
+      "doi": "10.1080/03008207.2025.2498512",
+      "pmid": "40395084",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Lihang Shen",
+        "Ruiliu Li",
+        "Yifei Wang",
+        "Shuo Chen",
+        "Yang He"
+      ],
+      "year": 2025,
+      "title": "Piezo1 Modulates Synovial Macrophage Function to Influence the Progression of TMJ Arthritis.",
+      "venue": "Oral diseases",
+      "doi": "10.1111/odi.70050",
+      "pmid": "40818146",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Pei Zhou",
+        "Liwu Zeng",
+        "Kai Ma",
+        "Boyan Li",
+        "Yizhuo Zhang",
+        "Ziyou Zhong",
+        "Yaqi Wan",
+        "Kaixiong Tao",
+        "Peng Zhang"
+      ],
+      "year": 2025,
+      "title": "Piezo1 promotes colitis progression by modulating the Nrf2/NF-\u03baB/NLRP3 signaling pathway.",
+      "venue": "Biochemical pharmacology",
+      "doi": "10.1016/j.bcp.2025.117293",
+      "pmid": "40886854",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Chao Hu",
+        "Jingyi Wu",
+        "Yuanyuan Luo",
+        "Yichun Zhu",
+        "Runyu Chang",
+        "Suhai Qian",
+        "Xinghong Ding"
+      ],
+      "year": 2026,
+      "title": "Association between weather conditions and rheumatoid arthritis: A systematic review and meta-analysis.",
+      "venue": "Autoimmunity reviews",
+      "doi": "10.1016/j.autrev.2025.103941",
+      "pmid": "41083015",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Chuanjie Zhang",
+        "Runze Li",
+        "Yingjie Wang",
+        "Dake Wang",
+        "Yuanjian Lu",
+        "Jianye Li",
+        "Jiachen Sun",
+        "Zipeng Zhou",
+        "Housen Jiang",
+        "Xifan Mei"
+      ],
+      "year": 2026,
+      "title": "Multiomics Integration Reveals Yu-Xue-Bi Tablets Attenuate Rheumatoid Arthritis via Metabolic Reprogramming-Mediated Piezo1 Suppression.",
+      "venue": "ACS omega",
+      "doi": "10.1021/acsomega.5c11605",
+      "pmid": "41768742",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "Zijian Yan",
+        "Dengying Wu",
+        "Haiyue Zhao",
+        "Haitao Guan",
+        "Jianpeng Chen",
+        "Chengbin Huang",
+        "Xuankuai Chen",
+        "Xiangtian Deng",
+        "Jinglue Hu",
+        "Juan Wang",
+        "Yingze Zhang"
+      ],
+      "year": 2026,
+      "title": "Targeted knockdown of Piezo1 in synovial macrophages attenuates osteoarthritis development.",
+      "venue": "Journal of orthopaedic translation",
+      "doi": "10.1016/j.jot.2026.101053",
+      "pmid": "41782854",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    },
+    {
+      "authors": [
+        "K Takahashi",
+        "T Kubo",
+        "Y Arai",
+        "I Kitajima",
+        "M Takigawa",
+        "J Imanishi",
+        "Y Hirasawa"
+      ],
+      "year": 1998,
+      "title": "Hydrostatic pressure induces expression of interleukin 6 and tumour necrosis factor alpha mRNAs in a chondrocyte-like cell line.",
+      "venue": "Annals of the rheumatic diseases",
+      "doi": "10.1136/ard.57.4.231",
+      "pmid": "9709180",
+      "peer_reviewed": true,
+      "source_type": "journal article"
+    }
+  ],
+  "gap_assessment": {
+    "date": "2026-12-02",
+    "source_document": "honors-literature-addendum.md (47 new verified sources, plus Rock 2008 verified off the packet flagged list)",
+    "verdict": "Central gap stands: no verified study exposes synovial cells or synovium to weather-scale pressure changes (~1-30 hPa) and measures IL1B, IL6, TNF, or any other inflammatory output.",
+    "correction": "Packet section 5 ('pain is the only outcome measured epidemiologically') is too strong: swollen joint count has been measured against air pressure (Terao 2014, PMID 24454853; pooled in Hu 2026, PMID 41083015, summary r = -0.075). No weather study has measured CRP, ESR, serum cytokines, or ultrasound synovitis against barometric pressure.",
+    "in_vitro_floor": "Lowest pressure with an inflammatory readout in joint cells: 40 kPa cyclic compression (Shimomura 2014, PMID 25237168; Hikida 2025, PMID 40107355) = 400 hPa, ~40x a large weather swing; hydrostatic studies run 1-50 MPa.",
+    "human_floor": "A ~260 hPa drop sustained 8 h in 1,260 subjects did not move IL-6 (ICE Research Consortium 2017, PMID 28641682); the smallest exposure that moved systemic markers is ~350 hPa, mostly hypoxia-driven (Hartmann 2000, PMID 10704252).",
+    "checklist_detail": "Gap stands: no weather-scale synovial cytokine study; floors 40 kPa in vitro, ~260-350 hPa in humans; Terao 2014 (PMID 24454853) swelling correction to packet section 5 recorded"
+  }
+}

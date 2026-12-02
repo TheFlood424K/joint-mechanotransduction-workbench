@@ -37,6 +37,97 @@ GSE55235_GROUP_RULES: dict[str, list[str]] = {
     "RA": ["rheumatoid"],
 }
 
+# Group rules for the additional RA synovium datasets wired in on
+# 2026-12-02. Each rule set was checked against the series' own sample
+# metadata and reproduces the GEO group counts exactly. GSE55457 and
+# GSE12021 call their control group "normal" (not "healthy") and carry
+# a misspelled "osteoarthrisits" in some source names, hence the extra
+# patterns.
+GSE55457_GROUP_RULES: dict[str, list[str]] = {
+    "Healthy": ["normal"],
+    "OA": ["osteoarthritis", "osteoarthrisits"],
+    "RA": ["rheumatoid"],
+}
+
+GSE77298_GROUP_RULES: dict[str, list[str]] = {
+    "Healthy": ["healthy"],
+    "RA": ["rheumatoid"],
+}
+
+GSE1919_GROUP_RULES: dict[str, list[str]] = {
+    "Healthy": ["normal"],
+    "OA": ["osteoarthritis"],
+    "RA": ["rheumatoid"],
+}
+
+GSE12021_GROUP_RULES: dict[str, list[str]] = {
+    "Healthy": ["normal"],
+    "OA": ["osteoarthritis", "osteoarthrisits"],
+    "RA": ["rheumatoid"],
+}
+
+GROUP_RULES_BY_ACCESSION: dict[str, dict[str, list[str]]] = {
+    "GSE55235": GSE55235_GROUP_RULES,
+    "GSE55457": GSE55457_GROUP_RULES,
+    "GSE77298": GSE77298_GROUP_RULES,
+    "GSE1919": GSE1919_GROUP_RULES,
+    "GSE12021": GSE12021_GROUP_RULES,
+}
+
+# Verified facts about the wired datasets (checked against the GEO
+# series records and the downloaded matrices on 2026-12-02). Sample
+# counts are per group as assigned by the rules above. GSE12021 is
+# wired through its GPL96 series matrix only, and its cohort largely
+# overlaps GSE55235/GSE55457 (same EB/J patient series), so it is a
+# cross-check, not an independent cohort. Two further candidates were
+# checked and deliberately NOT wired: GSE89408 (RNA-seq; its series
+# matrix carries no expression table - counts live in a supplementary
+# file - and GPL11154 has no GEO FTP annotation file) and GSE48780
+# (83 synovial samples, all RA - no control or OA group).
+DATASETS: dict[str, dict] = {
+    "GSE55235": {
+        "platform": "GPL96",
+        "tissue": "Synovial tissue",
+        "samples": {"Healthy": 10, "OA": 10, "RA": 10},
+    },
+    "GSE55457": {
+        "platform": "GPL96",
+        "tissue": "Synovial membrane",
+        "samples": {"Healthy": 10, "OA": 10, "RA": 13},
+    },
+    "GSE77298": {
+        "platform": "GPL570",
+        "tissue": "Synovial biopsies",
+        "samples": {"Healthy": 7, "RA": 16},
+    },
+    "GSE1919": {
+        "platform": "GPL91",
+        "tissue": "Synovial tissue",
+        "samples": {"Healthy": 5, "OA": 5, "RA": 5},
+    },
+    "GSE12021": {
+        "platform": "GPL96",
+        "tissue": "Synovial membrane (GPL96 subset)",
+        "samples": {"Healthy": 9, "OA": 10, "RA": 12},
+    },
+}
+
+
+def group_rules_for_accession(accession: str) -> dict[str, list[str]]:
+    """Return the verified group rules for a wired GEO accession.
+
+    Raises ValueError for accessions that have not been wired in (see
+    DATASETS for the supported list and the module notes on the
+    candidates that were checked and excluded).
+    """
+    try:
+        return GROUP_RULES_BY_ACCESSION[accession]
+    except KeyError:
+        raise ValueError(
+            f"No group rules wired for {accession}; "
+            f"supported: {', '.join(sorted(GROUP_RULES_BY_ACCESSION))}"
+        ) from None
+
 GroupRules = Union[dict[str, list[str]], Callable[[pd.Series], str | None]]
 
 

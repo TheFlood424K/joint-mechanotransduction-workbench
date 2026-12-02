@@ -124,4 +124,19 @@ def contract_checklist(state: dict) -> list[dict]:
         )
     )
 
+    # Optional item: present only when the caller supplies the recorded
+    # literature gap assessment (seed_data.json, from the Dec 2, 2026
+    # literature addendum). Purely factual findings - the verdict, the
+    # correction to the packet, and the pressure-scale floors.
+    gap = state.get("gap_assessment")
+    if gap:
+        items.append(
+            _item(
+                "Literature gap assessment recorded",
+                "Honors literature addendum (2026-12-02)",
+                True,
+                gap.get("checklist_detail") or gap.get("verdict", ""),
+            )
+        )
+
     return items

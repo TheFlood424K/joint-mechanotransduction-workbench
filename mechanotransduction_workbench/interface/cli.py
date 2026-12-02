@@ -825,16 +825,27 @@ def honors_geo_cytokines(
     matrix: Path = typer.Argument(..., help="GEO series matrix file (.txt or .txt.gz)"),
     annot: Path = typer.Argument(..., help="GEO platform annotation file (.annot or .annot.gz)"),
     genes: list[str] = typer.Option(["IL1B", "IL6", "TNF"], "--gene", "-g", help="Genes to summarise (can repeat)"),
+    dataset: str | None = typer.Option(None, "--dataset", help="GEO accession selecting the sample-group rules (default: GSE55235 rules)"),
     output: Path | None = typer.Option(None, "--output", "-o", help="Also write the table to this CSV file"),
 ):
     """Print the per-group cytokine expression table for a GEO dataset."""
     from mechanotransduction_workbench.honors.geo import (
         cytokine_table,
+        group_rules_for_accession,
         table_to_csv,
         table_to_markdown,
     )
 
-    df = cytokine_table(matrix, annot, genes=genes)
+    if dataset:
+        try:
+            rules = group_rules_for_accession(dataset)
+        except ValueError as exc:
+            console.print(f"[red]{exc}[/red]")
+            raise typer.Exit(code=1)
+        console.print(f"[bold]Dataset:[/bold] {dataset} (groups: {', '.join(rules)})")
+        df = cytokine_table(matrix, annot, genes=genes, group_rules=rules)
+    else:
+        df = cytokine_table(matrix, annot, genes=genes)
     if df.empty:
         console.print("[red]No cytokine data produced[/red]")
         return
@@ -901,6 +912,18 @@ def honors_pathway_enrichr(
     console.print(table)
 
 
+@honors_app.command("sources-seed")
+def honors_sources_seed(
+    store_path: Path = typer.Option(Path("data/honors/sources.json"), "--store", help="Sources store path"),
+):
+    """Load the verified honors bibliography (seed data) into the sources store."""
+    from mechanotransduction_workbench.honors.sources import SourceStore, load_seed_sources
+
+    store = SourceStore(store_path)
+    loaded = load_seed_sources(store)
+    console.print(f"[green]Seeded {loaded} new sources[/green] ({len(store.sources)} total in {store_path})")
+
+
 @honors_app.command("sources-stats")
 def honors_sources_stats(
     store_path: Path = typer.Option(Path("data/honors/sources.json"), "--store", help="Sources store path"),
@@ -956,6 +979,14 @@ def honors_checklist(
         "enrichr_enrichment": enrichr_done,
         "scaffold": True,
     }
+    from mechanotransduction_workbench.honors.prisma import SEED_PATH as _SEED_PATH
+
+    if _SEED_PATH.exists():
+        import json as _json
+
+        gap = _json.loads(_SEED_PATH.read_text()).get("gap_assessment")
+        if gap:
+            state["gap_assessment"] = gap
     items = contract_checklist(state)
 
     table = Table(title="BIOL-240 Honors Contract Checklist")

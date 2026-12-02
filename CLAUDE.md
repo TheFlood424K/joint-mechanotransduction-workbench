@@ -340,15 +340,15 @@ The project is feature-complete for the Honors Global Symposium deliverable. Fut
 
 New package `mechanotransduction_workbench/honors/` producing the BIOL-240 honors contract artifacts (the pre-existing phases above remain untouched):
 
-- `prisma.py` — PRISMA 2020 store (JSON, default `data/honors/prisma.json`): search records, screening decisions, `flow_counts()` / `flow_diagram_data()`, text + SVG flow rendering; `seed_data.json` holds the real 2026-11-30 PubMed searches (1,797 / 86 / 274 hits) and the drafted Scopus string.
-- `geo.py` — GEO series-matrix + platform-annotation download/parse (NCBI FTP, cached), probe mapping, and `cytokine_table()` (log2(x+1) transform; per-group means + log2FC). Verified against GSE55235/GPL96: IL1B/IL6/TNF group means match ground truth.
+- `prisma.py` — PRISMA 2020 store (JSON, default `data/honors/prisma.json`): search records, screening decisions, `flow_counts()` / `flow_diagram_data()`, text + SVG flow rendering; `seed_data.json` holds the real 2026-11-30 PubMed searches (1,797 / 86 / 274 hits), the drafted Scopus string, the seeded bibliography (below), and the recorded literature gap assessment.
+- `geo.py` — GEO series-matrix + platform-annotation download/parse (NCBI FTP, cached), probe mapping, and `cytokine_table()` (log2(x+1) transform; per-group means + log2FC). Verified against GSE55235/GPL96: IL1B/IL6/TNF group means match ground truth. `DATASETS` / `GROUP_RULES_BY_ACCESSION` wire five RA synovium datasets (GSE55235, GSE55457, GSE77298, GSE1919, GSE12021-GPL96; group rules verified against each series' own sample metadata 2026-12-02, IL1B/IL6/TNF tables computed for all five); GSE89408 (RNA-seq, no series-matrix expression table) and GSE48780 (all-RA, no control group) were checked and deliberately not wired.
 - `pathways.py` — STRING network/enrichment and Enrichr clients (httpx; network failures raise, never fabricate).
-- `sources.py` — Bibliography source manager (JSON store) with contract stats (>=30 sources, >=70% peer-reviewed) and APA 7 reference formatting / bibliography export.
+- `sources.py` — Bibliography source manager (JSON store) with contract stats (>=30 sources, >=70% peer-reviewed) and APA 7 reference formatting / bibliography export. `load_seed_sources()` seeds the verified library from `seed_data.json`: 90 sources with PubMed metadata — the research packet's 42 (41 annotated + the Section 4 joint-pressure paper) plus the Dec 2, 2026 literature addendum's 48 (47 new + Rock 2008 verified off the packet's flagged list).
 - `scaffold.py` — APA paper outline only (headings, word targets summing to ~1,750 body words, figure/table slots, prompts; no drafted prose).
-- `checklist.py` — Pure `contract_checklist(state)` evaluation of the contract requirements.
+- `checklist.py` — Pure `contract_checklist(state)` evaluation of the contract requirements; when the state carries the seed's `gap_assessment` (Dec 2, 2026 addendum verdict: gap stands, Terao 2014 swelling correction, 40 kPa in-vitro / ~260–350 hPa human floors), a tenth item records it.
 - `timeline.py` — Project lifespan: `MILESTONES` (contract submission 2026-09-11 → deadline 2026-12-09), `DEADLINE = date(2026, 12, 9)`, `project_timeline(today)` with done/today/upcoming status, `days_to_deadline(today)`.
 
-CLI: `mechano honors` sub-app (`prisma-seed`, `prisma-flow`, `geo-cytokines`, `pathway-string`, `pathway-enrichr`, `sources-stats`, `scaffold`, `checklist`, `timeline`). Tests: `tests/test_honors.py` (offline; httpx mocked — note `enrichr_add_list` must post multipart/form-data, pinned by `test_enrichr_add_list_posts_multipart` after the 2026-12-01 fix) and `tests/test_honors_timeline.py`.
+CLI: `mechano honors` sub-app (`prisma-seed`, `prisma-flow`, `geo-cytokines` — with `--dataset` selecting the wired group rules, `pathway-string`, `pathway-enrichr`, `sources-seed`, `sources-stats`, `scaffold`, `checklist`, `timeline`). Tests: `tests/test_honors.py` (offline; httpx mocked — note `enrichr_add_list` must post multipart/form-data, pinned by `test_enrichr_add_list_posts_multipart` after the 2026-12-01 fix) and `tests/test_honors_timeline.py`.
 
 ---
 

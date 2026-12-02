@@ -11,8 +11,13 @@ import pytest
 from mechanotransduction_workbench.honors import pathways
 from mechanotransduction_workbench.honors.checklist import contract_checklist
 from mechanotransduction_workbench.honors.geo import (
+    DATASETS,
+    GROUP_RULES_BY_ACCESSION,
+    GSE55457_GROUP_RULES,
+    GSE77298_GROUP_RULES,
     assign_groups,
     cytokine_table,
+    group_rules_for_accession,
     parse_series_matrix,
     platform_annot_url,
     probe_map,
@@ -25,7 +30,12 @@ from mechanotransduction_workbench.honors.prisma import (
     load_seed,
 )
 from mechanotransduction_workbench.honors.scaffold import paper_scaffold, scaffold_markdown
-from mechanotransduction_workbench.honors.sources import Source, SourceStore, apa_reference
+from mechanotransduction_workbench.honors.sources import (
+    Source,
+    SourceStore,
+    apa_reference,
+    load_seed_sources,
+)
 
 # ---------------------------------------------------------------------------
 # Fixtures
@@ -188,6 +198,63 @@ def test_cytokine_table_hand_computed(matrix_path: Path, annot_path: Path):
     assert gene_rows.loc["GENE1", "mean_Healthy"] == pytest.approx(3.5)
 
 
+def test_geo_group_rules_registry():
+    assert set(GROUP_RULES_BY_ACCESSION) == {
+        "GSE55235",
+        "GSE55457",
+        "GSE77298",
+        "GSE1919",
+        "GSE12021",
+    }
+    assert set(DATASETS) == set(GROUP_RULES_BY_ACCESSION)
+    assert group_rules_for_accession("GSE77298") is GSE77298_GROUP_RULES
+    assert group_rules_for_accession("GSE55457") is GSE55457_GROUP_RULES
+    # GSE89408 (RNA-seq, no series-matrix expression table) is not wired
+    with pytest.raises(ValueError, match="GSE89408"):
+        group_rules_for_accession("GSE89408")
+
+
+def test_geo_new_dataset_group_assignment():
+    import pandas as pd
+
+    # Metadata shaped like the real GSE55457 series: controls are called
+    # "normal", and the OA source name carries the series' own
+    # "osteoarthrisits" misspelling while characteristics are spelled right.
+    metadata = pd.DataFrame.from_dict(
+        {
+            "GSM1": {
+                "title": "Normal, synovial membrane patient EB_125 (U133A)",
+                "source": "synovial membrane patient EB_125 (normal controls)",
+                "characteristics": "clinical status: normal control",
+            },
+            "GSM2": {
+                "title": "Osteoarthritis, synovial membrane patient EB_21 (U133A)",
+                "source": "synovial membrane patient EB_21 (osteoarthrisits)",
+                "characteristics": "clinical status: osteoarthritis",
+            },
+            "GSM3": {
+                "title": "Rheumatoid arthritis, synovial membrane patient EB_20 (U133A)",
+                "source": "synovial membrane patient EB_20 (rheumatoid arthritis)",
+                "characteristics": "clinical status: rheumatoid arthritis",
+            },
+        },
+        orient="index",
+    )
+    groups = assign_groups(metadata, GSE55457_GROUP_RULES)
+    assert groups["GSM1"] == "Healthy"
+    assert groups["GSM2"] == "OA"
+    assert groups["GSM3"] == "RA"
+
+
+def test_geo_gse77298_rules_on_fixture(matrix_path: Path, annot_path: Path):
+    # The mini fixture's characteristics ("healthy control" /
+    # "rheumatoid arthritis") match the GSE77298 rule patterns.
+    expression, metadata = parse_series_matrix(matrix_path)
+    groups = assign_groups(metadata, GSE77298_GROUP_RULES)
+    assert groups["GSM1"] == "Healthy"
+    assert groups["GSM3"] == "RA"
+
+
 # ---------------------------------------------------------------------------
 # Pathways (mocked httpx)
 # ---------------------------------------------------------------------------
@@ -337,6 +404,32 @@ def test_sources_stats_thresholds(tmp_path: Path):
     assert bibliography.count("(2020)") == 30
 
 
+def test_sources_seed_loads_full_library(tmp_path: Path):
+    store = SourceStore(tmp_path / "sources.json")
+    loaded = load_seed_sources(store)
+    # 42 packet sources (41 annotated + the Section 4 joint-pressure
+    # paper) + 48 addendum sources (47 new + Rock 2008, verified off the
+    # packet's flagged list) = 90, each with PubMed metadata.
+    assert loaded == 90
+    assert len(store.sources) == 90
+    pmids = {s.pmid for s in store.sources}
+    assert len(pmids) == 90
+    # Spot-check one source from each collection and each addendum angle
+    assert "31667359" in pmids  # Dixon 2019 (packet, epidemiology)
+    assert "9462173" in pmids  # Jawed/Gaffney 1997 (packet, Section 4)
+    assert "24454853" in pmids  # Terao 2014 (addendum, weather vs objective)
+    assert "25237168" in pmids  # Shimomura 2014 (addendum, pressure loading)
+    assert "31435009" in pmids  # Solis 2019 (addendum, PIEZO1)
+    assert "18587396" in pmids  # Rock 2008 (addendum, ex-flagged)
+    assert "28641682" in pmids  # ICE 2017 (addendum, hypobaric)
+    stats = store.stats()
+    assert stats["total"] == 90
+    assert stats["meets_30"] is True
+    assert stats["meets_peer_reviewed"] is True
+    # Idempotent
+    assert load_seed_sources(store) == 0
+
+
 # ---------------------------------------------------------------------------
 # Scaffold & checklist
 # ---------------------------------------------------------------------------
@@ -379,3 +472,18 @@ def test_checklist_empty_state():
     assert not any(item["done"] for item in items)
     by_requirement = {i["requirement"]: i for i in items}
     assert "0 sources recorded" in by_requirement["At least 30 sources"]["detail"]
+
+
+def test_checklist_gap_assessment_item():
+    gap = {
+        "verdict": "Central gap stands.",
+        "checklist_detail": "Gap stands; floors 40 kPa in vitro, ~260-350 hPa in humans",
+    }
+    items = contract_checklist({"gap_assessment": gap})
+    assert len(items) == 10
+    last = items[-1]
+    assert last["requirement"] == "Literature gap assessment recorded"
+    assert last["done"] is True
+    assert "40 kPa" in last["detail"]
+    # Without the assessment in state, the item is absent (still 9)
+    assert len(contract_checklist({})) == 9
