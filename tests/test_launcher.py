@@ -7,11 +7,11 @@ browser mocked out — no test here binds a port or opens a browser.
 """
 
 import sys
-import urllib.error
-import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+import httpx
 
 import mechano_launcher as launcher
 
@@ -44,25 +44,19 @@ def test_main_with_args_runs_cli_not_ui(monkeypatch):
 
 
 class _FakeResponse:
-    status = 200
-
-    def __enter__(self):
-        return self
-
-    def __exit__(self, *exc):
-        return False
+    status_code = 200
 
 
 def test_wait_for_health_true_on_200(monkeypatch):
-    monkeypatch.setattr(urllib.request, "urlopen", lambda url, timeout=None: _FakeResponse())
+    monkeypatch.setattr(httpx, "get", lambda url, timeout=None: _FakeResponse())
     assert launcher.wait_for_health("http://127.0.0.1:8000/health", timeout=1.0) is True
 
 
 def test_wait_for_health_false_after_timeout(monkeypatch):
     def _refused(url, timeout=None):
-        raise urllib.error.URLError("connection refused")
+        raise httpx.ConnectError("connection refused")
 
-    monkeypatch.setattr(urllib.request, "urlopen", _refused)
+    monkeypatch.setattr(httpx, "get", _refused)
     assert launcher.wait_for_health("http://127.0.0.1:8000/health", timeout=0.3) is False
 
 

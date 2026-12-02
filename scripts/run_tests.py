@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Run all tests with coverage."""
 
-import subprocess
+import subprocess  # nosec B404 -- used only to run pytest with a fixed argv list below
 import sys
 from pathlib import Path
 
@@ -21,7 +21,7 @@ def run_tests():
     print("Running tests...")
     print(f"Command: {' '.join(cmd)}")
 
-    result = subprocess.run(cmd, cwd=Path(__file__).parent.parent, check=False)
+    result = subprocess.run(cmd, cwd=Path(__file__).parent.parent, check=False)  # nosec B603 -- argv is a fixed list (sys.executable + literals), no shell, no user input
     return result.returncode
 
 

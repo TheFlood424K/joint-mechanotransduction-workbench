@@ -24,7 +24,7 @@ def test_milestones_count_and_chronological_order():
 
 
 def test_deadline_is_the_extended_date():
-    assert DEADLINE == date(2026, 12, 9)
+    assert date(2026, 12, 9) == DEADLINE
     assert MILESTONES[-1]["date"] == DEADLINE
     assert "Extended from Dec 4, 2026" in MILESTONES[-1]["detail"]
 

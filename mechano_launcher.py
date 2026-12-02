@@ -19,8 +19,9 @@ from __future__ import annotations
 import sys
 import threading
 import time
-import urllib.request
 import webbrowser
+
+import httpx
 
 from mechanotransduction_workbench.interface.cli import app
 
@@ -39,10 +40,9 @@ def wait_for_health(health_url: str, timeout: float = _BROWSER_OPEN_TIMEOUT_SECO
     deadline = time.monotonic() + timeout
     while True:
         try:
-            with urllib.request.urlopen(health_url, timeout=2) as response:
-                if response.status == 200:
-                    return True
-        except OSError:
+            if httpx.get(health_url, timeout=2).status_code == 200:
+                return True
+        except httpx.HTTPError:
             pass
         if time.monotonic() >= deadline:
             return False
