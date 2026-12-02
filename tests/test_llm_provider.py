@@ -645,6 +645,13 @@ def test_mcc_env_file_utf16_still_yields_key(tmp_path, monkeypatch):
     assert fresh.effective_mcc_api_key() == MCC_ENV_KEY
 
 
+def test_mcc_env_file_anthropic_key_name_yields_key(tmp_path, monkeypatch):
+    _clean_mcc_env(monkeypatch)
+    env_file = _write_mcc_env(tmp_path, f"ANTHROPIC_API_KEY={MCC_ENV_KEY}\n")
+    fresh = Settings(llm_provider="mcc", mcc_env_file=str(env_file))
+    assert fresh.effective_mcc_api_key() == MCC_ENV_KEY
+
+
 def test_mcc_env_file_openai_key_name_yields_key(tmp_path, monkeypatch):
     _clean_mcc_env(monkeypatch)
     env_file = _write_mcc_env(tmp_path, f"OPENAI_API_KEY={MCC_ENV_KEY}\n")

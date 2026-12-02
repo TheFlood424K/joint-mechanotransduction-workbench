@@ -138,6 +138,7 @@ MCC_ENV_KEY_NAMES = (
     "MCC_API_KEY",
     "MCC_TOKEN",
     "MCC_PROXY_TOKEN",
+    "ANTHROPIC_API_KEY",
     "API_KEY",
     "PROXY_TOKEN",
     "AUTH_TOKEN",
