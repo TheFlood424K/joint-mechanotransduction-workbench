@@ -34,6 +34,7 @@ def test_settings_panel_has_ai_provider_elements():
         "setting-ai-status",
         "setting-mcc-status",
         "setting-ai-manual-note",
+        "setting-mcc-env-blocked",
         "setting-ai-base-url",
         "setting-ai-model",
         "setting-ai-api-key",
@@ -55,6 +56,17 @@ def test_settings_panel_mcc_status_strings():
     assert "MCC: connected" in ui_js
     assert "MCC: found — needs an API key" in ui_js
     assert "MCC: not found — enter details manually" in ui_js
+
+
+def test_settings_panel_mcc_env_blocked_hint():
+    ui_js = _read("ui.js")
+    # When /api/model/config reports mcc_env_blocked (MCC's .env found
+    # but unreadable), the panel shows the admin-launcher hint and
+    # renderModelConfig toggles it from the response field.
+    assert "MCC settings file found but not readable" in ui_js
+    assert "scripts/start-workbench-admin.ps1" in ui_js
+    assert "MCC_ENV_FILE" in ui_js
+    assert "config.mcc_env_blocked" in ui_js
 
 
 def test_settings_panel_never_prefills_api_key():

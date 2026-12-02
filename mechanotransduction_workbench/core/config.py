@@ -162,6 +162,28 @@ _MCC_ENV_SUBPATHS_WINDOWS = _MCC_ENV_SUBPATHS + (
 _MCC_WINDOWS_PROFILE = "ADMIN_malex"
 
 
+def _is_admin_windows() -> bool:
+    """The raw Windows elevation check (split out for testability)."""
+    import ctypes
+
+    return bool(ctypes.windll.shell32.IsUserAnAdmin())
+
+
+def is_windows_admin() -> bool:
+    """Whether this process runs elevated (Windows Administrator).
+
+    Always False off Windows, where elevation does not apply; also
+    False when the Windows check itself fails — callers treat "not
+    known to be elevated" as "not elevated".
+    """
+    if os.name != "nt":
+        return False
+    try:
+        return _is_admin_windows()
+    except Exception:
+        return False
+
+
 def mcc_env_file_candidates(
     override: str | None = None,
     *,
@@ -190,12 +212,21 @@ def mcc_env_file_candidates(
     return [home / sub for home in homes for sub in subpaths]
 
 
-def _parse_env_file(path: Path) -> dict[str, str]:
-    """Parse a .env file into a dict; missing/unreadable files give {}."""
+def _read_env_file(path: Path) -> tuple[dict[str, str], bool]:
+    """Read and parse a .env file, reporting permission blocks.
+
+    Returns ``(values, blocked)``. ``blocked`` is True when the file
+    could not be read because of permissions — the signature of MCC's
+    .env sitting under another Windows user's profile (e.g.
+    ``C:\\Users\\ADMIN_malex``) while the workbench runs unelevated as
+    a different user. A simply missing file is not blocked.
+    """
     try:
         text = path.read_text(encoding="utf-8", errors="replace")
+    except PermissionError:
+        return {}, True
     except OSError:
-        return {}
+        return {}, False
     values: dict[str, str] = {}
     for line in text.splitlines():
         line = line.strip()
@@ -210,7 +241,49 @@ def _parse_env_file(path: Path) -> dict[str, str]:
             value = value[1:-1]
         if name:
             values[name] = value
+    return values, False
+
+
+def _parse_env_file(path: Path) -> dict[str, str]:
+    """Parse a .env file into a dict; missing/unreadable files give {}."""
+    values, _blocked = _read_env_file(path)
     return values
+
+
+@dataclass(frozen=True)
+class MCCEnvKeyResult:
+    """Outcome of looking for the MCC API key in MCC's own .env file."""
+
+    key: str | None
+    blocked: bool  # No key found, but a candidate file exists yet is unreadable (permissions).
+
+
+def probe_mcc_env_key(
+    override: str | None = None,
+    *,
+    candidates: list[Path] | None = None,
+) -> MCCEnvKeyResult:
+    """Look for the MCC API key in MCC's own .env file.
+
+    Candidates are tried in order; the first file that holds one of
+    MCC_ENV_KEY_NAMES with a non-empty value wins. ``blocked`` in the
+    result is True when no key was found but at least one candidate
+    file existed yet could not be read for permission reasons — the
+    state the admin launcher (scripts/start-workbench-admin.ps1)
+    exists to fix. A blocked candidate does not stop the search: a
+    later readable candidate can still yield the key.
+    """
+    if candidates is None:
+        candidates = mcc_env_file_candidates(override)
+    blocked = False
+    for path in candidates:
+        values, file_blocked = _read_env_file(path)
+        blocked = blocked or file_blocked
+        for name in MCC_ENV_KEY_NAMES:
+            value = values.get(name)
+            if value:
+                return MCCEnvKeyResult(key=value, blocked=False)
+    return MCCEnvKeyResult(key=None, blocked=blocked)
 
 
 def load_mcc_env_key(
@@ -225,15 +298,7 @@ def load_mcc_env_key(
     when no candidate yields a key. The key is only ever returned to the
     caller for use as a credential — never logged or echoed.
     """
-    if candidates is None:
-        candidates = mcc_env_file_candidates(override)
-    for path in candidates:
-        values = _parse_env_file(path)
-        for name in MCC_ENV_KEY_NAMES:
-            value = values.get(name)
-            if value:
-                return value
-    return None
+    return probe_mcc_env_key(override, candidates=candidates).key
 
 
 class Settings(BaseSettings):
@@ -299,6 +364,7 @@ class Settings(BaseSettings):
     _mcc_manual_entry: bool = PrivateAttr(default=False)
     _mcc_env_key_loaded: bool = PrivateAttr(default=False)
     _mcc_env_key: str | None = PrivateAttr(default=None)
+    _mcc_env_blocked: bool = PrivateAttr(default=False)
 
     # Embeddings
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
@@ -337,12 +403,31 @@ class Settings(BaseSettings):
 
         The file is located via the MCC_ENV_FILE override when set,
         otherwise via the standard candidate locations. Returns None
-        when no candidate file holds a key.
+        when no candidate file holds a key. The load also records
+        whether a candidate file was found but unreadable — see
+        :attr:`mcc_env_file_blocked`.
         """
         if not self._mcc_env_key_loaded:
-            self._mcc_env_key = load_mcc_env_key(self.mcc_env_file)
+            result = probe_mcc_env_key(self.mcc_env_file)
+            self._mcc_env_key = result.key
+            self._mcc_env_blocked = result.blocked
             self._mcc_env_key_loaded = True
         return self._mcc_env_key
+
+    @property
+    def mcc_env_file_blocked(self) -> bool:
+        """True when MCC's .env exists but could not be read.
+
+        That is the state when the file sits under another Windows
+        user's profile (MCC runs as ADMIN_malex on Alex's machine)
+        and this process is not elevated: the file is there, but the
+        ACL denies the read. Running the workbench via
+        scripts/start-workbench-admin.ps1 makes the same candidate
+        search succeed. Ensures the (cached) load has run before
+        answering.
+        """
+        self.mcc_env_file_key()
+        return self._mcc_env_blocked
 
     def effective_mcc_api_key(self) -> str | None:
         """The MCC API key to use, in precedence order.
@@ -365,6 +450,7 @@ class Settings(BaseSettings):
         self._mcc_detection_cache = None
         self._mcc_env_key_loaded = False
         self._mcc_env_key = None
+        self._mcc_env_blocked = False
 
     def _mcc_configured_endpoint(
         self,

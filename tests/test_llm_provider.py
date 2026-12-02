@@ -17,8 +17,10 @@ from mechanotransduction_workbench.core.config import (
     MCCStatus,
     Settings,
     detect_mcc,
+    is_windows_admin,
     load_mcc_env_key,
     mcc_env_file_candidates,
+    probe_mcc_env_key,
     settings,
 )
 from mechanotransduction_workbench.interface.routes import model as model_routes
@@ -656,3 +658,122 @@ def test_manual_entry_takes_precedence_over_mcc_env_file(tmp_path, monkeypatch):
     assert fresh.mcc_api_key == "manual-key"
     assert fresh.effective_mcc_api_key() == "manual-key"
     assert response.api_key_set is True
+
+
+# ─── MCC .env blocked state (found but unreadable) and elevation ─────────────
+
+
+def _deny_reads(monkeypatch, denied: Path):
+    """Make Path.read_text raise PermissionError for one path only.
+
+    Simulates Windows ACLs denying a read of MCC's .env under another
+    user's profile — chmod tricks do not work for this because the test
+    process may run as a user who can read anything.
+    """
+    real_read_text = Path.read_text
+
+    def fake_read_text(self, *args, **kwargs):
+        if self == denied:
+            raise PermissionError(13, "Access is denied")
+        return real_read_text(self, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_text", fake_read_text)
+
+
+def test_probe_mcc_env_key_reports_blocked_file(tmp_path, monkeypatch):
+    env_file = _write_mcc_env(tmp_path, f"MCC_API_KEY={MCC_ENV_KEY}\n")
+    _deny_reads(monkeypatch, env_file)
+
+    result = probe_mcc_env_key(candidates=[env_file])
+    assert result.key is None
+    assert result.blocked is True
+    # The plain loader keeps its old contract: no key, no exception.
+    assert load_mcc_env_key(candidates=[env_file]) is None
+
+
+def test_probe_mcc_env_key_blocked_candidate_does_not_stop_search(
+    tmp_path, monkeypatch
+):
+    blocked = tmp_path / "blocked.env"
+    blocked.write_text("MCC_API_KEY=unreachable-key\n", encoding="utf-8")
+    readable = tmp_path / "readable.env"
+    readable.write_text(f"MCC_API_KEY={MCC_ENV_KEY}\n", encoding="utf-8")
+    _deny_reads(monkeypatch, blocked)
+
+    result = probe_mcc_env_key(candidates=[blocked, readable])
+    assert result.key == MCC_ENV_KEY
+    assert result.blocked is False
+
+
+def test_probe_mcc_env_key_missing_file_is_not_blocked(tmp_path):
+    result = probe_mcc_env_key(candidates=[tmp_path / "absent.env"])
+    assert result.key is None
+    assert result.blocked is False
+
+
+def test_settings_mcc_env_file_blocked_state(tmp_path, monkeypatch):
+    _clean_mcc_env(monkeypatch)
+    env_file = _write_mcc_env(tmp_path, f"MCC_API_KEY={MCC_ENV_KEY}\n")
+    _deny_reads(monkeypatch, env_file)
+    s = Settings(llm_provider="mcc", mcc_env_file=str(env_file))
+
+    assert s.mcc_env_file_blocked is True
+    assert s.effective_mcc_api_key() is None
+
+
+def test_settings_mcc_env_file_not_blocked_when_readable(tmp_path, monkeypatch):
+    _clean_mcc_env(monkeypatch)
+    env_file = _write_mcc_env(tmp_path, f"MCC_API_KEY={MCC_ENV_KEY}\n")
+    s = Settings(llm_provider="mcc", mcc_env_file=str(env_file))
+
+    assert s.mcc_env_file_blocked is False
+    assert s.mcc_env_file_key() == MCC_ENV_KEY
+
+
+def test_model_config_reports_mcc_env_blocked(tmp_path, monkeypatch):
+    _clean_mcc_env(monkeypatch)
+    env_file = _write_mcc_env(tmp_path, f"MCC_API_KEY={MCC_ENV_KEY}\n")
+    _deny_reads(monkeypatch, env_file)
+    fresh = Settings(llm_provider="mcc", mcc_env_file=str(env_file))
+    monkeypatch.setattr(model_routes, "settings", fresh)
+    _patch_detection(
+        monkeypatch, _detection(MCCStatus.NEEDS_KEY, "http://127.0.0.1:8082/v1")
+    )
+
+    response = model_routes._current_config()
+    assert response.mcc_env_blocked is True
+    assert response.api_key_set is False
+    assert response.mcc_status == "needs_key"
+
+
+def test_model_config_mcc_env_not_blocked_by_default(tmp_path, monkeypatch):
+    _clean_mcc_env(monkeypatch)
+    fresh = Settings(llm_provider="mcc", mcc_env_file=str(tmp_path / "absent.env"))
+    monkeypatch.setattr(model_routes, "settings", fresh)
+    _patch_detection(monkeypatch, _detection(MCCStatus.NOT_FOUND))
+
+    response = model_routes._current_config()
+    assert response.mcc_env_blocked is False
+
+
+def test_is_windows_admin_off_windows(monkeypatch):
+    monkeypatch.setattr(config_module.os, "name", "posix")
+    assert is_windows_admin() is False
+
+
+def test_is_windows_admin_uses_windows_check(monkeypatch):
+    monkeypatch.setattr(config_module.os, "name", "nt")
+    monkeypatch.setattr(config_module, "_is_admin_windows", lambda: True)
+    assert is_windows_admin() is True
+    monkeypatch.setattr(config_module, "_is_admin_windows", lambda: False)
+    assert is_windows_admin() is False
+
+
+def test_is_windows_admin_swallows_check_failure(monkeypatch):
+    monkeypatch.setattr(config_module.os, "name", "nt")
+
+    def boom():
+        raise RuntimeError("shell32 unavailable")
+
+    monkeypatch.setattr(config_module, "_is_admin_windows", boom)
+    assert is_windows_admin() is False

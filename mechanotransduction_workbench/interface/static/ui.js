@@ -307,6 +307,7 @@ export const ui = {
                                     <p id="setting-ai-status" class="fluent-text-body fluent-text-neutral-l3">AI provider status: Loading…</p>
                                     <p id="setting-mcc-status" class="fluent-text-body fluent-font-semibold fluent-text-neutral-l3 mt-10" hidden></p>
                                     <p id="setting-ai-manual-note" class="fluent-text-body fluent-text-warning-dark mt-10" hidden>No MCC instance was detected. Enter the base URL and API key below, then select Save AI Settings.</p>
+                                    <p id="setting-mcc-env-blocked" class="fluent-text-body fluent-text-warning-dark mt-10" hidden>MCC settings file found but not readable — restart with the admin launcher (scripts/start-workbench-admin.ps1) or set MCC_ENV_FILE.</p>
                                 </div>
 
                                 <div>
@@ -460,6 +461,9 @@ export const ui = {
 
         const manualNote = document.getElementById('setting-ai-manual-note');
         if (manualNote) manualNote.hidden = !config.needs_manual_entry;
+
+        const envBlocked = document.getElementById('setting-mcc-env-blocked');
+        if (envBlocked) envBlocked.hidden = !config.mcc_env_blocked;
     },
 
     bindSettingsEvents() {

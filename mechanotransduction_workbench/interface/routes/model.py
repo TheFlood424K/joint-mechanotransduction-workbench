@@ -42,6 +42,10 @@ class ModelConfigResponse(BaseModel):
         default=False,
         description="True when no usable MCC instance was auto-detected and the base URL / API key should be entered manually",
     )
+    mcc_env_blocked: bool = Field(
+        default=False,
+        description="True when MCC's own .env file was found but could not be read (permissions) — e.g. it lives under another Windows user's profile and the backend is not running elevated; restart via scripts/start-workbench-admin.ps1 or set MCC_ENV_FILE",
+    )
 
 
 class ModelConfigUpdate(BaseModel):
@@ -59,11 +63,13 @@ def _current_config() -> ModelConfigResponse:
     active = settings.active_llm()
     mcc_status: str | None = None
     needs_manual_entry = False
+    mcc_env_blocked = False
     if settings.llm_provider in MCC_PROVIDERS:
         detection = settings.detect_mcc_instance()
         if detection is not None:
             mcc_status = _MCC_STATUS_LABELS[detection.status]
             needs_manual_entry = detection.status is not MCCStatus.READY
+        mcc_env_blocked = settings.mcc_env_file_blocked
     return ModelConfigResponse(
         provider=settings.llm_provider,
         base_url=active.base_url,
@@ -74,6 +80,7 @@ def _current_config() -> ModelConfigResponse:
         api_key_set=active.api_key is not None,
         mcc_status=mcc_status,
         needs_manual_entry=needs_manual_entry,
+        mcc_env_blocked=mcc_env_blocked,
     )
 
 
