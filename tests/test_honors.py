@@ -1034,3 +1034,371 @@ def test_checklist_gap_assessment_item():
     assert "40 kPa" in last["detail"]
     # Without the assessment in state, the item is absent (still 9)
     assert len(contract_checklist({})) == 9
+
+
+# ---------------------------------------------------------------------------
+# Physics / chemistry / treatments (Dec 3, 2026 deep-dive record)
+# ---------------------------------------------------------------------------
+
+from mechanotransduction_workbench.honors.physics import (
+    DETECTION_REQUIREMENT,
+    DOSE_LADDER,
+    MODEL_PREDICTIONS,
+    PHARMACOLOGY,
+    PHYSICS_CONSTANTS,
+    TREATMENTS,
+    constant_by_key,
+    dose_ladder_by_pressure,
+    pharmacology_by_compound,
+    physics_summary,
+)
+
+
+def _ladder(key: str) -> dict:
+    return next(e for e in DOSE_LADDER if e["key"] == key)
+
+
+def test_dose_ladder_anchor_values():
+    solis = _ladder("solis_2019_cyclic")
+    assert solis["pressure_kpa"] == 2.0
+    assert solis["waveform"] == "cyclic"
+    assert solis["outcome"] == "positive"
+    assert "Piezo1-dependent" in solis["response"]
+
+    static = _ladder("solis_2019_static")
+    assert static["outcome"] == "null"
+    assert "45-60 mmHg" in static["stimulus"]
+
+    dalix = _ladder("dalix_2023")
+    assert dalix["pressure_kpa"] == 13.3
+    assert dalix["outcome"] == "positive"
+    assert "IL6" in dalix["response"] and "CCL2" in dalix["response"]
+
+    ice = _ladder("ice_2017")
+    assert ice["pressure_kpa"] == 26.0
+    assert ice["outcome"] == "null"
+    assert "1,260" in ice["system"]
+    assert "IL-6 did not move" in ice["response"]
+
+    shimomura = _ladder("shimomura_2014")
+    assert shimomura["pressure_kpa"] == 40.0
+    assert shimomura["outcome"] == "positive"
+    assert "IL1B and TNF unchanged" in shimomura["response"]
+
+    missing = _ladder("missing_weather_rung")
+    assert missing["pressure_kpa"] is None
+    assert missing["outcome"] == "absent"
+
+
+def test_dose_ladder_sorted_by_pressure_absent_last():
+    ordered = dose_ladder_by_pressure()
+    pressures = [e["pressure_kpa"] for e in ordered]
+    assert pressures[:-1] == sorted(pressures[:-1])
+    assert pressures[0] == 2.0
+    assert pressures[-1] is None
+    assert ordered[-1]["key"] == "missing_weather_rung"
+
+
+def test_physics_constants_anchor_values():
+    bulk = constant_by_key("water_bulk_modulus")
+    assert bulk["value"] == 2.2 and bulk["unit"] == "GPa"
+
+    strain = constant_by_key("volume_strain_2kpa")
+    assert strain["value"] == 9.1e-07
+
+    t50 = constant_by_key("piezo1_t50")
+    assert t50["value"] == 1.4 and t50["uncertainty"] == 0.1
+    assert t50["unit"] == "mN/m"
+    assert "10.7554/eLife.12088" in t50["detail"]
+
+    tension = constant_by_key("weather_membrane_tension")
+    assert tension["value"] == 1e-04 and tension["unit"] == "mN/m"
+
+    assert constant_by_key("iap_normal")["value"] == "-2 to -10 mmHg"
+    assert constant_by_key("iap_ra_resting")["value"] == "~+20 mmHg"
+    assert constant_by_key("iap_ra_isometric")["value"] == ">+100 mmHg"
+    assert constant_by_key("poroelastic_tau")["value"] == "~17 min - 1 h"
+    assert constant_by_key("trpv4_osmolarity_step")["value"] == "-37%"
+    assert constant_by_key("nfkb_p65_half_time")["value"] == "12-13 min"
+
+    with pytest.raises(KeyError):
+        constant_by_key("no_such_constant")
+
+
+def test_pharmacology_anchor_values():
+    yoda1 = pharmacology_by_compound("Yoda1")
+    assert yoda1["target"] == "Piezo1"
+    assert yoda1["ec50_um_mouse"] == 17.0
+    assert yoda1["ec50_um_human"] == 27.0
+
+    assert pharmacology_by_compound("Jedi1")["ec50_um"] == 200.0
+    assert pharmacology_by_compound("Jedi2")["ec50_um"] == 158.0
+
+    dooku1 = pharmacology_by_compound("Dooku1")
+    assert dooku1["ic50_um"] == [1.3, 1.5]
+    assert "Does NOT block mechanically evoked" in dooku1["detail"]
+
+    gsmtx4 = pharmacology_by_compound("GsMTx4")
+    assert "non-specific" in gsmtx4["target"].lower()
+    assert "bilayer" in gsmtx4["action"]
+
+    assert pharmacology_by_compound("GSK1016790A")["target"] == "TRPV4"
+    assert "agonist" in pharmacology_by_compound("GSK1016790A")["action"].lower()
+
+    hc = pharmacology_by_compound("HC-067047")
+    assert hc["target"] == "TRPV4"
+    assert "Intra-articular" in hc["detail"] and "NLRP3" in hc["detail"]
+
+    verteporfin = pharmacology_by_compound("Verteporfin")
+    assert "19x" in verteporfin["detail"]
+    assert "3.1 -> 2.0" in verteporfin["detail"]
+    assert "Caire" in verteporfin["detail"]
+
+    assert len(PHARMACOLOGY) == 8
+    with pytest.raises(KeyError):
+        pharmacology_by_compound("NoSuchCompound")
+
+
+def test_treatments_anchor_values():
+    by_key = {t["key"]: t for t in TREATMENTS}
+
+    gloves = by_key["a_gloves"]
+    assert gloves["n"] == 206
+    assert gloves["effect"] == 0.10
+    assert gloves["ci"] == [-0.47, 0.67]
+    assert "23-32 mmHg" in gloves["exposure"]
+
+    visco = by_key["viscosupplementation"]
+    assert visco["effect"] == -0.08
+    assert "BMJ 2022" in visco["exposure"]
+
+    hbot = by_key["hbot"]
+    assert hbot["n"] == 10
+    assert "+101 kPa" in hbot["exposure"]
+    assert "uncontrolled" in hbot["result"]
+
+
+def test_model_predictions_and_detection_requirement():
+    by_model = {p["model"]: p for p in MODEL_PREDICTIONS}
+
+    linear = by_model["Linear extrapolation"]
+    assert linear["fold_low"] == 1.00 and linear["fold_high"] == 1.05
+    assert linear["readouts"] == "IL6 only"
+
+    threshold = next(p for p in MODEL_PREDICTIONS if p["model"].startswith("Threshold"))
+    assert threshold["fold_low"] == 1.00 and threshold["fold_high"] == 1.00
+
+    sensitized = next(p for p in MODEL_PREDICTIONS if p["model"].startswith("Sensitized"))
+    assert sensitized["fold_low"] == 1.01 and sensitized["fold_high"] == 1.10
+
+    assert DETECTION_REQUIREMENT["n_pairs_low"] == 25
+    assert DETECTION_REQUIREMENT["n_pairs_high"] == 60
+    assert DETECTION_REQUIREMENT["target_fold"] == 1.10
+    assert "ddPCR" in DETECTION_REQUIREMENT["method"]
+
+
+def test_physics_summary_anchors():
+    summary = physics_summary()
+    assert summary["dose_ladder_entries"] == len(DOSE_LADDER) == 6
+    assert summary["constants"] == len(PHYSICS_CONSTANTS)
+    assert summary["compounds"] == len(PHARMACOLOGY) == 8
+    assert summary["treatments"] == len(TREATMENTS) == 3
+    assert summary["lowest_positive_kpa"] == 2.0
+    assert "Solis" in summary["lowest_positive_study"]
+    assert summary["lowest_synovial_positive_kpa"] == 13.3
+    assert summary["weather_range_kpa"] == [1.0, 3.0]
+    assert summary["piezo1_t50_mn_per_m"] == 1.4
+    assert summary["weather_tension_mn_per_m"] == 1e-04
+    # 1.4 / 1e-4 = 1.4e4, i.e. ~4 orders of magnitude
+    assert summary["tension_gap_orders"] == 4
+    assert summary["max_predicted_fold"] == 1.10
+    assert summary["detection_n_pairs"] == [25, 60]
+
+
+def test_physics_record_excludes_flagged_osmolality():
+    # The source report flags the 1988 'normal' synovial osmolality of
+    # 404 mmol/kg as implausible; it must not enter the recorded data
+    # (the module docstring documents the exclusion itself, so only the
+    # data structures are scanned here).
+    from mechanotransduction_workbench.honors.physics import (
+        PIEZO1_EXPRESSION_CAVEAT,
+    )
+
+    blob = repr(
+        [
+            DOSE_LADDER,
+            PHYSICS_CONSTANTS,
+            PHARMACOLOGY,
+            TREATMENTS,
+            MODEL_PREDICTIONS,
+            DETECTION_REQUIREMENT,
+            PIEZO1_EXPRESSION_EXPLANATIONS,
+            PIEZO1_EXPRESSION_CAVEAT,
+        ]
+    )
+    assert "404" not in blob
+    assert "osmolality" not in blob.lower()
+
+
+def test_cli_honors_physics_and_pharmacology_run():
+    from typer.testing import CliRunner
+
+    from mechanotransduction_workbench.interface.cli import app
+
+    runner = CliRunner()
+
+    result = runner.invoke(app, ["honors", "physics"])
+    assert result.exit_code == 0, result.output
+    for token in ["Solis", "Dalix", "Shimomura", "Dose Ladder", "A-GLOVES", "Predictions"]:
+        assert token in result.output
+
+    result = runner.invoke(app, ["honors", "pharmacology"])
+    assert result.exit_code == 0, result.output
+    for token in ["Yoda1", "Dooku1", "GsMTx4", "Verteporfin", "HC-067047"]:
+        assert token in result.output
+
+
+# ---------------------------------------------------------------------------
+# AMP atlas read-outs (Packet 3, Dec 2, 2026) + PIEZO1 explanations
+# ---------------------------------------------------------------------------
+
+from mechanotransduction_workbench.honors.atlas import (
+    ATLAS_FINDINGS,
+    ATLAS_GENES,
+    PHASE1_ATLAS,
+    PHASE2_ATLAS,
+    atlas_summary,
+    phase1_fibroblast,
+    phase2_cluster,
+)
+from mechanotransduction_workbench.honors.physics import (
+    PIEZO1_EXPRESSION_CAVEAT,
+    PIEZO1_EXPRESSION_EXPLANATIONS,
+)
+
+
+def test_atlas_phase2_piezo1_values():
+    piezo1 = PHASE2_ATLAS["genes"]["PIEZO1"]
+    assert piezo1["pct_expressing"] == {"stromal": 31.9, "myeloid": 31.3}
+
+    f0 = phase2_cluster("PIEZO1", "F-0")
+    assert f0["mean"] == 0.32 and f0["pct"] == 47.8
+    f1 = phase2_cluster("PIEZO1", "F-1")
+    assert f1["mean"] == 0.26 and f1["pct"] == 47.7
+    f4 = phase2_cluster("PIEZO1", "F-4")
+    assert f4["mean"] == 0.24 and f4["pct"] == 42.0
+    m11 = phase2_cluster("PIEZO1", "M-11")
+    assert m11["mean"] == 0.31 and m11["pct"] == 43.7
+    m3 = phase2_cluster("PIEZO1", "M-3")
+    assert m3["mean"] == 0.21 and m3["pct"] == 41.5
+    m12 = phase2_cluster("PIEZO1", "M-12")
+    assert m12["mean"] == 0.19 and m12["pct"] == 38.6
+
+    assert PHASE2_ATLAS["donors"] == 79
+    assert PHASE2_ATLAS["cells"] == 314000
+    assert PHASE2_ATLAS["compartments"] == {"stromal": 79555, "myeloid": 76181}
+    with pytest.raises(KeyError):
+        phase2_cluster("PIEZO1", "F-99")
+
+
+def test_atlas_phase2_other_genes():
+    trpv4 = PHASE2_ATLAS["genes"]["TRPV4"]
+    assert trpv4["pct_expressing"] == {"stromal": 2.1, "myeloid": 2.4}
+    assert phase2_cluster("TRPV4", "F-4")["pct"] == 5.0
+    assert "M-13" in trpv4["note"]  # blank in the tool, not a zero
+
+    assert PHASE2_ATLAS["genes"]["YAP1"]["pct_expressing"] == {"stromal": 40.4, "myeloid": 0.9}
+
+    wwtr1 = PHASE2_ATLAS["genes"]["WWTR1"]
+    assert wwtr1["pct_expressing"] == {"stromal": 52.6, "myeloid": 1.8}
+    f3 = phase2_cluster("WWTR1", "F-3")
+    assert f3["mean"] == 0.57 and f3["pct"] == 67.7
+    f5 = phase2_cluster("WWTR1", "F-5")
+    assert f5["mean"] == 0.51 and f5["pct"] == 65.8
+
+    assert ATLAS_GENES == ["PIEZO1", "TRPV4", "YAP1", "WWTR1"]
+
+
+def test_atlas_phase1_fibroblast_values():
+    f4 = phase1_fibroblast("PIEZO1", "SC-F4")
+    assert f4["mean"] == 3.37 and f4["pct"] == 51.8
+    f1 = phase1_fibroblast("PIEZO1", "SC-F1")
+    assert f1["mean"] == 1.08 and f1["pct"] == 15.7
+
+    assert phase1_fibroblast("TRPV4", "SC-F2")["mean"] == 0.36
+    assert phase1_fibroblast("YAP1", "SC-F3")["mean"] == 4.36
+    assert phase1_fibroblast("WWTR1", "SC-F2")["pct"] == 80.8
+
+    assert PHASE1_ATLAS["cells"] == 5265
+    assert PHASE1_ATLAS["disease_groups"] == ["RA"]
+    assert PHASE1_ATLAS["cluster_sizes"]["SC-F4"] == 413
+    assert PHASE1_ATLAS["cluster_sizes"]["SC-T2"] == 501
+    assert any("SDY998" in c for c in PHASE1_ATLAS["caveats"])
+    with pytest.raises(KeyError):
+        phase1_fibroblast("PIEZO1", "SC-F9")
+
+
+def test_atlas_phase1_lineage_summaries():
+    mono = PHASE1_ATLAS["lineage_summaries"]["monocytes"]
+    assert mono["PIEZO1"] == {"max_cluster": "SC-M2", "mean": 1.74, "pct": 26.2}
+    assert mono["TRPV4"]["max_mean"] == 0.24
+    assert mono["YAP1"]["max_mean"] == 0.08
+    assert mono["WWTR1"]["max_mean"] == 0.22
+
+    b = PHASE1_ATLAS["lineage_summaries"]["b_cells"]
+    assert b["TRPV4"] == {"all_zero": True}
+    b3 = next(e for e in b["PIEZO1"] if e["cluster"] == "SC-B3")
+    assert b3["mean"] == 2.34 and b3["pct"] == 31.3
+
+    t = PHASE1_ATLAS["lineage_summaries"]["t_cells"]
+    assert t["TRPV4"] == {"all_zero": True}
+    t2 = next(e for e in t["PIEZO1"] if e["cluster"] == "SC-T2")
+    assert t2["mean"] == 2.60 and t2["pct"] == 33.3
+
+
+def test_atlas_summary_anchors():
+    summary = atlas_summary()
+    assert summary["genes"] == ATLAS_GENES
+    assert summary["phase2_donors"] == 79
+    assert summary["phase1_cells"] == 5265
+    assert summary["phase2_piezo1_pct"] == {"stromal": 31.9, "myeloid": 31.3}
+    assert summary["phase2_piezo1_top_cluster"] == "F-0"
+    assert summary["phase2_piezo1_top_pct"] == 47.8
+    assert summary["phase2_trpv4_pct"] == {"stromal": 2.1, "myeloid": 2.4}
+    assert summary["phase2_yap1_pct"] == {"stromal": 40.4, "myeloid": 0.9}
+    assert summary["phase2_wwtr1_pct"] == {"stromal": 52.6, "myeloid": 1.8}
+    assert summary["phase1_piezo1_top_cluster"] == "SC-F4"
+    assert summary["phase1_piezo1_top"]["mean"] == 3.37
+    assert summary["phase1_wwtr1_max_pct"] == 80.8
+    assert len(ATLAS_FINDINGS) == 4
+
+
+def test_piezo1_expression_explanations():
+    assert [e["rank"] for e in PIEZO1_EXPRESSION_EXPLANATIONS] == [1, 2, 3]
+    by_rank = {e["rank"]: e for e in PIEZO1_EXPRESSION_EXPLANATIONS}
+
+    dilution = by_rank[1]
+    assert dilution["explanation"] == "Cell-composition dilution"
+    assert "Leading" in dilution["standing"]
+    assert "47.8%" in dilution["detail"] and "51.8%" in dilution["detail"]
+
+    assert "arthroplasty" in by_rank[2]["detail"].lower()
+
+    downreg = by_rank[3]
+    assert downreg["explanation"] == "True adaptive downregulation"
+    assert "UPregulates" in downreg["detail"] and "Lee" in downreg["detail"]
+
+    assert "gated by membrane tension" in PIEZO1_EXPRESSION_CAVEAT
+    assert "Solis 2019" in PIEZO1_EXPRESSION_CAVEAT
+
+
+def test_cli_honors_atlas_runs():
+    from typer.testing import CliRunner
+
+    from mechanotransduction_workbench.interface.cli import app
+
+    runner = CliRunner()
+    result = runner.invoke(app, ["honors", "atlas"])
+    assert result.exit_code == 0, result.output
+    for token in ["PIEZO1", "F-0", "SC-F4", "Phase 2", "Phase 1", "WWTR1"]:
+        assert token in result.output

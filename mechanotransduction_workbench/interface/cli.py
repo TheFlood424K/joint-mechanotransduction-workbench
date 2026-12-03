@@ -1212,5 +1212,175 @@ def honors_timeline(
         console.print(f"\n[bold]Deadline passed {-remaining} days ago[/bold] ({DEADLINE.isoformat()})")
 
 
+@honors_app.command("physics")
+def honors_physics():
+    """Show the pressure dose ladder, physical constants, treatment probes and model predictions."""
+    from mechanotransduction_workbench.honors.physics import (
+        DETECTION_REQUIREMENT,
+        MODEL_PREDICTIONS,
+        PHYSICS_CONSTANTS,
+        PIEZO1_EXPRESSION_CAVEAT,
+        PIEZO1_EXPRESSION_EXPLANATIONS,
+        TREATMENTS,
+        dose_ladder_by_pressure,
+        physics_summary,
+    )
+
+    summary = physics_summary()
+
+    ladder = Table(title="Pressure Dose Ladder (stimulus vs inflammatory response)")
+    ladder.add_column("Study", style="cyan", max_width=30)
+    ladder.add_column("System", style="white", max_width=30)
+    ladder.add_column("Pressure", style="white")
+    ladder.add_column("Waveform", style="white", max_width=16)
+    ladder.add_column("Outcome", style="white")
+    ladder.add_column("Response", style="white", max_width=52)
+    for entry in dose_ladder_by_pressure():
+        pressure = f"{entry['pressure_kpa']:g} kPa" if entry["pressure_kpa"] is not None else "1-3 kPa"
+        outcome = {"positive": "[green]positive[/green]", "null": "[yellow]null[/yellow]", "absent": "[red]absent[/red]"}[
+            entry["outcome"]
+        ]
+        ladder.add_row(entry["study"], entry["system"], pressure, entry["waveform"], outcome, entry["response"])
+    console.print(ladder)
+
+    constants = Table(title="Measured Constants and Reference Ranges")
+    constants.add_column("Quantity", style="cyan", max_width=44)
+    constants.add_column("Value", style="white", max_width=22)
+    constants.add_column("Detail", style="white", max_width=62)
+    for entry in PHYSICS_CONSTANTS:
+        value = entry["value"]
+        # Range values are strings that already carry their unit
+        text = f"{value:g} {entry['unit']}" if isinstance(value, float) else str(value)
+        if entry.get("uncertainty") is not None:
+            text = f"{text} ± {entry['uncertainty']:g}"
+        constants.add_row(entry["name"], text, entry["detail"])
+    console.print(constants)
+
+    treatments = Table(title="Treatments as Pressure-Mechanism Probes")
+    treatments.add_column("Intervention", style="cyan", max_width=36)
+    treatments.add_column("n", style="white")
+    treatments.add_column("Result", style="white", max_width=64)
+    for entry in TREATMENTS:
+        treatments.add_row(entry["intervention"], str(entry["n"]), entry["result"])
+    console.print(treatments)
+
+    predictions = Table(title="Model Predictions at 1-3 kPa (static / slow-ramp)")
+    predictions.add_column("Model", style="cyan", max_width=32)
+    predictions.add_column("Predicted fold-change", style="white", max_width=20)
+    predictions.add_column("Readouts", style="white", max_width=26)
+    predictions.add_column("Basis", style="white", max_width=56)
+    for entry in MODEL_PREDICTIONS:
+        if entry["fold_low"] == entry["fold_high"]:
+            fold = f"{entry['fold_high']:.2f}"
+        else:
+            fold = f"{entry['fold_low']:.2f}-{entry['fold_high']:.2f}"
+        predictions.add_row(entry["model"], fold, entry["readouts"], entry["detail"])
+    console.print(predictions)
+
+    console.print(
+        f"\nLowest positive rung: [bold]{summary['lowest_positive_kpa']:g} kPa[/bold] "
+        f"({summary['lowest_positive_study']}, cyclic); lowest synovial rung: "
+        f"[bold]{summary['lowest_synovial_positive_kpa']:g} kPa[/bold]. "
+        f"Weather-scale membrane tension sits ~{summary['tension_gap_orders']} orders of "
+        f"magnitude below Piezo1 T50. Detecting the largest predicted effect "
+        f"({summary['max_predicted_fold']:.2f}-fold IL6) needs "
+        f"{DETECTION_REQUIREMENT['n_pairs_low']}-{DETECTION_REQUIREMENT['n_pairs_high']} "
+        f"paired donors with ddPCR."
+    )
+
+    explanations = Table(title="Why Is PIEZO1 Flat-to-Lower in RA Bulk Synovium? Candidate Explanations")
+    explanations.add_column("#", style="white")
+    explanations.add_column("Explanation", style="cyan", max_width=30)
+    explanations.add_column("Standing", style="white", max_width=30)
+    explanations.add_column("Basis", style="white", max_width=64)
+    for entry in PIEZO1_EXPRESSION_EXPLANATIONS:
+        explanations.add_row(str(entry["rank"]), entry["explanation"], entry["standing"], entry["detail"])
+    console.print(explanations)
+    console.print(f"[dim]Caveat: {PIEZO1_EXPRESSION_CAVEAT}[/dim]")
+
+
+@honors_app.command("atlas")
+def honors_atlas():
+    """Show the AMP single-cell atlas sensor read-outs (Phase 2 and Phase 1)."""
+    from mechanotransduction_workbench.honors.atlas import (
+        ATLAS_FINDINGS,
+        ATLAS_GENES,
+        PHASE1_ATLAS,
+        PHASE2_ATLAS,
+        atlas_summary,
+    )
+
+    summary = atlas_summary()
+
+    phase2 = Table(title="AMP Phase 2 (Zhang 2023) - mean log2CPM / % expressing")
+    phase2.add_column("Gene", style="cyan")
+    phase2.add_column("Cluster", style="white")
+    phase2.add_column("Mean", style="white")
+    phase2.add_column("% expr.", style="white")
+    phase2.add_column("Compartment % (stromal / myeloid)", style="white", max_width=30)
+    for gene in ATLAS_GENES:
+        record = PHASE2_ATLAS["genes"][gene]
+        pct = record["pct_expressing"]
+        compartment = f"{pct['stromal']:g} / {pct['myeloid']:g}"
+        if record["clusters"]:
+            for entry in record["clusters"]:
+                mean = f"{entry['mean']:g}" if "mean" in entry else "-"
+                if "pct" in entry:
+                    pct_text = f"{entry['pct']:g}"
+                elif "pct_range" in entry:
+                    pct_text = f"{entry['pct_range'][0]:g}-{entry['pct_range'][1]:g}"
+                else:
+                    pct_text = "-"
+                phase2.add_row(gene, entry["cluster"], mean, pct_text, compartment)
+        else:
+            phase2.add_row(gene, "(no cluster read-out)", "-", "-", compartment)
+    console.print(phase2)
+    console.print(
+        f"[dim]{PHASE2_ATLAS['cells']:,}+ cells, {PHASE2_ATLAS['donors']} donors; "
+        f"{PHASE2_ATLAS['source']}[/dim]"
+    )
+
+    phase1 = Table(title="AMP Phase 1 (Zhang 2019, SCP279, RA only) - fibroblast clusters, mean / % expressing")
+    phase1.add_column("Gene", style="cyan")
+    phase1.add_column("Cluster", style="white")
+    phase1.add_column("Mean", style="white")
+    phase1.add_column("% expr.", style="white")
+    for gene in ATLAS_GENES:
+        for entry in PHASE1_ATLAS["fibroblasts"][gene]:
+            phase1.add_row(gene, entry["cluster"], f"{entry['mean']:g}", f"{entry['pct']:g}")
+    console.print(phase1)
+    mono = PHASE1_ATLAS["lineage_summaries"]["monocytes"]["PIEZO1"]
+    console.print(
+        f"[dim]Other lineages (maxima): monocyte PIEZO1 peaks at {mono['max_cluster']} "
+        f"{mono['mean']:g} / {mono['pct']:g}; YAP1/WWTR1 approximately zero outside "
+        f"fibroblasts; TRPV4 zero in B and T cells. {PHASE1_ATLAS['cells']:,} cells, RA only.[/dim]"
+    )
+
+    console.print("\n[bold]What the two phases say together[/bold]")
+    for finding in ATLAS_FINDINGS:
+        console.print(f"  - {finding}")
+    console.print(
+        f"\nPIEZO1 top clusters: Phase 2 {summary['phase2_piezo1_top_cluster']} "
+        f"({summary['phase2_piezo1_top_pct']:g}% expressing); Phase 1 "
+        f"{summary['phase1_piezo1_top_cluster']} ({summary['phase1_piezo1_top']['pct']:g}%)."
+    )
+
+
+@honors_app.command("pharmacology")
+def honors_pharmacology():
+    """Show the mechanosensor pharmacology table (Piezo1 / TRPV4 / YAP-TAZ compounds)."""
+    from mechanotransduction_workbench.honors.physics import PHARMACOLOGY
+
+    table = Table(title="Mechanosensor Pharmacology")
+    table.add_column("Compound", style="cyan", max_width=16)
+    table.add_column("Target", style="white", max_width=14)
+    table.add_column("Action", style="white", max_width=40)
+    table.add_column("Potency", style="white", max_width=34)
+    table.add_column("Key evidence / limitation", style="white", max_width=56)
+    for entry in PHARMACOLOGY:
+        table.add_row(entry["compound"], entry["target"], entry["action"], entry["potency"], entry["detail"])
+    console.print(table)
+
+
 if __name__ == "__main__":
     app()
