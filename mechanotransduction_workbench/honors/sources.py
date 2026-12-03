@@ -20,6 +20,12 @@ DOI or stable programme page, carrying ``peer_reviewed=False`` with the
 basis recorded, and RAVEN-flagged on reputation. ``stats()`` reports
 that tier's size and share alongside the contract's >= 70%
 peer-reviewed requirement, which the tier does not endanger.
+
+A second mining pass (2026-12-03) added 49 peer-reviewed sources for
+the project's other modules — physics, chemistry/pharmacology,
+treatments, epidemiology, and methods — each carrying a ``module``
+tag (the original 116 sources predate the tag and carry ``None``).
+``stats()`` reports the per-module counts alongside the totals.
 """
 
 from __future__ import annotations
@@ -96,6 +102,12 @@ class Source(BaseModel):
     verification_route: str = Field(
         "", description="How the source's existence was verified, e.g. 'pubmed'"
     )
+    module: str | None = Field(
+        None,
+        description="Module tag for sources seeded by the 2026-12-03 mining "
+        "pass (physics, chemistry, treatments, epidemiology, methods); "
+        "None for the original library",
+    )
     raven: RavenAssessment | None = None
 
 
@@ -134,6 +146,10 @@ class SourceStore:
         non_peer = total - peer
         non_peer_pct = round(100.0 * non_peer / total, 1) if total else 0.0
         assessed = [s for s in self.sources if s.raven is not None]
+        by_module: dict[str, int] = {}
+        for source in self.sources:
+            if source.module:
+                by_module[source.module] = by_module.get(source.module, 0) + 1
         flagged = []
         for source in assessed:
             if source.raven.overall == "flagged":
@@ -157,6 +173,7 @@ class SourceStore:
             "raven_pass": len(assessed) - len(flagged),
             "raven_flagged": len(flagged),
             "raven_flagged_sources": flagged,
+            "by_module": by_module,
         }
 
     def export_bibliography(self) -> str:
@@ -177,11 +194,17 @@ def load_seed_sources(store: SourceStore, seed_path: Path | str = SEED_PATH) -> 
     is not PubMed-indexed), the Dec 2 non-peer-reviewed tier
     (preprints and conference meeting abstracts, each verified at its
     DOI or stable programme page and seeded with
-    ``peer_reviewed=False``), and three further peer-reviewed sources
+    ``peer_reviewed=False``), three further peer-reviewed sources
     from a Dec 2 forward-citation chase over the project's key works
     (Kondo 2023; Savadipour 2023; Guo 2024 — three other chase finds,
-    Nims 2024, Yan 2026, and Zhang 2026, were already in the library).
-    Every entry carries its PubMed metadata
+    Nims 2024, Yan 2026, and Zhang 2026, were already in the library),
+    Shen 2026 (seeded Dec 2 after verification on PubMed), and 49
+    peer-reviewed sources from the Dec 3, 2026 mining pass 2 covering
+    the project's other modules — physics (11, including the
+    Haselwandter 2022 membrane-footprint companion, PMID 36166475,
+    verified by PubMed efetch), chemistry/pharmacology (11),
+    treatments (10), epidemiology (7), and methods (10) — each
+    carrying its ``module`` tag. Every entry carries its PubMed metadata
     where available, a RAVEN assessment, and the basis for its
     peer-reviewed status. Returns the number of sources loaded.
     Existing sources with the same PMID (or, for PMID-less entries, the
@@ -204,7 +227,7 @@ def load_seed_sources(store: SourceStore, seed_path: Path | str = SEED_PATH) -> 
             # metadata (RAVEN, peer-review basis, verification route) so
             # stores seeded before those fields existed catch up.
             changed = False
-            for field in ("raven", "peer_reviewed_basis", "verification_route", "peer_reviewed"):
+            for field in ("raven", "peer_reviewed_basis", "verification_route", "peer_reviewed", "module"):
                 if getattr(existing, field) != getattr(source, field):
                     setattr(existing, field, getattr(source, field))
                     changed = True

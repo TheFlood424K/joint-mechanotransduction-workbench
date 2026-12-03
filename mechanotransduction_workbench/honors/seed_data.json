@@ -5520,6 +5520,2342 @@
       },
       "peer_reviewed_basis": "PubMed-indexed journal article (PMID 41790423); Neuroscience bulletin is a peer-reviewed journal.",
       "verification_route": "pubmed"
+    },
+    {
+      "authors": [
+        "Charles D. Cox",
+        "Navid Bavi",
+        "Boris Martinac"
+      ],
+      "year": 2019,
+      "title": "Biophysical Principles of Ion-Channel-Mediated Mechanosensory Transduction",
+      "venue": "Cell Reports",
+      "doi": "10.1016/j.celrep.2019.08.075",
+      "pmid": "31577940",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Established mechanosensitive-channel group (Martinac) publishing in Cell Reports"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Review synthesising primary patch-clamp/bleb/bilayer data the authors themselves generated"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No commercial interest in a clinical claim apparent from the record"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Authors are primary contributors to the force-from-lipids literature"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Presents both gating models and the tension-magnitude discrepancy openly"
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "Cell Reports",
+      "verification_route": "pubmed",
+      "module": "physics"
+    },
+    {
+      "authors": [
+        "Yusong R. Guo",
+        "Roderick MacKinnon"
+      ],
+      "year": 2017,
+      "title": "Structure-based membrane dome mechanism for Piezo mechanosensitivity",
+      "venue": "eLife",
+      "doi": "10.7554/eLife.33660",
+      "pmid": "29231809",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "MacKinnon laboratory, eLife, structure deposited as PDB 6B3R"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Direct cryo-EM structural observation; the gating mechanism itself is explicitly presented as a hypothesis"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No commercial interest apparent from the record"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Structural biology group with a track record in ion-channel structures"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Authors distinguish the observed dome from the hypothesised flattening-on-opening"
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "eLife",
+      "verification_route": "pubmed",
+      "module": "physics"
+    },
+    {
+      "authors": [
+        "Christoph A. Haselwandter",
+        "Roderick MacKinnon"
+      ],
+      "year": 2018,
+      "title": "Piezo's membrane footprint and its contribution to mechanosensitivity",
+      "venue": "eLife",
+      "doi": "10.7554/eLife.41968",
+      "pmid": "30480546",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "eLife; authors from USC and Rockefeller/HHMI"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Theory paper; claims are calculations from measured channel geometry, appropriately framed as such"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No commercial interest apparent from the record"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Membrane-elasticity theorist paired with the group that solved the Piezo1 structure"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Predictions stated as testable consequences of the dome geometry"
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "eLife",
+      "verification_route": "pubmed",
+      "module": "physics"
+    },
+    {
+      "authors": [
+        "Christoph A. Haselwandter",
+        "Yusong R. Guo",
+        "Ziao Fu",
+        "Roderick MacKinnon"
+      ],
+      "year": 2022,
+      "title": "Elastic properties and shape of the Piezo dome underlying its mechanosensory function",
+      "venue": "Proceedings of the National Academy of Sciences of the United States of America",
+      "doi": "10.1073/pnas.2208034119",
+      "pmid": "36166476",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "PNAS, with quantitative agreement to cryo-electron tomography data in the companion paper"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Elastic constants deduced from measured vesicle shapes using parameter-free membrane elasticity theory"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No commercial interest apparent from the record"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Same theory/structure team as the 2017–2018 dome and footprint work"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Uncertainties (±12 nm, ±2.1 kBT) reported with the estimates"
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "Proceedings of the National Academy of Sciences of the United States of America",
+      "verification_route": "pubmed",
+      "module": "physics"
+    },
+    {
+      "authors": [
+        "Jason Wu",
+        "Michael Young",
+        "Amanda H. Lewis",
+        "Ashley N. Martfeld",
+        "Breanna Kalmeta",
+        "Jörg Grandl"
+      ],
+      "year": 2017,
+      "title": "Inactivation of Mechanically Activated Piezo1 Ion Channels Is Determined by the C-Terminal Extracellular Domain and the Inner Pore Helix",
+      "venue": "Cell Reports",
+      "doi": "10.1016/j.celrep.2017.10.120",
+      "pmid": "29186675",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Grandl laboratory (Duke), Cell Reports"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Direct mutagenesis plus electrophysiology on the channels studied"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No commercial interest apparent from the record"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Group specialises in Piezo gating biophysics (Lewis & Grandl lineage)"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Mechanism framed as consistent with, not proven by, the data"
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "Cell Reports",
+      "verification_route": "pubmed",
+      "module": "physics"
+    },
+    {
+      "authors": [
+        "Wang Zheng",
+        "Elena O. Gracheva",
+        "Sviatoslav N. Bagriantsev"
+      ],
+      "year": 2019,
+      "title": "A hydrophobic gate in the inner pore helix is the major determinant of inactivation in mechanosensitive Piezo channels",
+      "venue": "eLife",
+      "doi": "10.7554/eLife.44003",
+      "pmid": "30628892",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "eLife; Bagriantsev laboratory, Yale"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Electrophysiology and mutagenesis targeted at the identified residues in mouse Piezo1/Piezo2"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No commercial interest apparent from the record"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Group works specifically on Piezo gating and inactivation mechanisms"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Reports the moderate/secondary role of the constrictions alongside the main gate, not just the headline result"
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "eLife",
+      "verification_route": "pubmed",
+      "module": "physics"
+    },
+    {
+      "authors": [
+        "V. C. Mow",
+        "S. C. Kuei",
+        "W. M. Lai",
+        "C. G. Armstrong"
+      ],
+      "year": 1980,
+      "title": "Biphasic creep and stress relaxation of articular cartilage in compression? Theory and experiments",
+      "venue": "Journal of Biomechanical Engineering",
+      "doi": "10.1115/1.3138202",
+      "pmid": "7382457",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "The originating paper of biphasic cartilage theory, in the ASME biomechanics journal"
+          },
+          "ability_to_observe": {
+            "status": "flag",
+            "note": "Theory-plus-experiments paper, but the PubMed record has no abstract, so the specific experimental values could not be re-checked from the record itself in this pass"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No commercial interest apparent from the record"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Mow/Lai are the originators of biphasic and later triphasic cartilage theory"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Constitutive theory presented with its assumptions (incompressible, non-dissipative phases) explicit in the follow-on literature"
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "Journal of Biomechanical Engineering",
+      "verification_route": "pubmed",
+      "module": "physics"
+    },
+    {
+      "authors": [
+        "M. A. Soltz",
+        "G. A. Ateshian"
+      ],
+      "year": 2000,
+      "title": "Interstitial fluid pressurization during confined compression cyclical loading of articular cartilage",
+      "venue": "Annals of Biomedical Engineering",
+      "doi": "10.1114/1.239",
+      "pmid": "10710186",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Annals of Biomedical Engineering; Ateshian laboratory, Columbia"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Direct microchip pressure-transducer measurement of interstitial fluid pressure, not inference from deformation alone"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No commercial interest apparent from the record"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Group is a primary developer/tester of biphasic theory predictions"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Reports fit quality (r² 0.89–0.96 by frequency) and the frequency below which the effect fails"
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "Annals of Biomedical Engineering",
+      "verification_route": "pubmed",
+      "module": "physics"
+    },
+    {
+      "authors": [
+        "Seonghun Park",
+        "Ramaswamy Krishnan",
+        "Steven B. Nicoll",
+        "Gerard A. Ateshian"
+      ],
+      "year": 2003,
+      "title": "Cartilage interstitial fluid load support in unconfined compression",
+      "venue": "Journal of Biomechanics",
+      "doi": "10.1016/s0021-9290(03)00231-8",
+      "pmid": "14614932",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Journal of Biomechanics; includes human patellofemoral samples, not only bovine"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Direct fluid-pressure measurement in human and bovine specimens with zone-by-zone comparison"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No commercial interest apparent from the record"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Ateshian laboratory, continuing the Soltz measurement programme"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Both hypotheses pre-stated and tested statistically; deep-zone (lower) values reported alongside surface values"
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "Journal of Biomechanics",
+      "verification_route": "pubmed",
+      "module": "physics"
+    },
+    {
+      "authors": [
+        "J. R. Levick"
+      ],
+      "year": 1979,
+      "title": "An investigation into the validity of subatmospheric pressure recordings from synovial fluid and their dependence on joint angle",
+      "venue": "The Journal of Physiology",
+      "doi": "10.1113/jphysiol.1979.sp012724",
+      "pmid": "458691",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "The Journal of Physiology; the standard reference for normal synovial fluid pressure"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Two independent measurement methods (perforated cannula and wick-in-needle) with artefact controls"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No commercial interest apparent from the record"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Levick's programme defined synovial fluid physiology (companion trans-synovial flow paper, same volume)"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Explicitly framed as testing whether subatmospheric readings were artefactual, and reports the checks"
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "The Journal of Physiology",
+      "verification_route": "pubmed",
+      "module": "physics"
+    },
+    {
+      "authors": [
+        "Ruhma Syeda",
+        "Jie Xu",
+        "Adrienne E Dubin",
+        "Bertrand Coste",
+        "Jayanti Mathur",
+        "Truc Huynh",
+        "Jason Matzen",
+        "Jianmin Lao",
+        "David C Tully",
+        "Ingo H Engels",
+        "H Michael Petrassi",
+        "Andrew M Schumacher",
+        "Mauricio Montal",
+        "Michael Bandell",
+        "Ardem Patapoutian"
+      ],
+      "year": 2015,
+      "title": "Chemical activation of the mechanotransduction channel Piezo1",
+      "venue": "eLife",
+      "doi": "10.7554/eLife.07369",
+      "pmid": "26001275",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Established mechanotransduction laboratory (Patapoutian) publishing in a major peer-reviewed journal"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Direct cell-based screening, electrophysiology, and purified-channel bilayer reconstitution"
+          },
+          "vested_interest": {
+            "status": "flag",
+            "note": "Several co-authors were industry (Novartis/GNF) screeners; compound-discovery interest disclosed by affiliation, no product at stake"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Authors include the group that originally cloned Piezo channels"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Reports selectivity limits (no Piezo2 activity) alongside positive results"
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "Peer-reviewed research article in eLife, indexed in PubMed/PMC (PMC4456433)",
+      "verification_route": "pubmed",
+      "module": "chemistry"
+    },
+    {
+      "authors": [
+        "Yanfeng Wang",
+        "Shaopeng Chi",
+        "Huifang Guo",
+        "Guang Li",
+        "Li Wang",
+        "Qiancheng Zhao",
+        "Yu Rao",
+        "Liansuo Zu",
+        "Wei He",
+        "Bailong Xiao"
+      ],
+      "year": 2018,
+      "title": "A lever-like transduction pathway for long-distance chemical- and mechano-gating of the mechanosensitive Piezo1 channel",
+      "venue": "Nature Communications",
+      "doi": "10.1038/s41467-018-03570-9",
+      "pmid": "29610524",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Peer-reviewed Nature Portfolio journal; senior author is a leading Piezo structural biologist"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Screening plus mutagenesis of the blade/beam transduction components the compounds require"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Academic laboratory; no commercial compound interest apparent"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Combined structural and functional characterisation of Piezo1"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Explicitly contrasts Jedi site/mechanism with Yoda1 rather than claiming a universal agonist"
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "Peer-reviewed research article in Nature Communications, indexed in PubMed/PMC (PMC5880808)",
+      "verification_route": "pubmed",
+      "module": "chemistry"
+    },
+    {
+      "authors": [
+        "Elizabeth L Evans",
+        "Kevin Cuthbertson",
+        "Naima Endesh",
+        "Baptiste Rode",
+        "Nicola M Blythe",
+        "Adam J Hyman",
+        "Sally J Hall",
+        "Hannah J Gaunt",
+        "Melanie J Ludlow",
+        "Richard Foster",
+        "David J Beech"
+      ],
+      "year": 2018,
+      "title": "Yoda1 analogue (Dooku1) which antagonizes Yoda1-evoked activation of Piezo1 and aortic relaxation",
+      "venue": "British Journal of Pharmacology",
+      "doi": "10.1111/bph.14188",
+      "pmid": "29498036",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Peer-reviewed pharmacology journal; Beech laboratory is an established ion-channel group"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Synthetic analogue series tested in overexpressing cells, native endothelium, and intact aortic rings"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Academic chemistry/pharmacology collaboration; no marketed product"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Medicinal chemistry plus vascular Piezo1 physiology in one team"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Paper itself reports the key negative result — no block of constitutive/mechanically evoked activity in this assay"
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "Peer-reviewed research paper in British Journal of Pharmacology, indexed in PubMed/PMC (PMC5913400)",
+      "verification_route": "pubmed",
+      "module": "chemistry"
+    },
+    {
+      "authors": [
+        "Chilman Bae",
+        "Frederick Sachs",
+        "Philip A Gottlieb"
+      ],
+      "year": 2011,
+      "title": "The mechanosensitive ion channel Piezo1 is inhibited by the peptide GsMTx4",
+      "venue": "Biochemistry",
+      "doi": "10.1021/bi200770q",
+      "pmid": "21696149",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Peer-reviewed ACS journal; Sachs/Gottlieb are originators of GsMTx4 mechanosensitive-channel work"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Outside-out and whole-cell patch clamp with binding/unbinding kinetics"
+          },
+          "vested_interest": {
+            "status": "flag",
+            "note": "Authors developed GsMTx4 as a tool/therapeutic peptide; interest is longstanding but methods and kinetics are fully reported"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Single-molecule biophysics group specialising in mechanosensitive channels"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Reports a negative control (no block of TREK-1) and configuration-dependent on-rates"
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "Peer-reviewed article in Biochemistry (ACS), indexed in PubMed/PMC (PMC3169095)",
+      "verification_route": "pubmed",
+      "module": "chemistry"
+    },
+    {
+      "authors": [
+        "Kevin S Thorneloe",
+        "Anthony C Sulpizio",
+        "Zuojun Lin",
+        "David J Figueroa",
+        "Angela K Clouse",
+        "Gerald P McCafferty",
+        "Tim P Chendrimada",
+        "Erin S R Lashinger",
+        "Earl Gordon",
+        "Louise Evans",
+        "Blake A Misajet",
+        "Douglas J Demarini",
+        "Josephine H Nation",
+        "Linda N Casillas",
+        "Robert W Marquis",
+        "Bartholomew J Votta",
+        "Steven A Sheardown",
+        "Xiaoping Xu",
+        "David P Brooks",
+        "Nicholas J Laping",
+        "Timothy D Westfall"
+      ],
+      "year": 2008,
+      "title": "N-((1S)-1-{[4-((2S)-2-{[(2,4-dichlorophenyl)sulfonyl]amino}-3-hydroxypropanoyl)-1-piperazinyl]carbonyl}-3-methylbutyl)-1-benzothiophene-2-carboxamide (GSK1016790A), a novel and potent transient receptor potential vanilloid 4 channel agonist induces urinary bladder contraction and hyperactivity: Part I",
+      "venue": "Journal of Pharmacology and Experimental Therapeutics",
+      "doi": "10.1124/jpet.108.139295",
+      "pmid": "18499743",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Peer-reviewed ASPET journal; compound subsequently adopted field-wide as the standard TRPV4 agonist"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Recombinant-cell potency plus knockout-controlled tissue pharmacology"
+          },
+          "vested_interest": {
+            "status": "flag",
+            "note": "All authors GlaxoSmithKline; this is the developer's own compound-characterisation paper"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "GSK TRPV4 programme team with knockout validation"
+          },
+          "neutrality": {
+            "status": "flag",
+            "note": "Developer-authored potency/selectivity claims; independently replicated widely since, but the primary record is in-house"
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "Peer-reviewed research article in JPET, indexed in PubMed",
+      "verification_route": "pubmed",
+      "module": "chemistry"
+    },
+    {
+      "authors": [
+        "Wouter Everaerts",
+        "Xiaoguang Zhen",
+        "Debapriya Ghosh",
+        "Joris Vriens",
+        "Thomas Gevaert",
+        "James P Gilbert",
+        "Neil J Hayward",
+        "Colleen R McNamara",
+        "Fenqin Xue",
+        "Magdalene M Moran",
+        "Timothy Strassmaier",
+        "Eda Uykal",
+        "Grzegorz Owsianik",
+        "Rudi Vennekens",
+        "Dirk De Ridder",
+        "Bernd Nilius",
+        "Christopher M Fanger",
+        "Thomas Voets"
+      ],
+      "year": 2010,
+      "title": "Inhibition of the cation channel TRPV4 improves bladder function in mice and rats with cyclophosphamide-induced cystitis",
+      "venue": "Proceedings of the National Academy of Sciences of the United States of America",
+      "doi": "10.1073/pnas.1005333107",
+      "pmid": "20956320",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Peer-reviewed PNAS paper from the Leuven TRP-channel group (Nilius/Voets)"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Patch clamp across three species' orthologues plus knockout-controlled in vivo efficacy"
+          },
+          "vested_interest": {
+            "status": "flag",
+            "note": "Several co-authors from Hydra Biosciences, the compound's developer; academic co-authors and knockout controls mitigate this"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Team includes leading TRPV4 physiologists"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "On-target claim is tested, not asserted — no effect in Trpv4−/− animals"
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "Peer-reviewed research article in PNAS, indexed in PubMed/PMC (PMC2973867)",
+      "verification_route": "pubmed",
+      "module": "chemistry"
+    },
+    {
+      "authors": [
+        "Kevin S Thorneloe",
+        "Mui Cheung",
+        "Weike Bao",
+        "Hasan Alsaid",
+        "Stephen Lenhard",
+        "Ming-Yuan Jian",
+        "Melissa Costell",
+        "Kristeen Maniscalco-Hauk",
+        "John A Krawiec",
+        "Alan Olzinski",
+        "Earl Gordon",
+        "Irina Lozinskaya",
+        "Lou Elefante",
+        "Pu Qin",
+        "Daniel S Matasic",
+        "Chris James",
+        "James Tunstead",
+        "Brian Donovan",
+        "Lorena Kallal",
+        "Anna Waszkiewicz",
+        "Kalindi Vaidya",
+        "Elizabeth A Davenport",
+        "Jonathan Larkin",
+        "Mark Burgert",
+        "Linda N Casillas",
+        "Robert W Marquis",
+        "Guosen Ye",
+        "Hilary S Eidam",
+        "Krista B Goodman",
+        "John R Toomey",
+        "Theresa J Roethke",
+        "Beat M Jucker",
+        "Christine G Schnackenberg",
+        "Mary I Townsley",
+        "John J Lepore",
+        "Robert N Willette"
+      ],
+      "year": 2012,
+      "title": "An orally active TRPV4 channel blocker prevents and resolves pulmonary edema induced by heart failure",
+      "venue": "Science Translational Medicine",
+      "doi": "10.1126/scitranslmed.3004276",
+      "pmid": "23136043",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Peer-reviewed Science family translational journal"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Recombinant and native-current pharmacology plus isolated-lung and in vivo heart-failure models across species"
+          },
+          "vested_interest": {
+            "status": "flag",
+            "note": "GlaxoSmithKline programme paper for its own development compound"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Same GSK TRPV4 team as the GSK1016790A work, with human HF lung expression data"
+          },
+          "neutrality": {
+            "status": "flag",
+            "note": "Developer-authored; framing is therapeutic-potential oriented, though pressure-driven oedema mechanism is directly tested"
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "Peer-reviewed research article in Science Translational Medicine, indexed in PubMed",
+      "verification_route": "pubmed",
+      "module": "chemistry"
+    },
+    {
+      "authors": [
+        "Yi Liu-Chittenden",
+        "Bo Huang",
+        "Joong Sup Shim",
+        "Qian Chen",
+        "Se-Jin Lee",
+        "Robert A Anders",
+        "Jun O Liu",
+        "Duojia Pan"
+      ],
+      "year": 2012,
+      "title": "Genetic and pharmacological disruption of the TEAD-YAP complex suppresses the oncogenic activity of YAP",
+      "venue": "Genes & Development",
+      "doi": "10.1101/gad.192856.112",
+      "pmid": "22677547",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Peer-reviewed Genes & Development paper from the Pan (Hippo pathway) laboratory"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Cell-based screen, co-immunoprecipitation, purified-protein binding, and two in vivo overgrowth models"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Academic (HHMI/Johns Hopkins) work on an already-marketed photosensitiser repurposed as a probe"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Senior author is a founder of Hippo–YAP biology"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Genetic (dominant-negative TEAD) and pharmacological arms converge, limiting compound-only artefacts"
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "Peer-reviewed research article in Genes & Development, indexed in PubMed/PMC (PMC3387657)",
+      "verification_route": "pubmed",
+      "module": "chemistry"
+    },
+    {
+      "authors": [
+        "Rebecca C Coll",
+        "Avril A B Robertson",
+        "Jae Jin Chae",
+        "Sarah C Higgins",
+        "Raúl Muñoz-Planillo",
+        "Marco C Inserra",
+        "Irina Vetter",
+        "Lara S Dungan",
+        "Brian G Monks",
+        "Andrea Stutz",
+        "Daniel E Croker",
+        "Mark S Butler",
+        "Moritz Haneklaus",
+        "Caroline E Sutton",
+        "Gabriel Núñez",
+        "Eicke Latz",
+        "Daniel L Kastner",
+        "Kingston H G Mills",
+        "Seth L Masters",
+        "Kate Schroder",
+        "Matthew A Cooper",
+        "Luke A J O'Neill"
+      ],
+      "year": 2015,
+      "title": "A small-molecule inhibitor of the NLRP3 inflammasome for the treatment of inflammatory diseases",
+      "venue": "Nature Medicine",
+      "doi": "10.1038/nm.3806",
+      "pmid": "25686105",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Peer-reviewed Nature Medicine paper from the O'Neill/Schroder inflammasome groups"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Head-to-head inflammasome selectivity panel plus in vivo and human ex vivo testing"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Academic groups at publication; no developer authorship (later commercial development postdates the paper)"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Authors are central figures in NLRP3 biology"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Selectivity is demonstrated against three other inflammasomes rather than claimed"
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "Peer-reviewed research article in Nature Medicine, indexed in PubMed/PMC (PMC4392179)",
+      "verification_route": "pubmed",
+      "module": "chemistry"
+    },
+    {
+      "authors": [
+        "Ayumi Kaneda",
+        "Toshihiro Seike",
+        "Tomohiro Danjo",
+        "Takahiro Nakajima",
+        "Nobumasa Otsubo",
+        "Daisuke Yamaguchi",
+        "Yoshiro Tsuji",
+        "Kaori Hamaguchi",
+        "Mai Yasunaga",
+        "Yoichi Nishiya",
+        "Michihiko Suzuki",
+        "Jun-Ichi Saito",
+        "Rie Yatsunami",
+        "Satoshi Nakamura",
+        "Yoshitaka Sekido",
+        "Kiyotoshi Mori"
+      ],
+      "year": 2020,
+      "title": "The novel potent TEAD inhibitor, K-975, inhibits YAP1/TAZ-TEAD protein-protein interactions and exerts an anti-tumor effect on malignant pleural mesothelioma",
+      "venue": "American Journal of Cancer Research",
+      "pmid": "33415007",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Peer-reviewed, PubMed-indexed journal; structure independently deposited as PDB 7CMM"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Crystallographic binding mode plus cell-free and cell-based interaction assays"
+          },
+          "vested_interest": {
+            "status": "flag",
+            "note": "Lead authors are Kyowa Kirin R&D, the compound's developer"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Medicinal chemistry, crystallography and disease-model teams combined"
+          },
+          "neutrality": {
+            "status": "flag",
+            "note": "Developer-authored efficacy framing in a cancer model; binding mechanism itself is structurally verified"
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "Peer-reviewed journal article indexed in PubMed/PMC (PMC7783735); PubMed record carries no DOI",
+      "verification_route": "pubmed",
+      "module": "chemistry"
+    },
+    {
+      "authors": [
+        "Fabien Vincent",
+        "Alejandra Acevedo",
+        "Margaret T. Nguyen",
+        "Michelle Dourado",
+        "Jeff DeFalco",
+        "Amy Gustafson",
+        "Peter Spiro",
+        "Daniel E. Emerling",
+        "Michael G. Kelly",
+        "Matthew A. J. Duncton"
+      ],
+      "year": 2009,
+      "title": "Identification and characterization of novel TRPV4 modulators",
+      "venue": "Biochemical and Biophysical Research Communications",
+      "doi": "10.1016/j.bbrc.2009.09.007",
+      "pmid": "19737537",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Peer-reviewed Elsevier journal; the discovery paper for the RN-series TRPV4 probes"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Electrophysiology and Ca2+-influx characterisation across human, rat and mouse TRPV4, including hypotonicity-activated currents"
+          },
+          "vested_interest": {
+            "status": "flag",
+            "note": "Authors were employees of Renovis, Inc. (an Evotec subsidiary) — an industry in-vitro pharmacology group characterising its own hits"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Specialist TRP-channel pharmacology team; senior author later wrote the field's TRPV4 agonist/antagonist review"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Selectivity panel reported in full, including the channels RN-1734 does not hit"
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "Peer-reviewed article in Biochemical and Biophysical Research Communications 389(3):490–494, indexed in PubMed",
+      "verification_route": "pubmed",
+      "module": "chemistry"
+    },
+    {
+      "authors": [
+        "Alison Hammond",
+        "Yeliz Prior",
+        "Sarah Cotterill",
+        "Chris Sutton",
+        "Elizabeth Camacho",
+        "Calvin Heal",
+        "Jo Adams",
+        "Yvonne Hough",
+        "Terence W. O'Neill",
+        "Jill Firth"
+      ],
+      "year": 2021,
+      "title": "Clinical and cost effectiveness of arthritis gloves in rheumatoid arthritis (A-GLOVES): randomised controlled trial with economic analysis",
+      "venue": "BMC Musculoskeletal Disorders",
+      "doi": "10.1186/s12891-020-03917-8",
+      "pmid": "33419426",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Large NIHR-funded multicentre RCT in an established BMC journal, trial registered ISRCTN25892131"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "206 randomised participants across 16 NHS sites, 12-week follow-up with validated hand pain/function outcomes"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funded by National Institute for Health Research, not a glove manufacturer; conclusion was against routine provision"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Authors are occupational therapy / rheumatology researchers at Salford/Manchester with prior systematic review on this exact intervention"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Placebo gloves controlled for warmth, isolating pressure itself; null result reported plainly"
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "Published in BMC Musculoskeletal Disorders, a peer-reviewed journal indexed in PubMed/PMC (PMC7792116)",
+      "verification_route": "pubmed",
+      "module": "treatments"
+    },
+    {
+      "authors": [
+        "Alison Hammond",
+        "Vivienne Jones",
+        "Yeliz Prior"
+      ],
+      "year": 2016,
+      "title": "The effects of compression gloves on hand symptoms and hand function in rheumatoid arthritis and hand osteoarthritis: a systematic review",
+      "venue": "Clinical Rehabilitation",
+      "doi": "10.1177/0269215515578296",
+      "pmid": "25802424",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Systematic review in a recognised rehabilitation journal, databases and PEDro quality scoring reported"
+          },
+          "ability_to_observe": {
+            "status": "flag",
+            "note": "Underlying trials were very small (total n=74) with moderate/low quality, limiting what the review could observe — flagged by the authors themselves"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Academic authors, no glove-industry funding reported in the record"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Same Salford group that later ran A-GLOVES; specialist hand/OT researchers"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Concluded evidence was inconclusive rather than overstating small positive swelling signal"
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "Published in Clinical Rehabilitation, a peer-reviewed journal indexed in PubMed",
+      "verification_route": "pubmed",
+      "module": "treatments"
+    },
+    {
+      "authors": [
+        "Tiago V. Pereira",
+        "Peter Jüni",
+        "Pakeezah Saadat",
+        "Dan Xing",
+        "Liang Yao",
+        "Pavlos Bobos",
+        "Arnav Agarwal",
+        "Cesar A. Hincapié",
+        "Bruno R. da Costa"
+      ],
+      "year": 2022,
+      "title": "Viscosupplementation for knee osteoarthritis: systematic review and meta-analysis",
+      "venue": "BMJ",
+      "doi": "10.1136/bmj-2022-069722",
+      "pmid": "36333100",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "BMJ systematic review with trial sequential analysis; authors state conclusive evidence of clinical equivalence since 2009"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "169 trials, 21,163 randomised participants, including unpublished trials from registries"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Academic synthesis finding against broad use of a commercial product class; no product-manufacturer conclusion favouring viscosupplementation"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Jüni/da Costa group are established meta-research and musculoskeletal trial methodologists"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Pre-specified main analysis restricted to large placebo-controlled trials and reported small-study/publication bias explicitly"
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "Published in BMJ, a peer-reviewed journal indexed in PubMed; PROSPERO-registered CRD42021236894",
+      "verification_route": "pubmed",
+      "module": "treatments"
+    },
+    {
+      "authors": [
+        "Anne W. S. Rutjes",
+        "Peter Jüni",
+        "Bruno R. da Costa",
+        "Sven Trelle",
+        "Eveline Nüesch",
+        "Stephan Reichenbach"
+      ],
+      "year": 2012,
+      "title": "Viscosupplementation for osteoarthritis of the knee: a systematic review and meta-analysis",
+      "venue": "Annals of Internal Medicine",
+      "doi": "10.7326/0003-4819-157-3-201208070-00473",
+      "pmid": "22868835",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Annals of Internal Medicine meta-analysis, widely cited predecessor to Pereira 2022"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "89 trials, 12,667 adults, with analyses stratified by trial size, blinding and publication status"
+          },
+          "vested_interest": {
+            "status": "flag",
+            "note": "Primary funding was Arco Foundation per the record, not industry, but the underlying viscosupplementation trials include industry-sponsored studies — the review itself shows larger effects in smaller/published trials, consistent with sponsor/publication bias in the primary literature"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Bern ISPM / clinical trials unit authors specialising in musculoskeletal meta-analysis"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Reported that benefit shrank to clinical irrelevance in large blinded trials and discouraged use"
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "Published in Annals of Internal Medicine, a peer-reviewed journal indexed in PubMed",
+      "verification_route": "pubmed",
+      "module": "treatments"
+    },
+    {
+      "authors": [
+        "Michelle T. Sit",
+        "Thomas W. Schmidt",
+        "Lance D. Edmonds",
+        "Jason A. Kelly",
+        "Karen M. Sky",
+        "Jennifer A. Thornton",
+        "Antoinette M. McNeary-Garvin",
+        "Stephen R. Thom",
+        "John B. Slade"
+      ],
+      "year": 2021,
+      "title": "The Effects of Hyperbaric Oxygen on Rheumatoid Arthritis: A Pilot Study",
+      "venue": "Journal of Clinical Rheumatology",
+      "doi": "10.1097/RHU.0000000000001540",
+      "pmid": "32947434",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "flag",
+            "note": "Peer-reviewed journal, but a small uncontrolled pilot/case series — low in the evidence hierarchy"
+          },
+          "ability_to_observe": {
+            "status": "flag",
+            "note": "Only 10 subjects, no control/sham hyperbaric arm, so placebo, regression to the mean and co-treatment cannot be excluded"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "US Air Force medical centre investigators; no commercial HBOT sponsor identified in the record"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Rheumatology and hyperbaric medicine authors including Thom, a hyperbaric physiology researcher"
+          },
+          "neutrality": {
+            "status": "flag",
+            "note": "Abstract conclusion states HBO2 'is effective' despite the uncontrolled design, though it does call for controlled research"
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "Published in Journal of Clinical Rheumatology, a peer-reviewed journal indexed in PubMed; registered NCT02984943",
+      "verification_route": "pubmed",
+      "module": "treatments"
+    },
+    {
+      "authors": [
+        "Adam Dulberger",
+        "John B. Slade",
+        "Jennifer A. Thornton",
+        "Antoinette McNeary-Garvin",
+        "Jason A. Kelly",
+        "Lance Edmonds"
+      ],
+      "year": 2023,
+      "title": "The effects of hyperbaric oxygen on MRI findings in rheumatoid arthritis: A pilot study",
+      "venue": "Undersea & Hyperbaric Medicine",
+      "doi": "10.22462/01.01.2023.19",
+      "pmid": "36820805",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "flag",
+            "note": "Specialist peer-reviewed journal, but again a 9-patient uncontrolled pilot expanding the Sit cohort"
+          },
+          "ability_to_observe": {
+            "status": "flag",
+            "note": "n=9, no comparator arm; 'no progression' over 6 months cannot be separated from natural history or concurrent DMARDs"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Same academic/military hyperbaric group as Sit 2021; no commercial sponsor identified in the record"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Uses RAMRIS, the standard OMERACT MRI scoring system for RA inflammation/damage"
+          },
+          "neutrality": {
+            "status": "flag",
+            "note": "Framing suggests HBO2 'may be useful as adjunctive or alternative' treatment on the basis of absence of progression alone"
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "Published in Undersea & Hyperbaric Medicine, a peer-reviewed journal indexed in PubMed",
+      "verification_route": "pubmed",
+      "module": "treatments"
+    },
+    {
+      "authors": [
+        "Nikolaos K. Paschos",
+        "Dimitrios Giotis",
+        "Khaled Abuhemoud",
+        "Anastasios D. Georgoulis"
+      ],
+      "year": 2014,
+      "title": "Effectiveness of aspiration in knee joint effusion management: a prospective randomized controlled study",
+      "venue": "Knee Surgery, Sports Traumatology, Arthroscopy",
+      "doi": "10.1007/s00167-013-2379-1",
+      "pmid": "23334623",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Prospective randomised controlled study, Level I therapeutic evidence per the journal record"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "167 consecutive patients randomised, with pain, ROM, oedema and analgesic use followed to end of follow-up"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Academic orthopaedic authors; no device/drug sponsor identified in the record"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Orthopaedic surgery group publishing on knee effusion management"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Reported the benefit as temporary and recommended aspiration mainly for diagnosis/immediate relief"
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "Published in Knee Surgery, Sports Traumatology, Arthroscopy, a peer-reviewed journal indexed in PubMed",
+      "verification_route": "pubmed",
+      "module": "treatments"
+    },
+    {
+      "authors": [
+        "David Andrew Rice",
+        "Peter John McNair",
+        "Gwyn Nancy Lewis",
+        "Nicola Dalbeth"
+      ],
+      "year": 2015,
+      "title": "The effects of joint aspiration and intra-articular corticosteroid injection on flexion reflex excitability, quadriceps strength and pain in individuals with knee synovitis: a prospective observational study",
+      "venue": "Arthritis Research & Therapy",
+      "doi": "10.1186/s13075-015-0711-5",
+      "pmid": "26215105",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Established rheumatology journal, prospective design with objective neurophysiological measures"
+          },
+          "ability_to_observe": {
+            "status": "flag",
+            "note": "Only 16 patients, observational and uncontrolled, and aspiration and steroid effects are partly inseparable after day 0"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Academic physiotherapy/rheumatology authors (Auckland); no commercial sponsor identified in the record"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Dalbeth is a senior rheumatologist; group specialises in arthrogenic muscle inhibition and effusion physiology"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Authors interpret cautiously as altered joint afferent output and note experimental effusion alone rarely causes pain"
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "Published in Arthritis Research & Therapy, a peer-reviewed open-access journal indexed in PubMed/PMC (PMC4517546)",
+      "verification_route": "pubmed",
+      "module": "treatments"
+    },
+    {
+      "authors": [
+        "Qingxi Zhang",
+        "Qiang Liu",
+        "Chutong Lin",
+        "Yangjin Baima",
+        "Hu Li",
+        "Hongqiang Gong",
+        "Jianhao Lin"
+      ],
+      "year": 2020,
+      "title": "The prevalence of rheumatoid arthritis in middle-aged and elderly people living in Naqu City, Tibet, Autonomous Region of China",
+      "venue": "Journal of Orthopaedic Surgery and Research",
+      "doi": "10.1186/s13018-020-01883-4",
+      "pmid": "32811526",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Peer-reviewed population-based cross-sectional survey with ethics approval and standard ACR/EULAR classification"
+          },
+          "ability_to_observe": {
+            "status": "flag",
+            "note": "Cross-sectional residence study: altitude is confounded by ethnicity, genetics, cold, occupation and healthcare access; only 782/1,458 completed all RA items"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Peking University / Tibet hospital academic authors; no commercial sponsor identified in the record"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Orthopaedic/rheumatology epidemiology group using trained examiners and laboratory tests"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Authors conclude prevalence is 'relatively higher' in Tibet without claiming altitude causation"
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "Published in Journal of Orthopaedic Surgery and Research, a peer-reviewed journal indexed in PubMed/PMC (PMC7436952)",
+      "verification_route": "pubmed",
+      "module": "treatments"
+    },
+    {
+      "authors": [
+        "Hiroaki Arima",
+        "Sweta Koirala",
+        "Kotaro Nema",
+        "Masayuki Nakano",
+        "Hiromu Ito",
+        "Kapil Madi Poudel",
+        "Kishor Pandey",
+        "Basu Dev Pandey",
+        "Taro Yamamoto"
+      ],
+      "year": 2022,
+      "title": "High prevalence of rheumatoid arthritis and its risk factors among Tibetan highlanders living in Tsarang, Mustang district of Nepal",
+      "venue": "Journal of Physiological Anthropology",
+      "doi": "10.1186/s40101-022-00283-3",
+      "pmid": "35366946",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Peer-reviewed journal article with biochemical measurements and standardised CDAI/ACR-EULAR scoring"
+          },
+          "ability_to_observe": {
+            "status": "flag",
+            "note": "Very small sample (n=77) in a single village, so prevalence estimates are imprecise and not generalisable; altitude, genetics and environment cannot be separated"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Nagasaki University international health / medical anthropology group; no commercial sponsor identified in the record"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Group has a sustained field programme in Mustang high-altitude physiology"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "HIF mechanism presented as a hypothesis ('may promote'), with environmental factors also discussed"
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "Published in Journal of Physiological Anthropology, a peer-reviewed journal indexed in PubMed/PMC (PMC8976395)",
+      "verification_route": "pubmed",
+      "module": "treatments"
+    },
+    {
+      "authors": [
+        "Martin Poller",
+        "Martin M. P. Schulz",
+        "Hendrik Schulze-Koops",
+        "Diego Kyburz",
+        "Johannes von Kempis",
+        "Ruediger B. Mueller"
+      ],
+      "year": 2024,
+      "title": "Does the Change of Weather Influence Disease Activity in Rheumatoid Arthritis Patients: Patients' Self-Assessment via WebApp",
+      "venue": "Journal of Clinical Medicine",
+      "doi": "10.3390/jcm13175336",
+      "pmid": "39274548",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Established academic rheumatology group (Basel, LMU Munich, St. Gallen) publishing in an indexed journal"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Prospective multicentre WebApp data with RAPID-3 anchored to clinical DAS28; weather-change quadrants pre-defined (±2 hPa / ±2 °C noise band)"
+          },
+          "vested_interest": {
+            "status": "flag",
+            "note": "Co-author M. M. P. Schulz is an AbbVie AG employee/stockholder and AbbVie sponsored the parent COmPASS study and participated in design/analysis (declared in the paper's conflict statement); direction of results (null) does not obviously serve the sponsor, but the interest is real"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Senior rheumatologists (Schulze-Koops, Kyburz, von Kempis) with RA outcomes expertise"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Authors report a result contradicting their own stated hypothesis (that worsening weather raises activity)"
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "Published in MDPI Journal of Clinical Medicine with received/revised/accepted dates (received 6 Jul 2024, accepted 25 Aug 2024) shown on the article; indexed in PubMed/PMC (PMC11395987)",
+      "verification_route": "pubmed",
+      "module": "epidemiology"
+    },
+    {
+      "authors": [
+        "Mathilde Pezot",
+        "Romane Lacoste-Badie",
+        "Sophie Tuffet",
+        "Alexandra Rousseau",
+        "Pascal Richette",
+        "Bruno Fautrel",
+        "Francis Berenbaum",
+        "Alice Courties",
+        "Jérémie Sellam"
+      ],
+      "year": 2025,
+      "title": "Association between weather features and symptoms in hand osteoarthritis: Results from the DIGICOD cohort",
+      "venue": "Osteoarthritis and Cartilage Open",
+      "doi": "10.1016/j.ocarto.2025.100639",
+      "pmid": "40662165",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "AP-HP Saint-Antoine / Sorbonne Université group (Sellam, Berenbaum, Richette, Fautrel) in the OARSI flagship open journal"
+          },
+          "ability_to_observe": {
+            "status": "flag",
+            "note": "Large, well-phenotyped cohort (n=377) but cross-sectional baseline design with a single 72-h weather window per patient — weak temporal resolution for a weather question"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Academic hospital cohort (DIGICOD); no industry sponsor role in the weather analysis reported"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Senior OA clinicians and trialists with a dedicated hand-OA cohort"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Published as a full paper superseding the group's own earlier, more positive EULAR/OARSI abstracts ('Patients are always right!'); the full analysis reports the weaker/null result"
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "Peer-reviewed OARSI journal (Elsevier); received 1 Dec 2024, accepted 2 Jun 2025; indexed in PubMed/PMC (PMC12256303) and DOAJ",
+      "verification_route": "pubmed",
+      "module": "epidemiology"
+    },
+    {
+      "authors": [
+        "Nelly Ziadé",
+        "Maria Bouzamel",
+        "Myriam Mrad-Nakhlé",
+        "Ghada Abi Karam",
+        "Ihsane Hmamouchi",
+        "Redouane Abouqal",
+        "Wehbeh Farah"
+      ],
+      "year": 2021,
+      "title": "Prospective correlational time-series analysis of the influence of weather and air pollution on joint pain in chronic rheumatic diseases",
+      "venue": "Clinical Rheumatology",
+      "doi": "10.1007/s10067-021-05735-2",
+      "pmid": "33860398",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Indexed Springer/ILAR journal; lead author is an established rheumatology researcher"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "True prospective daily-diary design over 12 months with co-located weather and pollution monitors and formal time-series analysis"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "No commercial sponsor interest apparent"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Multidisciplinary team including environmental-exposure researchers (Mrad-Nakhlé, Farah)"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Reports a pressure direction contrary to popular belief and separates weather from pollution effects"
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "Peer-reviewed Springer journal (ILAR's Clinical Rheumatology), indexed in PubMed",
+      "verification_route": "pubmed",
+      "module": "epidemiology"
+    },
+    {
+      "authors": [
+        "Ling Xin",
+        "Jian Liu",
+        "Wei Song",
+        "Yang Li",
+        "Yongjian Zhu"
+      ],
+      "year": 2026,
+      "title": "Protective role of summer acupoint application therapy on weather-triggered rheumatoid arthritis flares",
+      "venue": "One Health",
+      "doi": "10.1016/j.onehlt.2026.101574",
+      "pmid": "42774486",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Elsevier peer-reviewed journal, PubMed-indexed; authors at Anhui University of Chinese Medicine and Nanjing University"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Very large administrative dataset (9,261 patients, 12 years) with case-crossover self-matching and DLNM lag modelling — strong for the DTR→admission association itself"
+          },
+          "vested_interest": {
+            "status": "flag",
+            "note": "The study's framing promotes a traditional Chinese medicine intervention (summer acupoint application) delivered by the authors' own TCM hospitals; the weather–admission association is the robust part, the intervention claim is observational and institutionally aligned"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Team combines TCM hospital clinicians with a quantitative social-science co-author (Nanjing University) for the case-crossover/PSM analysis"
+          },
+          "neutrality": {
+            "status": "flag",
+            "note": "Title and conclusions foreground the protective-intervention claim over the exposure finding; the underlying DTR effect estimate is reported with full CIs and is consistent with prior Hefei work"
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "Peer-reviewed Elsevier journal (One Health); received 30 Jul 2026, revised 1 Sep 2026, accepted 11 Sep 2026; indexed in PubMed/PMC (PMC13594644)",
+      "verification_route": "pubmed",
+      "module": "epidemiology"
+    },
+    {
+      "authors": [
+        "Zhe Ye",
+        "Benjun Ye",
+        "Zilin Ming",
+        "Jicheng Shu",
+        "Changqing Xia",
+        "Lijian Xu",
+        "Yong Wan",
+        "Zizhuang Wei"
+      ],
+      "year": 2024,
+      "title": "Forecasting rheumatoid arthritis patient arrivals by including meteorological factors and air pollutants",
+      "venue": "Scientific Reports",
+      "doi": "10.1038/s41598-024-67694-3",
+      "pmid": "39090144",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Scientific Reports (Nature Portfolio), PubMed-indexed"
+          },
+          "ability_to_observe": {
+            "status": "flag",
+            "note": "Single-hospital arrival counts (2,422 patients) with monthly-averaged environmental inputs; demonstrates predictive signal, not exposure–response — cannot identify which weather variable drives arrivals"
+          },
+          "vested_interest": {
+            "status": "flag",
+            "note": "Senior author is at Huawei Technologies' algorithms department; the paper advocates a deep-learning product-style solution, a mild methods-promotion interest"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Clinician–engineer team appropriate to a forecasting-methods paper"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Reports benchmark comparisons transparently, including splits where traditional models degrade"
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "Peer-reviewed Nature Portfolio journal (Scientific Reports); received 4 Jan 2024, accepted 15 Jul 2024; indexed in PubMed/PMC (PMC11294361)",
+      "verification_route": "pubmed",
+      "module": "epidemiology"
+    },
+    {
+      "authors": [
+        "David M. Schultz",
+        "Anna L. Beukenhorst",
+        "Belay Birlie Yimer",
+        "Louise Cook",
+        "Huai Leng Pisaniello",
+        "Thomas House",
+        "Carolyn Gamble",
+        "Jamie C. Sergeant",
+        "John McBeth",
+        "William G. Dixon"
+      ],
+      "year": 2020,
+      "title": "Weather Patterns Associated with Pain in Chronic-Pain Sufferers",
+      "venue": "Bulletin of the American Meteorological Society",
+      "doi": "10.1175/BAMS-D-19-0265.1",
+      "pmid": null,
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "BAMS is the AMS flagship bulletin; team is the original Cloudy investigator group (Manchester)"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Uses the full Cloudy citizen-science dataset with formal synoptic climatology/compositing rather than single-station correlations"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Academic (Versus Arthritis-funded programme); no commercial interest"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Led by a professor of atmospheric science (Schultz) with the Cloudy epidemiology team — the meteorology is done by meteorologists"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Descriptive compositing of the team's own dataset; findings consistent with, and constrained by, the primary analysis"
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "Peer-reviewed journal of the American Meteorological Society (BAMS); bibliographic record held by the University of Southampton ePrints repository and EBSCO",
+      "verification_route": "EBSCO record + University of Southampton ePrints repository (journal not MEDLINE-indexed; no PMID)",
+      "module": "epidemiology"
+    },
+    {
+      "authors": [
+        "Claire L. Little",
+        "David M. Schultz",
+        "Belay B. Yimer",
+        "Anna L. Beukenhorst"
+      ],
+      "year": 2024,
+      "title": "How Being Inside or Outside of Buildings Affects the Causal Relationship between Weather and Pain among People Living with Chronic Pain",
+      "venue": "Weather, Climate, and Society",
+      "doi": "10.1175/WCAS-D-23-0068.1",
+      "pmid": null,
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "AMS peer-reviewed journal; authors are core Cloudy team members (Manchester Centre for Epidemiology Versus Arthritis; Harvard biostatistics)"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Large app dataset with a variable (daily time outdoors) the primary study also collected; explicit DAG-based causal framework"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Academic; no commercial interest"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Team spans atmospheric science, epidemiology and biostatistics; the causal-inference framing is the paper's stated contribution"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Result complicates the team's own headline weather–pain story (implicates exposure behaviour), which they report plainly"
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "Peer-reviewed American Meteorological Society journal; University of Manchester Research Explorer lists it as a peer-reviewed article (published 26 Jun 2024); a preprint version is on arXiv (2401.17678)",
+      "verification_route": "EBSCO journal record + University of Manchester Research Explorer (journal not MEDLINE-indexed; no PMID)",
+      "module": "epidemiology"
+    },
+    {
+      "authors": [
+        "Adam H Szmelter",
+        "Giulia Venturini",
+        "Rana J Abbed",
+        "Manny O Acheampong",
+        "David T Eddington"
+      ],
+      "year": 2023,
+      "title": "Emulating clinical pressure waveforms in cell culture using an Arduino-controlled millifluidic 3D-printed platform for 96-well plates",
+      "venue": "Lab on a Chip",
+      "doi": "10.1039/d2lc00970f",
+      "pmid": "36727452",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Established RSC journal; University of Illinois Chicago biomedical engineering group"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Lowest demonstrated waveform (12/8 mmHg ≈ 1.6/1.1 kPa) and 10 mmHg static floor sit inside the weather-scale band (~1–3 kPa); per-well pressure was directly sensor-validated against input over 0–50 psi"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Academic open-hardware design built from off-the-shelf parts; no vendor product being sold"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Eddington lab specialises in in-vitro gaseous/pressure microenvironments"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Reports a null-ish biological result (pathologic pressures did not inhibit proliferation) rather than overselling effects"
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "Peer-reviewed article in Lab on a Chip (RSC), indexed in PubMed/PMC (PMC9979247)",
+      "verification_route": "pubmed",
+      "module": "methods"
+    },
+    {
+      "authors": [
+        "P Becquart",
+        "M Cruel",
+        "T Hoc",
+        "L Sudre",
+        "K Pernelle",
+        "R Bizios",
+        "D Logeart-Avramoglou",
+        "H Petite",
+        "M Bensidhoum"
+      ],
+      "year": 2016,
+      "title": "Human mesenchymal stem cell responses to hydrostatic pressure and shear stress",
+      "venue": "European Cells and Materials",
+      "doi": "10.22203/ecm.v031a11",
+      "pmid": "26895242",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Established journal (eCM), Paris bone-bioengineering laboratory"
+          },
+          "ability_to_observe": {
+            "status": "flag",
+            "note": "Hardware range (from 0 Pa gauge) in principle reaches weather-scale increments, but the demonstrated biology used 50 kPa — ~20–50× a weather swing — so low-end sensitivity is unproven"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Academic custom-built rig; no commercial product"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Team spans cell biology and mechanics (Hoc, Pernelle) with prior pressure-rig designs cited"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Reports hydrostatic pressure as the weaker stimulus versus shear, against the paper's own framing"
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "Peer-reviewed article in European Cells and Materials (vol. 31, 160–173), indexed in PubMed",
+      "verification_route": "pubmed",
+      "module": "methods"
+    },
+    {
+      "authors": [
+        "Benjamin J Hindson",
+        "Kevin D Ness",
+        "Donald A Masquelier",
+        "Phillip Belgrader",
+        "Nicholas J Heredia",
+        "Anthony J Makarewicz",
+        "Isaac J Bright",
+        "Michael Y Lucero",
+        "Amy L Hiddessen",
+        "Tina C Legler",
+        "Tyler K Kitano",
+        "Michael R Hodel",
+        "Jonathan F Petersen",
+        "Paul W Wyatt",
+        "Erin R Steenblock",
+        "Pallavi H Shah",
+        "Luc J Bousse",
+        "Camille B Troup",
+        "Jeffrey C Mellen",
+        "Dean K Wittmann",
+        "Nicholas G Erndt",
+        "Thomas H Cauley",
+        "Ryan T Koehler",
+        "Austin P So",
+        "Simant Dube",
+        "Klint A Rose",
+        "Luz Montesclaros",
+        "Shenglong Wang",
+        "David P Stumbo",
+        "Shawn P Hodges",
+        "Steven Romine",
+        "Fred P Milanovich",
+        "Helen E White",
+        "John F Regan",
+        "George A Karlin-Neumann",
+        "Christopher M Hindson",
+        "Serge Saxonov",
+        "Bill W Colston"
+      ],
+      "year": 2011,
+      "title": "High-Throughput Droplet Digital PCR System for Absolute Quantitation of DNA Copy Number",
+      "venue": "Analytical Chemistry",
+      "doi": "10.1021/ac202028g",
+      "pmid": "22035192",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Analytical Chemistry is the field's flagship measurement journal; paper is the canonical ddPCR citation"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Partition counts and detection limits are directly measured, not modelled"
+          },
+          "vested_interest": {
+            "status": "flag",
+            "note": "Authors were Bio-Rad/QuantaLife employees developing the commercial ddPCR system the paper introduces; performance claims are vendor-originated"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Team built the instrument being described"
+          },
+          "neutrality": {
+            "status": "flag",
+            "note": "Framed as a product-enabling demonstration; independent confirmation is supplied by Pinheiro et al. (entry 42)"
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "Peer-reviewed article in Analytical Chemistry (ACS), 83(22):8604–8610, indexed in PubMed/PMC (PMC3216358)",
+      "verification_route": "pubmed",
+      "module": "methods"
+    },
+    {
+      "authors": [
+        "Leonardo B Pinheiro",
+        "Victoria A Coleman",
+        "Christopher M Hindson",
+        "Jan Herrmann",
+        "Benjamin J Hindson",
+        "Somanath Bhat",
+        "Kerry R Emslie"
+      ],
+      "year": 2012,
+      "title": "Evaluation of a Droplet Digital Polymerase Chain Reaction Format for DNA Copy Number Quantification",
+      "venue": "Analytical Chemistry",
+      "doi": "10.1021/ac202578x",
+      "pmid": "22122760",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Lead institution is Australia's National Measurement Institute; Analytical Chemistry, peer-reviewed"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Uncertainty budget and linearity measured against an independent chamber-dPCR method"
+          },
+          "vested_interest": {
+            "status": "flag",
+            "note": "Lead authors are independent metrologists, but two co-authors (C.M. and B.J. Hindson) are Bio-Rad system developers"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Metrology institute whose remit is exactly measurement traceability and uncertainty"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Reports performance limits and uncertainties, not marketing claims"
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "Peer-reviewed article in Analytical Chemistry, 84(2):1003–1011, indexed in PubMed",
+      "verification_route": "pubmed",
+      "module": "methods"
+    },
+    {
+      "authors": [
+        "Sean C Taylor",
+        "Genevieve Laperriere",
+        "Hugo Germain"
+      ],
+      "year": 2017,
+      "title": "Droplet Digital PCR versus qPCR for gene expression analysis with low abundant targets: from variable nonsense to publication quality data",
+      "venue": "Scientific Reports",
+      "doi": "10.1038/s41598-017-02217-x",
+      "pmid": "28546538",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Scientific Reports, widely cited methods comparison"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Uses well-characterised synthetic DNA at defined dilutions under identical conditions on both platforms, so the ≤2-fold comparison is directly observable"
+          },
+          "vested_interest": {
+            "status": "flag",
+            "note": "First/corresponding author is a Bio-Rad employee and Bio-Rad is the ddPCR vendor; the comparison favours the vendor's platform"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Author's prior ddPCR optimisation work (J Virol Methods 2015) is part of the methods literature"
+          },
+          "neutrality": {
+            "status": "flag",
+            "note": "Vendor authorship plus a polemical title; conclusions should be weighted with the independent Pinheiro evaluation (entry 42)"
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "Peer-reviewed article in Scientific Reports 7:2409, indexed in PubMed/PMC (PMC5445070)",
+      "verification_route": "pubmed",
+      "module": "methods"
+    },
+    {
+      "authors": [
+        "Mario Rothbauer",
+        "Gregor Höll",
+        "Christoph Eilenberger",
+        "Sebastian R A Kratz",
+        "Bilal Farooq",
+        "Patrick Schuller",
+        "Isabel Olmos Calvo",
+        "Ruth A Byrne",
+        "Brigitte Meyer",
+        "Birgit Niederreiter",
+        "Seta Küpcü",
+        "Florian Sevelda",
+        "Johannes Holinka",
+        "Oliver Hayden",
+        "Sandro F Tedde",
+        "Hans P Kiener",
+        "Peter Ertl"
+      ],
+      "year": 2020,
+      "title": "Monitoring tissue-level remodelling during inflammatory arthritis using a three-dimensional synovium-on-a-chip with non-invasive light scattering biosensing",
+      "venue": "Lab on a Chip",
+      "doi": "10.1039/c9lc01097a",
+      "pmid": "32219235",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Lab on a Chip (RSC); TU Wien / Medical University of Vienna group that originated synovial organoid culture (Kiener)"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Demonstrated sensitivity to a tissue-level inflammatory stimulus within 2 days in the exact target tissue type (RA synovium)"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Academic consortium; sensor co-authors (Siemens) contributed detection hardware but no product claim drives the biology"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Combines the synovial micromass/organoid originators with an established organ-on-chip engineering group"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Methods-establishment paper; claims limited to detection of remodelling"
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "Peer-reviewed article in Lab on a Chip, 20(8):1461–1471, indexed in PubMed",
+      "verification_route": "pubmed",
+      "module": "methods"
+    },
+    {
+      "authors": [
+        "Mario Rothbauer",
+        "Ruth A Byrne",
+        "Silvia Schobesberger",
+        "Isabel Olmos Calvo",
+        "Anita Fischer",
+        "Eva I Reihs",
+        "Sarah Spitz",
+        "Barbara Bachmann",
+        "Florian Sevelda",
+        "Johannes Holinka",
+        "Wolfgang Holnthoner",
+        "Heinz Redl",
+        "Stefan Toegel",
+        "Reinhard Windhager",
+        "Hans P Kiener",
+        "Peter Ertl"
+      ],
+      "year": 2021,
+      "title": "Establishment of a human three-dimensional chip-based chondro-synovial coculture joint model for reciprocal cross talk studies in arthritis research",
+      "venue": "Lab on a Chip",
+      "doi": "10.1039/d1lc00130b",
+      "pmid": "34505620",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Same peer-reviewed RSC journal and Vienna consortium as entry 44"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Cytokine readouts demonstrably distinguish coculture from monoculture, i.e. the system registers tissue–tissue signalling, not just cell-autonomous responses"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Academic model-development work; no commercial platform being marketed"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Builds directly on the group's validated synovial organoid method"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Reports where coculture helps and its control comparisons explicitly"
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "Peer-reviewed article in Lab on a Chip, 21(21):4128–4143, indexed in PubMed",
+      "verification_route": "pubmed",
+      "module": "methods"
+    },
+    {
+      "authors": [
+        "Carlo Alberto Paggi",
+        "Jan Hendriks",
+        "Marcel Karperien",
+        "Séverine Le Gac"
+      ],
+      "year": 2022,
+      "title": "Emulating the chondrocyte microenvironment using multi-directional mechanical stimulation in a cartilage-on-chip",
+      "venue": "Lab on a Chip",
+      "doi": "10.1039/d1lc01069g",
+      "pmid": "35352723",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Lab on a Chip; University of Twente Organ-on-Chip Centre"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Cytokine (IL-6) response to mechanical input measured on-chip within 24 h, demonstrating a mechanics→inflammation readout in a chip format"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Academic platform paper; no vendor interest identified"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Karperien (cartilage biology) and Le Gac (microfluidics) are established in their respective halves of the system"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Reports a selective response (IL-6 up, IL-1β/TNF-α flat) rather than a blanket effect"
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "Peer-reviewed article in Lab on a Chip, 22(9):1815–1828, indexed in PubMed",
+      "verification_route": "pubmed",
+      "module": "methods"
+    },
+    {
+      "authors": [
+        "R A Bader",
+        "K L Wagoner"
+      ],
+      "year": 2010,
+      "title": "Modulation of the response of rheumatoid arthritis synovial fibroblasts to proinflammatory stimulants with cyclic tensile strain",
+      "venue": "Cytokine",
+      "doi": "10.1016/j.cyto.2010.03.015",
+      "pmid": "20399680",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Cytokine (Elsevier), MEDLINE-indexed; Syracuse biomedical engineering group"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Uses the exact target cell type (primary RA synovial fibroblasts) and a multiplex cytokine panel covering IL6/IL8/CCL2"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Flexcell is used as a tool, not authored or promoted by its manufacturer"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Biomedical engineering lab working on synovial mechanobiology"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Emphasises variability and non-analogous primary vs immortalised responses, and calls for more work — a cautionary, not promotional, conclusion"
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "Peer-reviewed article in Cytokine, 51(1):35–41, indexed for MEDLINE in PubMed",
+      "verification_route": "pubmed",
+      "module": "methods"
+    },
+    {
+      "authors": [
+        "J Hallas",
+        "A J Janvier",
+        "K F Hoettges",
+        "J R Henstock"
+      ],
+      "year": 2023,
+      "title": "Pneumatic piston hydrostatic bioreactor for cartilage tissue engineering",
+      "venue": "Instrumentation Science & Technology",
+      "doi": "10.1080/10739149.2022.2124418",
+      "pmid": "36998771",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Peer-reviewed instrumentation journal; MRC–Versus Arthritis centre (CIMA), University of Liverpool"
+          },
+          "ability_to_observe": {
+            "status": "flag",
+            "note": "Amplitude is user-defined across 0–400 kPa so weather-scale setpoints are within range, but resolution/accuracy at the 1–3 kPa bottom of the range is not characterised in the paper"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Explicitly an open-design, anti-vendor-lock-in build using commodity components and open-source software"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Team pairs musculoskeletal biologists with an electrical-engineering co-author for the control system"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Design and limitations published openly for replication"
+          }
+        },
+        "overall": "flagged"
+      },
+      "peer_reviewed_basis": "Peer-reviewed article in Instrumentation Science & Technology, 51(3):273–289, indexed in PubMed/PMC (PMC10041975)",
+      "verification_route": "pubmed",
+      "module": "methods"
+    },
+    {
+      "authors": [
+        "Christoph A. Haselwandter",
+        "Yusong R. Guo",
+        "Ziao Fu",
+        "Roderick MacKinnon"
+      ],
+      "year": 2022,
+      "title": "Quantitative prediction and measurement of Piezo's membrane footprint",
+      "venue": "Proceedings of the National Academy of Sciences of the United States of America",
+      "doi": "10.1073/pnas.2208027119",
+      "pmid": "36166475",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Published in Proceedings of the National Academy of Sciences of the United States of America, a peer-reviewed journal indexed in PubMed (PMID 36166475)."
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report (Journal Article, Research Support, N.I.H., Extramural): the authors present data or analysis they produced themselves."
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Funding recorded on PubMed is NIGMS/NIH (R01 GM043949) and HHMI; no commercial-company author affiliation is recorded for this article."
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Proceedings of the National Academy of Sciences of the United States of America publishes peer-reviewed work in this article's research area, and the authors publish in that field."
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard peer-reviewed article presenting evidence and methods; PubMed lists no editorial, comment, or advocacy publication type for it."
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "PubMed-indexed journal article (PMID 36166475); Proceedings of the National Academy of Sciences of the United States of America is a peer-reviewed journal.",
+      "verification_route": "pubmed",
+      "module": "physics"
     }
   ],
   "gap_assessment": {

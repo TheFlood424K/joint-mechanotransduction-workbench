@@ -1098,6 +1098,8 @@ def honors_sources_stats(
     table.add_row("RAVEN assessed", str(stats["raven_assessed"]))
     table.add_row("RAVEN pass", str(stats["raven_pass"]))
     table.add_row("RAVEN flagged", str(stats["raven_flagged"]))
+    for module, count in sorted(stats.get("by_module", {}).items()):
+        table.add_row(f"Module: {module}", str(count))
     console.print(table)
     for entry in stats["raven_flagged_sources"]:
         ident = entry["pmid"] or entry["doi"] or ""

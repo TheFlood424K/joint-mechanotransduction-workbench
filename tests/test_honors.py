@@ -834,13 +834,19 @@ def test_sources_seed_loads_full_library(tmp_path: Path):
     # a Dec 2 forward-citation chase then added 3 more peer-reviewed
     # sources (Kondo 2023, Savadipour 2023, Guo 2024) for 115; the
     # second Dec 2 mining pass then seeded Shen 2026 (gout PIEZO1,
-    # verified on PubMed) for 116.
-    assert loaded == 116
-    assert len(store.sources) == 116
+    # verified on PubMed) for 116; the Dec 3 mining pass 2 then added
+    # 49 peer-reviewed sources for the other modules (physics,
+    # chemistry, treatments, epidemiology, methods), including the
+    # Haselwandter 2022 membrane-footprint companion verified by
+    # PubMed efetch, for 165.
+    assert loaded == 165
+    assert len(store.sources) == 165
     pmids = {s.pmid for s in store.sources if s.pmid}
     # Qu 2021 has no PMID; the Farrell 2026 bioRxiv preprint does (its
-    # PubMed record is typed "Preprint"), so 107 PMIDs over 116 sources.
-    assert len(pmids) == 107
+    # PubMed record is typed "Preprint"); mining pass 2's two AMS
+    # epidemiology papers (Schultz 2020, Little 2024) are not
+    # MEDLINE-indexed and carry DOIs only, so 154 PMIDs over 165.
+    assert len(pmids) == 154
     # Spot-check one source from each collection and each addendum angle
     assert "31667359" in pmids  # Dixon 2019 (packet, epidemiology)
     assert "9462173" in pmids  # Jawed/Gaffney 1997 (packet, Section 4)
@@ -864,11 +870,18 @@ def test_sources_seed_loads_full_library(tmp_path: Path):
     assert "37459546" in pmids  # Savadipour 2023 (PIEZO1 membrane-stretch threshold)
     assert "38486990" in pmids  # Guo 2024 (GRK2/SAV1/YAP in RA FLS)
     assert "41790423" in pmids  # Shen 2026 (gout, macrophage PIEZO1)
+    # Mining pass 2 (Dec 3): one spot-check per module
+    assert "31577940" in pmids  # Cox 2019 (physics, Piezo1 tension thresholds)
+    assert "26001275" in pmids  # Syeda 2015 (chemistry, Yoda1)
+    assert "33419426" in pmids  # Hammond 2021 (treatments, A-GLOVES)
+    assert "39090144" in pmids  # Ye 2024 (epidemiology, RA arrivals forecast)
+    assert "36727452" in pmids  # Szmelter 2023 (methods, pressure-waveform platform)
+    assert "36166475" in pmids  # Haselwandter 2022 (physics, footprint companion)
     qu = [s for s in store.sources if s.doi == "10.12307/2021.114"]
     assert len(qu) == 1 and qu[0].pmid is None
     assert qu[0].verification_route.startswith("publisher")
     stats = store.stats()
-    assert stats["total"] == 116
+    assert stats["total"] == 165
     assert stats["meets_30"] is True
     assert stats["meets_peer_reviewed"] is True
     # Idempotent
@@ -892,11 +905,13 @@ def test_sources_seed_raven_assessments(tmp_path: Path):
         assert source.peer_reviewed_basis
         assert source.verification_route
     stats = store.stats()
-    assert stats["raven_assessed"] == 116
-    assert stats["raven_pass"] == 92
-    assert stats["raven_flagged"] == 24
-    assert stats["raven_pass"] + stats["raven_flagged"] == 116
-    assert stats["peer_reviewed_pct"] == 92.2
+    assert stats["raven_assessed"] == 165
+    # Mining pass 2 split evenly (24 pass / 24 flagged) and its bonus
+    # entry passes, taking the library to 117 pass / 48 flagged.
+    assert stats["raven_pass"] == 117
+    assert stats["raven_flagged"] == 48
+    assert stats["raven_pass"] + stats["raven_flagged"] == 165
+    assert stats["peer_reviewed_pct"] == 94.5
     flagged = {entry["pmid"]: entry for entry in stats["raven_flagged_sources"]}
     # A narrative review is secondary synthesis: flagged on ability to
     # observe, honestly, and kept in the library.
@@ -929,15 +944,15 @@ def test_sources_seed_refreshes_assessments_on_existing_entries(tmp_path: Path):
         )
     )
     loaded = load_seed_sources(store)
-    assert loaded == 115  # the other 115 seed sources are new
-    assert len(store.sources) == 116
+    assert loaded == 164  # the other 164 seed sources are new
+    assert len(store.sources) == 165
     refreshed = next(s for s in store.sources if s.pmid == "10384145")
     assert refreshed.raven is not None
     assert refreshed.raven.overall == "pass"
     assert refreshed.peer_reviewed_basis
     # And a further seed run changes nothing.
     assert load_seed_sources(store) == 0
-    assert store.stats()["raven_assessed"] == 116
+    assert store.stats()["raven_assessed"] == 165
 
 
 def test_sources_seed_nonpeer_tier(tmp_path: Path):
@@ -962,10 +977,12 @@ def test_sources_seed_nonpeer_tier(tmp_path: Path):
         assert "reputation" in source.raven.flags()
     stats = store.stats()
     assert stats["non_peer_reviewed"] == 9
-    assert stats["non_peer_reviewed_pct"] == 7.8
+    # Mining pass 2 (Dec 3) added only peer-reviewed sources, so the
+    # tier's share of the library fell from 7.8% to 5.5%.
+    assert stats["non_peer_reviewed_pct"] == 5.5
     # The tier leaves the contract's >= 70% peer-reviewed rule intact.
-    assert stats["peer_reviewed"] == 107
-    assert stats["peer_reviewed_pct"] == 92.2
+    assert stats["peer_reviewed"] == 156
+    assert stats["peer_reviewed_pct"] == 94.5
     assert stats["meets_peer_reviewed"] is True
     # The Farrell ORS 2024 abstract additionally discloses senior-author
     # industry relationships: flagged on vested interest as well.
@@ -975,6 +992,40 @@ def test_sources_seed_nonpeer_tier(tmp_path: Path):
     # organoids under a real pressure stimulus with an IL6 readout.
     dalix = next(s for s in nonpeer if s.authors and s.authors[0] == "E Dalix")
     assert dalix.year == 2023 and "1713" in dalix.venue
+
+
+def test_sources_seed_mining_pass2_modules(tmp_path: Path):
+    store = SourceStore(tmp_path / "sources.json")
+    load_seed_sources(store)
+    # Mining pass 2 (Dec 3, 2026) covered the modules the first pass
+    # did not: physics, chemistry/pharmacology, treatments,
+    # epidemiology, and methods. All 49 entries are peer-reviewed and
+    # carry a module tag; the original 116 predate the tag.
+    tagged = [s for s in store.sources if s.module]
+    assert len(tagged) == 49
+    assert all(s.peer_reviewed for s in tagged)
+    assert store.stats()["by_module"] == {
+        "physics": 11,  # 10 pass-2 entries + the Haselwandter companion
+        "chemistry": 11,
+        "treatments": 10,
+        "epidemiology": 7,
+        "methods": 10,
+    }
+    # The two AMS epidemiology papers are not MEDLINE-indexed: they
+    # carry a DOI and no PMID, with the route recorded honestly.
+    for doi in ("10.1175/BAMS-D-19-0265.1", "10.1175/WCAS-D-23-0068.1"):
+        entry = next(s for s in store.sources if s.doi == doi)
+        assert entry.pmid is None
+        assert entry.module == "epidemiology"
+        assert "MEDLINE" in entry.verification_route
+    # Kaneda 2020 (K-975) is the reverse case: a PMID whose PubMed
+    # record carries no DOI.
+    kaneda = next(s for s in store.sources if s.pmid == "33415007")
+    assert kaneda.doi is None and kaneda.module == "chemistry"
+    # Developer-authored compound papers keep their vested-interest
+    # flags rather than being passed silently.
+    gsk = next(s for s in store.sources if s.pmid == "18499743")
+    assert "vested_interest" in gsk.raven.flags()
 
 
 # ---------------------------------------------------------------------------
