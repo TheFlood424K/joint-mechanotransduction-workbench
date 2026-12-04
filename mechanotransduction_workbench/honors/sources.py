@@ -26,6 +26,17 @@ the project's other modules — physics, chemistry/pharmacology,
 treatments, epidemiology, and methods — each carrying a ``module``
 tag (the original 116 sources predate the tag and carry ``None``).
 ``stats()`` reports the per-module counts alongside the totals.
+
+A Dec 3, 2026 shear-stress deep dive then added 5 more peer-reviewed
+sources, also module-tagged (physics 4, chemistry 1): the Palo Alto
+fluid-shear pair (Smith 1995, the apparatus paper, PMID 8544017;
+Mohtai 1996, IL-6 induction at 1.6 Pa, PMID 8618168), Wang 2010 on
+the COX-2/PGE2/EP2-EP3 route from shear to IL-6 (PMID 20516073),
+Estell 2017 on synoviocyte shear sensing (PMID 28716465), and Piluso
+2025 on synovial fibroblasts in a synovium-on-chip model (DOI-only;
+its journal is not MEDLINE-indexed). The deep dive's two other key
+papers — Takahashi 1998 (PMID 9709180) and Kunitomo 2009 (PMID
+19997826) — were already in the library and were not duplicated.
 """
 
 from __future__ import annotations

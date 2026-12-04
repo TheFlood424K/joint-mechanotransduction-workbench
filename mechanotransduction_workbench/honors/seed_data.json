@@ -7856,6 +7856,239 @@
       "peer_reviewed_basis": "PubMed-indexed journal article (PMID 36166475); Proceedings of the National Academy of Sciences of the United States of America is a peer-reviewed journal.",
       "verification_route": "pubmed",
       "module": "physics"
+    },
+    {
+      "authors": [
+        "M. Mohtai",
+        "M. K. Gupta",
+        "B. Donlon",
+        "B. Ellison",
+        "J. Cooke",
+        "G. Gibbons",
+        "D. J. Schurman",
+        "R. Lane Smith"
+      ],
+      "year": 1996,
+      "title": "Expression of interleukin-6 in osteoarthritic chondrocytes and effects of fluid-induced shear on this expression in normal human chondrocytes in vitro",
+      "venue": "Journal of Orthopaedic Research",
+      "doi": "10.1002/jor.1100140112",
+      "pmid": "8618168",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Journal of Orthopaedic Research (Orthopaedic Research Society journal, Wiley); VA Palo Alto / Stanford cartilage group (Schurman, Smith, Carter)"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report: the authors applied defined fluid shear to primary human chondrocytes and measured IL-6 mRNA (Northern blot, 4-fold at 1 h, 10-15-fold at 48 h) and protein (9-10-fold) themselves"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Veterans Affairs / academic affiliations on the record; no commercial interest apparent"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Established cartilage mechanobiology group; the senior authors built the shear apparatus used across this literature"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Reports the response's specificity plainly: IL-1alpha, IL-1beta and TNF-alpha mRNAs were not detected, and the fibroblast control responded differently"
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "Journal of Orthopaedic Research",
+      "verification_route": "pubmed",
+      "module": "physics"
+    },
+    {
+      "authors": [
+        "R. Lane Smith",
+        "B. S. Donlon",
+        "M. K. Gupta",
+        "M. Mohtai",
+        "P. Das",
+        "D. R. Carter",
+        "J. Cooke",
+        "G. Gibbons",
+        "N. Hutchinson",
+        "D. J. Schurman"
+      ],
+      "year": 1995,
+      "title": "Effects of fluid-induced shear on articular chondrocyte morphology and metabolism in vitro",
+      "venue": "Journal of Orthopaedic Research",
+      "doi": "10.1002/jor.1100130604",
+      "pmid": "8544017",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Journal of Orthopaedic Research (Orthopaedic Research Society journal, Wiley); VA Palo Alto / Stanford cartilage group"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report: the authors ran the parallel-plate fluid-shear apparatus and measured chondrocyte morphology and metabolism across shear levels themselves"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Veterans Affairs / academic affiliations on the record; no commercial interest apparent"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "The companion methods paper for the group's shear programme (Carter, Schurman, Smith); defines the apparatus the 1996 IL-6 study used"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard experimental report presenting dose-dependent and null responses with methods"
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "Journal of Orthopaedic Research",
+      "verification_route": "pubmed",
+      "module": "physics"
+    },
+    {
+      "authors": [
+        "Pu Wang",
+        "Fei Zhu",
+        "Norman H. Lee",
+        "Konstantinos Konstantopoulos"
+      ],
+      "year": 2010,
+      "title": "Shear-induced interleukin-6 synthesis in chondrocytes: roles of E prostanoid (EP) 2 and EP3 in cAMP/protein kinase A- and PI3-K/Akt-dependent NF-kappaB activation",
+      "venue": "Journal of Biological Chemistry",
+      "doi": "10.1074/jbc.M110.110320",
+      "pmid": "20516073",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Journal of Biological Chemistry; Johns Hopkins group (Konstantopoulos)"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary mechanistic report (pharmacological and genetic perturbation of EP2/EP3, PKA, PI3-K/Akt and NF-kappaB p65 phosphorylation); the model is the immortalised T/C-28a2 chondrocyte line rather than primary cells, which bounds directness"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Academic affiliations (Johns Hopkins); no commercial interest apparent from the record"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Konstantopoulos laboratory works on cell mechanics and shear signalling; Lee on prostanoid receptors"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Reconstructs the pathway from convergent knockdown and inhibitor evidence and states the therapeutic framing as a proposal"
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "Journal of Biological Chemistry",
+      "verification_route": "pubmed",
+      "module": "chemistry"
+    },
+    {
+      "authors": [
+        "Eben G. Estell",
+        "Lance A. Murphy",
+        "Amy M. Silverstein",
+        "Andrea R. Tan",
+        "Roshan P. Shah",
+        "Gerard A. Ateshian",
+        "Clark T. Hung"
+      ],
+      "year": 2017,
+      "title": "Fibroblast-like synoviocyte mechanosensitivity to fluid shear is modulated by interleukin-1alpha",
+      "venue": "Journal of Biomechanics",
+      "doi": "10.1016/j.jbiomech.2017.06.011",
+      "pmid": "28716465",
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Journal of Biomechanics (Elsevier); Columbia cartilage/synovium mechanics group (Hung, Ateshian)"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report: real-time calcium imaging of fibroblast-like synoviocytes across defined fluid-shear doses, with gap-junction and primary-cilium perturbations run by the authors"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Academic affiliations (Columbia University); no commercial interest apparent from the record"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Hung/Ateshian are established joint mechanobiology investigators; the paper is the synoviocyte counterpart to their chondrocyte shear work"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Reports dose-dependence and the IL-1alpha priming effect with the underlying response rates, including partial (gap-junction) contributions"
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "Journal of Biomechanics",
+      "verification_route": "pubmed",
+      "module": "physics"
+    },
+    {
+      "authors": [
+        "Susanna Piluso",
+        "Yang Li",
+        "Liliana Moreira Texeira",
+        "Prasanna Padmanaban",
+        "Jeroen Rouwkema",
+        "Jeroen Leijten",
+        "René van Weeren",
+        "Marcel Karperien",
+        "Jos Malda"
+      ],
+      "year": 2025,
+      "title": "Effect of fluid flow-induced shear stress on the behavior of synovial fibroblasts in a bioinspired synovium-on-chip model",
+      "venue": "Journal of Cartilage & Joint Preservation",
+      "doi": "10.1016/j.jcjp.2025.100233",
+      "pmid": null,
+      "peer_reviewed": true,
+      "source_type": "journal article",
+      "raven": {
+        "criteria": {
+          "reputation": {
+            "status": "pass",
+            "note": "Peer-reviewed Elsevier journal (official journal of the International Cartilage Regeneration & Joint Preservation Society), launched 2021 and not MEDLINE-indexed; bibliographic record verified via Crossref"
+          },
+          "ability_to_observe": {
+            "status": "pass",
+            "note": "Primary report: the authors built the synovium-on-chip model and applied defined fluid shear to synovial fibroblasts themselves; per the project's deep-dive record, IL-6 rose at 0.8 Pa shear in an inflammation-primed context"
+          },
+          "vested_interest": {
+            "status": "pass",
+            "note": "Academic affiliations (University of Twente / Utrecht groups: Karperien, Malda, Leijten); no commercial interest apparent from the record"
+          },
+          "expertise": {
+            "status": "pass",
+            "note": "Senior authors are established cartilage and joint-on-chip investigators (Karperien, Malda)"
+          },
+          "neutrality": {
+            "status": "pass",
+            "note": "Standard experimental report presenting the model and its shear responses with methods"
+          }
+        },
+        "overall": "pass"
+      },
+      "peer_reviewed_basis": "Peer-reviewed Elsevier journal (Journal of Cartilage & Joint Preservation, vol 5, article 100233, 2025); bibliographic record held by Crossref with the DOI resolving; the journal is not MEDLINE-indexed, so the entry carries a DOI and no PMID",
+      "verification_route": "Crossref record + publisher (Elsevier) DOI resolution (journal not MEDLINE-indexed; no PMID)",
+      "module": "physics"
     }
   ],
   "gap_assessment": {

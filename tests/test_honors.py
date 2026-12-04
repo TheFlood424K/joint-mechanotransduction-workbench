@@ -838,15 +838,20 @@ def test_sources_seed_loads_full_library(tmp_path: Path):
     # 49 peer-reviewed sources for the other modules (physics,
     # chemistry, treatments, epidemiology, methods), including the
     # Haselwandter 2022 membrane-footprint companion verified by
-    # PubMed efetch, for 165.
-    assert loaded == 165
-    assert len(store.sources) == 165
+    # PubMed efetch, for 165; a Dec 3 shear-stress deep dive then
+    # added 5 more (Smith 1995 and Mohtai 1996, the Palo Alto
+    # fluid-shear pair; Wang 2010; Estell 2017; Piluso 2025), for 170.
+    # The deep dive's other two key papers (Takahashi 1998, Kunitomo
+    # 2009) were already in the library and were not duplicated.
+    assert loaded == 170
+    assert len(store.sources) == 170
     pmids = {s.pmid for s in store.sources if s.pmid}
     # Qu 2021 has no PMID; the Farrell 2026 bioRxiv preprint does (its
     # PubMed record is typed "Preprint"); mining pass 2's two AMS
     # epidemiology papers (Schultz 2020, Little 2024) are not
-    # MEDLINE-indexed and carry DOIs only, so 154 PMIDs over 165.
-    assert len(pmids) == 154
+    # MEDLINE-indexed and carry DOIs only, and Piluso 2025 (shear
+    # deep dive) is likewise DOI-only, so 158 PMIDs over 170.
+    assert len(pmids) == 158
     # Spot-check one source from each collection and each addendum angle
     assert "31667359" in pmids  # Dixon 2019 (packet, epidemiology)
     assert "9462173" in pmids  # Jawed/Gaffney 1997 (packet, Section 4)
@@ -877,11 +882,16 @@ def test_sources_seed_loads_full_library(tmp_path: Path):
     assert "39090144" in pmids  # Ye 2024 (epidemiology, RA arrivals forecast)
     assert "36727452" in pmids  # Szmelter 2023 (methods, pressure-waveform platform)
     assert "36166475" in pmids  # Haselwandter 2022 (physics, footprint companion)
+    # Shear deep dive (Dec 3): fluid shear -> IL-6 in chondrocytes/synoviocytes
+    assert "8544017" in pmids  # Smith 1995 (physics, shear apparatus/morphology)
+    assert "8618168" in pmids  # Mohtai 1996 (physics, IL-6 at 1.6 Pa shear)
+    assert "20516073" in pmids  # Wang 2010 (chemistry, COX-2/PGE2/EP2-EP3 -> IL-6)
+    assert "28716465" in pmids  # Estell 2017 (physics, synoviocyte Ca2+ shear sensing)
     qu = [s for s in store.sources if s.doi == "10.12307/2021.114"]
     assert len(qu) == 1 and qu[0].pmid is None
     assert qu[0].verification_route.startswith("publisher")
     stats = store.stats()
-    assert stats["total"] == 165
+    assert stats["total"] == 170
     assert stats["meets_30"] is True
     assert stats["meets_peer_reviewed"] is True
     # Idempotent
@@ -905,13 +915,14 @@ def test_sources_seed_raven_assessments(tmp_path: Path):
         assert source.peer_reviewed_basis
         assert source.verification_route
     stats = store.stats()
-    assert stats["raven_assessed"] == 165
+    assert stats["raven_assessed"] == 170
     # Mining pass 2 split evenly (24 pass / 24 flagged) and its bonus
-    # entry passes, taking the library to 117 pass / 48 flagged.
-    assert stats["raven_pass"] == 117
+    # entry passes, taking the library to 117 pass / 48 flagged; the
+    # Dec 3 shear deep dive's 5 additions all pass, for 122 / 48.
+    assert stats["raven_pass"] == 122
     assert stats["raven_flagged"] == 48
-    assert stats["raven_pass"] + stats["raven_flagged"] == 165
-    assert stats["peer_reviewed_pct"] == 94.5
+    assert stats["raven_pass"] + stats["raven_flagged"] == 170
+    assert stats["peer_reviewed_pct"] == 94.7
     flagged = {entry["pmid"]: entry for entry in stats["raven_flagged_sources"]}
     # A narrative review is secondary synthesis: flagged on ability to
     # observe, honestly, and kept in the library.
@@ -944,15 +955,15 @@ def test_sources_seed_refreshes_assessments_on_existing_entries(tmp_path: Path):
         )
     )
     loaded = load_seed_sources(store)
-    assert loaded == 164  # the other 164 seed sources are new
-    assert len(store.sources) == 165
+    assert loaded == 169  # the other 169 seed sources are new
+    assert len(store.sources) == 170
     refreshed = next(s for s in store.sources if s.pmid == "10384145")
     assert refreshed.raven is not None
     assert refreshed.raven.overall == "pass"
     assert refreshed.peer_reviewed_basis
     # And a further seed run changes nothing.
     assert load_seed_sources(store) == 0
-    assert store.stats()["raven_assessed"] == 165
+    assert store.stats()["raven_assessed"] == 170
 
 
 def test_sources_seed_nonpeer_tier(tmp_path: Path):
@@ -977,12 +988,13 @@ def test_sources_seed_nonpeer_tier(tmp_path: Path):
         assert "reputation" in source.raven.flags()
     stats = store.stats()
     assert stats["non_peer_reviewed"] == 9
-    # Mining pass 2 (Dec 3) added only peer-reviewed sources, so the
-    # tier's share of the library fell from 7.8% to 5.5%.
-    assert stats["non_peer_reviewed_pct"] == 5.5
+    # Mining pass 2 and the shear deep dive (Dec 3) added only
+    # peer-reviewed sources, so the tier's share of the library fell
+    # from 7.8% to 5.3%.
+    assert stats["non_peer_reviewed_pct"] == 5.3
     # The tier leaves the contract's >= 70% peer-reviewed rule intact.
-    assert stats["peer_reviewed"] == 156
-    assert stats["peer_reviewed_pct"] == 94.5
+    assert stats["peer_reviewed"] == 161
+    assert stats["peer_reviewed_pct"] == 94.7
     assert stats["meets_peer_reviewed"] is True
     # The Farrell ORS 2024 abstract additionally discloses senior-author
     # industry relationships: flagged on vested interest as well.
@@ -1000,13 +1012,16 @@ def test_sources_seed_mining_pass2_modules(tmp_path: Path):
     # Mining pass 2 (Dec 3, 2026) covered the modules the first pass
     # did not: physics, chemistry/pharmacology, treatments,
     # epidemiology, and methods. All 49 entries are peer-reviewed and
-    # carry a module tag; the original 116 predate the tag.
+    # carry a module tag; the original 116 predate the tag. The Dec 3
+    # shear deep dive added 5 more tagged entries (physics 4,
+    # chemistry 1), for 54 tagged in total.
     tagged = [s for s in store.sources if s.module]
-    assert len(tagged) == 49
+    assert len(tagged) == 54
     assert all(s.peer_reviewed for s in tagged)
     assert store.stats()["by_module"] == {
-        "physics": 11,  # 10 pass-2 entries + the Haselwandter companion
-        "chemistry": 11,
+        "physics": 15,  # 10 pass-2 entries + the Haselwandter companion
+        # + Smith 1995, Mohtai 1996, Estell 2017, Piluso 2025 (shear)
+        "chemistry": 12,  # 11 pass-2 entries + Wang 2010 (shear)
         "treatments": 10,
         "epidemiology": 7,
         "methods": 10,
@@ -1026,6 +1041,31 @@ def test_sources_seed_mining_pass2_modules(tmp_path: Path):
     # flags rather than being passed silently.
     gsk = next(s for s in store.sources if s.pmid == "18499743")
     assert "vested_interest" in gsk.raven.flags()
+
+
+def test_sources_seed_shear_deep_dive(tmp_path: Path):
+    store = SourceStore(tmp_path / "sources.json")
+    load_seed_sources(store)
+    # The Dec 3, 2026 shear-stress deep dive seeded the key papers of
+    # the fluid-shear -> IL-6 literature, each verified on PubMed
+    # (Piluso via Crossref, its journal not being MEDLINE-indexed).
+    mohtai = next(s for s in store.sources if s.pmid == "8618168")
+    assert mohtai.year == 1996 and mohtai.module == "physics"
+    assert mohtai.doi == "10.1002/jor.1100140112"
+    smith = next(s for s in store.sources if s.pmid == "8544017")
+    assert smith.year == 1995 and smith.module == "physics"
+    wang = next(s for s in store.sources if s.pmid == "20516073")
+    assert wang.year == 2010 and wang.module == "chemistry"
+    estell = next(s for s in store.sources if s.pmid == "28716465")
+    assert estell.year == 2017 and estell.module == "physics"
+    # Piluso 2025 is the pass's DOI-only entry: no PMID, route recorded.
+    piluso = next(s for s in store.sources if s.doi == "10.1016/j.jcjp.2025.100233")
+    assert piluso.pmid is None and piluso.module == "physics"
+    assert piluso.peer_reviewed and "MEDLINE" in piluso.verification_route
+    # The deep dive's other two key papers were already in the library
+    # (seeded by earlier passes) and must not be duplicated.
+    for pmid in ("9709180", "19997826"):  # Takahashi 1998; Kunitomo 2009
+        assert len([s for s in store.sources if s.pmid == pmid]) == 1
 
 
 # ---------------------------------------------------------------------------
