@@ -55,11 +55,15 @@ DOSE_LADDER: list[dict] = [
         "key": "dalix_2023",
         "study": "Dalix et al. 2023 (ACR Convergence abstract 1713)",
         "system": "RA fibroblast-like synoviocyte organoids",
-        "stimulus": "Compressive pressure ~13.3 kPa",
+        "stimulus": "Compressive load ~13.3 kPa (~100 mmHg), single dose — not hydrostatic pressure",
         "pressure_kpa": 13.3,
         "waveform": "compressive",
         "outcome": "positive",
-        "response": "IL6 and CCL2 increased; lowest pressure rung with a synovial cytokine readout",
+        "response": (
+            "IL6 and CCL2 increased; YAP activity unchanged. Abstract-only, "
+            "single dose, no n, frequency, or effect size reported: a weak "
+            "benchmark, not a proven rung"
+        ),
     },
     {
         "key": "ice_2017",
