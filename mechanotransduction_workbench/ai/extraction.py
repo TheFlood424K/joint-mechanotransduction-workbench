@@ -74,7 +74,7 @@ Extract causal chains in this EXACT JSON format:
   "chains": [
     {
       "stimulus": {
-        "type": "barometric_pressure_drop|fluid_shear_stress|mechanical_loading|cyclic_strain|static_compression|substrate_stiffness|cell_stretch|osmotic_stress",
+        "type": "barometric_pressure_drop|fluid_shear_stress|mechanical_loading|cyclic_strain|static_compression|substrate_stiffness|cell_stretch|osmotic_stress|other",
         "magnitude": <number>,
         "unit": "<string>",
         "duration_seconds": <number|null>,
@@ -342,15 +342,30 @@ def _parse_chain_data(data: dict[str, Any]) -> CausalChain:
     """Parse a single chain from JSON data."""
     # Parse stimulus
     stim_data = data.get("stimulus", {})
-    stimulus = Stimulus(
-        type=StimulusType(stim_data.get("type", "mechanical_loading")),
-        magnitude=float(stim_data.get("magnitude", 0)),
-        unit=stim_data.get("unit", ""),
-        duration_seconds=stim_data.get("duration_seconds"),
-        frequency_hz=stim_data.get("frequency_hz"),
-        waveform=stim_data.get("waveform"),
-        description=stim_data.get("description"),
-    )
+    stim_type_raw = stim_data.get("type", "mechanical_loading")
+    # Normalize to lowercase for enum lookup (LLM may return uppercase)
+    stim_type_normalized = stim_type_raw.lower() if isinstance(stim_type_raw, str) else stim_type_raw
+    try:
+        stimulus = Stimulus(
+            type=StimulusType(stim_type_normalized),
+            magnitude=float(stim_data.get("magnitude", 0)) if stim_data.get("magnitude") is not None else 0.0,
+            unit=stim_data.get("unit", ""),
+            duration_seconds=stim_data.get("duration_seconds"),
+            frequency_hz=stim_data.get("frequency_hz"),
+            waveform=stim_data.get("waveform"),
+            description=stim_data.get("description"),
+        )
+    except ValueError:
+        # Unknown stimulus type: fall back to OTHER so the chain still parses
+        stimulus = Stimulus(
+            type=StimulusType.OTHER,
+            magnitude=float(stim_data.get("magnitude", 0)) if stim_data.get("magnitude") is not None else 0.0,
+            unit=stim_data.get("unit", ""),
+            duration_seconds=stim_data.get("duration_seconds"),
+            frequency_hz=stim_data.get("frequency_hz"),
+            waveform=stim_data.get("waveform"),
+            description=stim_data.get("description"),
+        )
 
     # Parse transducers
     transducers = []

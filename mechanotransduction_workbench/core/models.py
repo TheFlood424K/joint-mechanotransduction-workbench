@@ -20,6 +20,7 @@ class StimulusType(str, Enum):
     SUBSTRATE_STIFFNESS = "substrate_stiffness"
     CELL_STRETCH = "cell_stretch"
     OSMOTIC_STRESS = "osmotic_stress"
+    OTHER = "other"
 
 
 class ChannelType(str, Enum):
