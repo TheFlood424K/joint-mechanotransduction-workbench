@@ -485,7 +485,7 @@ async def extract_batch(
         finally:
             completed += 1
             if on_progress is not None:
-                on_progress(completed, len(papers), chains_so_far)
+                await on_progress(completed, len(papers), chains_so_far)
 
     try:
         tasks = [extract_one(p) for p in papers]
