@@ -248,9 +248,9 @@ export const ui = {
 
     // Render settings panel
     renderSettings() {
-        const main = document.getElementById('main-content');
-        main.innerHTML = `
-            <div class="fluent-max-w-3xl fluent-mx-auto fluent-space-y-60" data-view-content="settings">
+        const container = document.getElementById('settings-content');
+        container.innerHTML = `
+            <div class="fluent-max-w-3xl fluent-mx-auto fluent-space-y-60">
                 <div class="fluent-bg-card border fluent-border fluent-rounded-lg fluent-p-60">
                     <h2 class="fluent-text-h2 fluent-text-neutral-l1 mb-60">Settings</h2>
 
