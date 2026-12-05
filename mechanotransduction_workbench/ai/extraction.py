@@ -465,22 +465,27 @@ async def extract_batch(
 ) -> list[ExtractionResult]:
     """Extract causal chains from multiple papers with concurrency control.
 
-    If given, ``on_progress(done, total)`` is called as each paper finishes
-    (successfully or not), for live progress reporting.
+    If given, ``on_progress(done, total, chains)`` is called as each paper
+    finishes (successfully or not), where ``chains`` is the running total of
+    chains extracted so far — so callers can show live progress that includes
+    chain counts, not just paper counts.
     """
     semaphore = asyncio.Semaphore(max_concurrent)
     client = LocalQwenClient()
     completed = 0
+    chains_so_far = 0
 
     async def extract_one(paper: PaperMetadata) -> ExtractionResult:
-        nonlocal completed
+        nonlocal completed, chains_so_far
         try:
             async with semaphore:
-                return await extract_causal_chains(paper, client)
+                result = await extract_causal_chains(paper, client)
+                chains_so_far += len(result.extracted_chains)
+                return result
         finally:
             completed += 1
             if on_progress is not None:
-                on_progress(completed, len(papers))
+                on_progress(completed, len(papers), chains_so_far)
 
     try:
         tasks = [extract_one(p) for p in papers]

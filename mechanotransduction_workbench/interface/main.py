@@ -647,9 +647,10 @@ def _record_pipeline_stage(stage_name: str, stats) -> None:
     _pipeline_run_state.update(_snapshot_pipeline_stats(stats))
 
 
-def _record_extract_progress(done: int, total: int) -> None:
+def _record_extract_progress(done: int, total: int, chains: int = 0) -> None:
     _pipeline_run_state["extraction_done"] = done
     _pipeline_run_state["extraction_total"] = total
+    _pipeline_run_state["chains_extracted"] = chains
 
 
 @app.get("/api/pipeline/status")

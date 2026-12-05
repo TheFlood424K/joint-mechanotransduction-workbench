@@ -426,7 +426,7 @@ class Pipeline:
         # Optional progress hooks for live status reporting (e.g. the web
         # UI's /api/pipeline/status). Signatures:
         #   on_stage_start(stage_name: str, stats: PipelineStats)
-        #   extract_progress_callback(done: int, total: int)
+        #   extract_progress_callback(done: int, total: int, chains: int = 0)
         self.on_stage_start = on_stage_start
         self.extract_progress_callback = extract_progress_callback
 
