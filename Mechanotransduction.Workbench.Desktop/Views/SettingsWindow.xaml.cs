@@ -79,6 +79,7 @@ public partial class SettingsWindow : Window
     private void Save_Click(object sender, RoutedEventArgs e)
     {
         SaveSettings();
+        App.ApplyTheme(_settings.Theme);
         Close();
     }
 
