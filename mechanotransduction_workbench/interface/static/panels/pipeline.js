@@ -17,9 +17,16 @@ export const pipeline = {
     },
 
     onShow() {
+        // NOTE: render() calls bindEvents() itself after replacing the
+        // panel HTML. Binding here as well would attach every handler
+        // twice (one Run click used to start the pipeline twice).
         this.render();
-        this.bindEvents();
         this.loadPipelineStatus();
+        this.loadSearchStrings();
+        // If a background run is still in flight, resume watching it.
+        if (state.pipeline.running && !this.pollInterval) {
+            this.startProgressPolling();
+        }
     },
 
     render() {
@@ -55,6 +62,12 @@ export const pipeline = {
                     <div class="fluent-grid fluent-grid-cols-1 fluent-md:grid-cols-3 fluent-gap-40 fluent-mb-60">
                         <div class="fluent-md:flex-col-span-2">
                             <label class="fluent-block fluent-text-caption fluent-font-semibold fluent-text-neutral-l1 fluent-mb-20">Search Queries (one per line)</label>
+                            <div class="fluent-flex fluent-flex-wrap fluent-items-center fluent-gap-20 fluent-mb-20">
+                                <span class="fluent-text-caption fluent-text-neutral-l3">Load a stored PRISMA string:</span>
+                                <span id="pipeline-string-buttons" class="fluent-flex fluent-flex-wrap fluent-gap-20">
+                                    <span class="fluent-text-caption fluent-text-neutral-l3">Loading…</span>
+                                </span>
+                            </div>
                             <div class="fluent-relative">
                                 <textarea id="pipeline-queries" rows="4" ${s.running ? 'disabled' : ''} class="fluent-w-full fluent-px-40 fluent-py-30 fluent-pr-120 fluent-bg-input fluent-border fluent-border-neutral-d4 fluent-rounded-lg fluent-text-neutral-l1 fluent-placeholder-neutral-l3 fluent-focus:fluent-border-accent-default fluent-focus:fluent-outline-none fluent-focus:fluent-ring-1 fluent-focus:fluent-focus:ring-1 fluent-resize-none fluent-font-mono fluent-text-caption ${s.running ? 'fluent-bg-input/50 fluent-opacity-70 fluent-cursor-not-allowed' : ''}">${(state.pipeline.queries || []).join('\n')}</textarea>
                                 <button id="pipeline-queries-voice-btn" class="voice-input-btn fluent-absolute fluent-right-30 fluent-top-30 fluent-p-20 neutral-l4 fluent-hover:bg-accent-default fluent-transition-colors" aria-label="Voice input for queries" ${s.running ? 'disabled' : ''}>
@@ -223,46 +236,187 @@ export const pipeline = {
         this.log('info', `Sources: ${usePubMed ? 'PubMed ' : ''}${useSemanticScholar ? 'Semantic Scholar' : ''}`);
 
         try {
-            // Run the pipeline synchronously and get real results
-            const result = await api.runPipelineSync(queries, maxResults);
-
-            if (!result.success) {
-                throw new Error(result.errors?.join(', ') || 'Pipeline failed');
-            }
-
-            const stats = result.stats || {};
-            state.pipeline.progress = 100;
-            state.pipeline.stats = {
-                papers_found: stats.papers_found || 0,
-                papers_processed: stats.papers_processed || 0,
-                papers_failed: stats.papers_failed || 0,
-                chains_extracted: stats.chains_extracted || 0,
-                chains_stored: stats.chains_stored || 0,
-            };
-            state.pipeline.durationSeconds = stats.duration_seconds;
-            state.pipeline.running = false;
-            state.pipeline.error = null;
-
-            this.log('info', `Pipeline completed: ${stats.papers_found} papers found, ${stats.papers_processed} processed, ${stats.chains_extracted} chains extracted`);
-            if (stats.errors && stats.errors.length) {
-                stats.errors.forEach(e => this.log('warn', e));
-            }
-
-            this.updateUI();
-            this.loadPipelineStatus();
-            this.showSummary(state.pipeline.stats);
-            ui.updateGlobalStatus('completed');
-
+            // Start the pipeline as a background task. The old synchronous
+            // endpoint capped the whole run at 60 seconds, which no real
+            // extraction run can fit in; the background endpoint has no cap.
+            // Progress is polled from /api/pipeline/status (see
+            // startProgressPolling) and written to the Live Log as it changes.
+            await api.runPipeline(queries, maxResults);
+            this.log('info', 'Pipeline running in background — live progress will appear below');
+            this._progressSnapshot = null;
+            this.startProgressPolling();
         } catch (err) {
+            state.pipeline.running = false;
             state.pipeline.error = err.message;
             this.log('error', `Pipeline failed: ${err.message}`);
             ui.showToast(`Pipeline failed: ${err.message}`, 'error');
             ui.updateGlobalStatus('error');
-        } finally {
-            state.pipeline.running = false;
             this.updateUI();
             this.loadPipelineStatus();
         }
+    },
+
+    startProgressPolling() {
+        this.stopProgressPolling();
+        let failures = 0;
+        const tick = async () => {
+            try {
+                const status = await api.getPipelineStatus();
+                failures = 0;
+                this.reportProgress(status);
+                if (status.status === 'completed' || status.status === 'failed') {
+                    this.stopProgressPolling();
+                    this.finishRun(status);
+                }
+            } catch (err) {
+                failures += 1;
+                console.error('[Pipeline] Status polling error:', err);
+                if (failures >= 5) {
+                    this.stopProgressPolling();
+                    state.pipeline.running = false;
+                    state.pipeline.error = 'Lost contact with the server while checking pipeline status';
+                    this.log('error', state.pipeline.error);
+                    this.updateUI();
+                    ui.updateGlobalStatus('error');
+                }
+            }
+        };
+        this.pollInterval = setInterval(tick, 2500);
+        tick();
+    },
+
+    stopProgressPolling() {
+        if (this.pollInterval) {
+            clearInterval(this.pollInterval);
+            this.pollInterval = null;
+        }
+    },
+
+    reportProgress(st) {
+        const prev = this._progressSnapshot || {};
+        const stageNames = {
+            literature_search: 'Searching literature (PubMed / Semantic Scholar)',
+            pdf_import: 'Importing PDFs',
+            extraction: 'Extracting causal chains',
+            validation: 'Validating chains',
+            storage: 'Storing papers and chains',
+        };
+
+        // Search counters are snapshotted when the next stage starts, so a
+        // non-zero papers_found means the search stage has finished.
+        if (st.papers_found > 0 && !prev.foundLogged) {
+            const by = st.papers_by_source || {};
+            const parts = [];
+            if (by.pubmed) parts.push(`PubMed: ${by.pubmed}`);
+            if (by.semantic_scholar) parts.push(`Semantic Scholar: ${by.semantic_scholar}`);
+            this.log('info', `Search complete: ${st.papers_found} unique papers found${parts.length ? ` (${parts.join(', ')})` : ''}`);
+            prev.foundLogged = true;
+        }
+
+        if (st.stage && st.stage !== prev.stage) {
+            this.log('info', `Stage: ${stageNames[st.stage] || st.stage}…`);
+            prev.stage = st.stage;
+        }
+
+        if (st.extraction_total > 0 && st.extraction_done !== prev.extractionDone) {
+            const done = st.extraction_done;
+            const total = st.extraction_total;
+            if (done === 1 || done === total || done % 5 === 0) {
+                this.log('info', `Extraction progress: ${done} of ${total} papers processed`);
+            }
+            prev.extractionDone = done;
+        }
+
+        // Keep the Progress section moving from the same polled state.
+        const s = state.pipeline;
+        if (st.papers_found > 0) s.total = st.papers_found;
+        s.stats.papers_found = st.papers_found;
+        s.stats.chains_extracted = st.chains_extracted;
+        if (st.status !== 'completed') {
+            s.stats.papers_processed = st.extraction_done || st.papers_processed;
+        }
+        s.progress = s.total ? Math.min(100, Math.round((s.stats.papers_processed / s.total) * 100)) : 0;
+        s.currentPaper = st.stage === 'extraction' && st.extraction_total > 0
+            ? `extracting chains (${st.extraction_done}/${st.extraction_total} papers)`
+            : st.stage ? (stageNames[st.stage] || st.stage).toLowerCase() : null;
+        this._progressSnapshot = prev;
+        this.updateUI();
+    },
+
+    finishRun(st) {
+        const s = state.pipeline;
+        s.stats = {
+            papers_found: st.papers_found || 0,
+            papers_processed: st.papers_processed || 0,
+            papers_failed: st.papers_failed || 0,
+            chains_extracted: st.chains_extracted || 0,
+            chains_stored: st.chains_stored || 0,
+        };
+        s.durationSeconds = st.duration_seconds;
+        s.running = false;
+        s.currentPaper = null;
+
+        if (st.status === 'completed') {
+            s.progress = 100;
+            s.error = null;
+            const dur = st.duration_seconds != null ? ` in ${Math.round(st.duration_seconds)}s` : '';
+            this.log('success', `Pipeline completed${dur}: ${s.stats.papers_found} papers found, ${s.stats.papers_processed} processed, ${s.stats.papers_failed} failed, ${s.stats.chains_extracted} chains extracted, ${s.stats.chains_stored} stored`);
+            (st.errors || []).forEach(e => this.log('warn', e));
+            this.updateUI();
+            this.loadPipelineStatus();
+            this.showSummary(s.stats);
+            ui.updateGlobalStatus('completed');
+        } else {
+            const message = (st.errors && st.errors.length) ? st.errors.join(', ') : 'Pipeline failed';
+            s.error = message;
+            this.log('error', `Pipeline failed: ${message}`);
+            ui.showToast(`Pipeline failed: ${message}`, 'error');
+            this.updateUI();
+            this.loadPipelineStatus();
+            ui.updateGlobalStatus('error');
+        }
+    },
+
+    async loadSearchStrings() {
+        const container = document.getElementById('pipeline-string-buttons');
+        if (!container) return;
+        try {
+            if (!this.searchStrings) {
+                const data = await api.getSearchStrings();
+                this.searchStrings = data.strings || [];
+            }
+            container.innerHTML = '';
+            for (const s of this.searchStrings) {
+                const btn = document.createElement('button');
+                btn.className = 'fluent-px-30 fluent-py-10 fluent-text-caption fluent-bg-input fluent-hover:bg-input/70 fluent-text-neutral-l1 fluent-border fluent-border-neutral-d4 fluent-rounded fluent-transition-colors';
+                btn.textContent = s.name;
+                btn.title = `${s.label}${s.hits != null ? ` — ${s.hits} records identified` : ''} (${s.database}, run ${s.date_run})`;
+                btn.disabled = state.pipeline.running;
+                btn.addEventListener('click', () => this.loadSearchString(s));
+                container.appendChild(btn);
+            }
+
+            // Pre-fill the box with the primary string (String 1A) when it
+            // is empty, so the long Boolean string never has to be typed.
+            const textarea = document.getElementById('pipeline-queries');
+            const primary = this.searchStrings.find(s => s.name === 'String 1A') || this.searchStrings[0];
+            if (textarea && primary && !textarea.value.trim()) {
+                textarea.value = primary.query;
+                state.pipeline.queries = [primary.query];
+            }
+        } catch (err) {
+            console.error('[Pipeline] Failed to load PRISMA search strings:', err);
+            container.innerHTML = '<span class="fluent-text-caption fluent-text-neutral-l3">Stored PRISMA strings unavailable</span>';
+        }
+    },
+
+    loadSearchString(s) {
+        // One click replaces the box content with the stored string,
+        // verbatim. The box stays fully editable afterwards.
+        const textarea = document.getElementById('pipeline-queries');
+        if (textarea) textarea.value = s.query;
+        state.pipeline.queries = [s.query];
+        this.log('info', `Loaded ${s.name} — ${s.label}${s.hits != null ? ` (${s.hits} records identified, ${s.database})` : ` (${s.database})`}`);
     },
 
     cancel() {
@@ -270,12 +424,9 @@ export const pipeline = {
             this.eventSource.close();
             this.eventSource = null;
         }
-        if (this.pollInterval) {
-            clearInterval(this.pollInterval);
-            this.pollInterval = null;
-        }
+        this.stopProgressPolling();
         state.pipeline.running = false;
-        this.log('warning', 'Pipeline cancelled by user');
+        this.log('warning', 'Stopped watching the run — the pipeline itself keeps running on the server (there is no server-side cancel)');
         this.updateUI();
         ui.updateGlobalStatus('idle');
     },
@@ -344,6 +495,7 @@ export const pipeline = {
         document.getElementById('pipeline-run-btn')?.setAttribute('disabled', running);
         document.getElementById('pipeline-run-btn').querySelector('span').textContent = running ? 'Running...' : 'Run Pipeline';
         document.getElementById('pipeline-cancel-btn')?.removeAttribute('disabled', !running);
+        document.querySelectorAll('#pipeline-string-buttons button').forEach(b => { b.disabled = running; });
         document.getElementById('pipeline-progress-fill').style.width = `${s.progress}%`;
         document.getElementById('pipeline-progress-current').textContent = s.stats.papers_processed;
         document.getElementById('pipeline-progress-total').textContent = s.total || '?';

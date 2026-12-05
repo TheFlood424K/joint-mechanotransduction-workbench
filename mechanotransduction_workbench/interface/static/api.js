@@ -168,6 +168,15 @@ export const api = {
         });
     },
 
+    getPipelineStatus() {
+        return this.request('/pipeline/status');
+    },
+
+    // Stored PRISMA search strings (honors seed data), for one-click loading
+    getSearchStrings() {
+        return this.request('/pipeline/search-strings');
+    },
+
     // Extraction
     runExtraction(paperIds = [], maxConcurrent = 3, useIntegrityCheck = true) {
         return this.request('/extraction/run', {

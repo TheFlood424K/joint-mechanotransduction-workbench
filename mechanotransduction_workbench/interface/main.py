@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 from contextlib import asynccontextmanager
+from datetime import datetime
 from pathlib import Path
 
 import uvicorn
@@ -606,21 +607,138 @@ async def search_chains_vector(
 
 
 # Pipeline endpoints
+#
+# Live state of the most recent background pipeline run, surfaced via
+# GET /api/pipeline/status so the UI can poll and show real progress
+# (current stage, papers found/processed, chains) while a run is in flight.
+_pipeline_run_state: dict = {
+    "status": "idle",  # idle | running | completed | failed
+    "stage": None,
+    "queries": [],
+    "max_results": 0,
+    "papers_found": 0,
+    "papers_by_source": {},
+    "papers_processed": 0,
+    "papers_failed": 0,
+    "chains_extracted": 0,
+    "chains_stored": 0,
+    "extraction_done": 0,
+    "extraction_total": 0,
+    "errors": [],
+    "started_at": None,
+    "duration_seconds": None,
+}
+
+
+def _snapshot_pipeline_stats(stats) -> dict:
+    """Copy the live counters out of a PipelineStats object."""
+    return {
+        "papers_found": stats.papers_found,
+        "papers_by_source": dict(stats.papers_by_source),
+        "papers_processed": stats.papers_processed,
+        "papers_failed": stats.papers_failed,
+        "chains_extracted": stats.chains_extracted,
+        "chains_stored": stats.chains_stored,
+    }
+
+
+def _record_pipeline_stage(stage_name: str, stats) -> None:
+    _pipeline_run_state["stage"] = stage_name
+    _pipeline_run_state.update(_snapshot_pipeline_stats(stats))
+
+
+def _record_extract_progress(done: int, total: int) -> None:
+    _pipeline_run_state["extraction_done"] = done
+    _pipeline_run_state["extraction_total"] = total
+
+
+@app.get("/api/pipeline/status")
+async def pipeline_status():
+    """Progress of the most recent background pipeline run."""
+    return dict(_pipeline_run_state)
+
+
+@app.get("/api/pipeline/search-strings")
+async def pipeline_search_strings():
+    """The stored PRISMA search strings (honors seed data), verbatim.
+
+    Serves the PubMed searches from seed_data.json — the main Strings
+    1A/1B/2 and the supplementary Strings 3a-3c — so the UI can offer
+    one-click loading instead of retyping long Boolean strings. The
+    Scopus draft in the seed is omitted: it is not a PubMed string and
+    was never run.
+    """
+    from mechanotransduction_workbench.honors.prisma import SEED_PATH
+
+    data = json.loads(Path(SEED_PATH).read_text())
+    main_names = ["String 1A", "String 1B", "String 2"]
+    strings = []
+    main = [s for s in data.get("searches", []) if s.get("database") == "PubMed"]
+    for i, s in enumerate(main):
+        strings.append({
+            "name": main_names[i] if i < len(main_names) else s["label"],
+            "label": s["label"],
+            "database": s["database"],
+            "query": s["query"],
+            "hits": s["hits"],
+            "date_run": s["date_run"],
+        })
+    for s in data.get("supplementary_searches", []):
+        short = s["label"].split("(")[0].replace("Supplementary ", "").strip()
+        strings.append({
+            "name": short,
+            "label": s["label"],
+            "database": s["database"],
+            "query": s["query"],
+            "hits": s["hits"],
+            "date_run": s["date_run"],
+        })
+    return {"strings": strings}
+
+
 @app.post("/api/pipeline/run", response_model=PipelineResponse)
 async def run_pipeline(request: PipelineRequest, background_tasks: BackgroundTasks):
     """Run the full literature pipeline."""
     pdf_dir = Path(request.pdf_dir) if request.pdf_dir else None
 
-    # Run in background for long operations
+    _pipeline_run_state.update({
+        "status": "running",
+        "stage": None,
+        "queries": list(request.queries),
+        "max_results": request.max_results,
+        "papers_found": 0,
+        "papers_by_source": {},
+        "papers_processed": 0,
+        "papers_failed": 0,
+        "chains_extracted": 0,
+        "chains_stored": 0,
+        "extraction_done": 0,
+        "extraction_total": 0,
+        "errors": [],
+        "started_at": datetime.utcnow().isoformat(),
+        "duration_seconds": None,
+    })
+
+    # Run in background for long operations; progress is recorded into
+    # _pipeline_run_state via the callbacks and polled at /api/pipeline/status.
     async def run_pipeline_task():
         try:
             result = await run_full_pipeline(
                 queries=request.queries,
                 max_results=request.max_results,
                 pdf_dir=pdf_dir,
+                on_stage_start=_record_pipeline_stage,
+                extract_progress_callback=_record_extract_progress,
             )
-            logger.info(f"Pipeline completed: {result['stats'].__dict__}")
+            stats = result["stats"]
+            _pipeline_run_state.update(_snapshot_pipeline_stats(stats))
+            _pipeline_run_state["errors"] = list(result.get("errors", []))
+            _pipeline_run_state["duration_seconds"] = stats.duration_seconds()
+            _pipeline_run_state["status"] = "completed"
+            logger.info(f"Pipeline completed: {stats.__dict__}")
         except Exception as e:
+            _pipeline_run_state["status"] = "failed"
+            _pipeline_run_state["errors"] = [str(e)]
             logger.error(f"Pipeline failed: {e}")
 
     background_tasks.add_task(run_pipeline_task)

@@ -31,6 +31,7 @@ from mechanotransduction_workbench.core.vector_store import get_vector_store
 class PipelineStats:
     """Statistics for a pipeline run."""
     papers_found: int = 0
+    papers_by_source: dict[str, int] = field(default_factory=dict)
     papers_processed: int = 0
     papers_failed: int = 0
     chains_extracted: int = 0
@@ -79,6 +80,7 @@ class LiteratureSearchStage(PipelineStage):
         all_papers: dict[str, PaperMetadata] = {}  # dedupe by PMID/DOI
 
         if "pubmed" in self.sources:
+            before = len(all_papers)
             async with PubMedClient() as client:
                 for query in self.queries:
                     self.logger.info(f"PubMed search: {query}")
@@ -94,8 +96,10 @@ class LiteratureSearchStage(PipelineStage):
                     except Exception as e:
                         self.logger.error(f"PubMed search failed for '{query}': {e}")
                         context.setdefault("errors", []).append(f"PubMed: {e}")
+            context["stats"].papers_by_source["pubmed"] = len(all_papers) - before
 
         if "semantic_scholar" in self.sources:
+            before = len(all_papers)
             async with SemanticScholarClient() as client:
                 for query in self.queries:
                     self.logger.info(f"Semantic Scholar search: {query}")
@@ -113,6 +117,7 @@ class LiteratureSearchStage(PipelineStage):
                     except Exception as e:
                         self.logger.error(f"Semantic Scholar search failed for '{query}': {e}")
                         context.setdefault("errors", []).append(f"Semantic Scholar: {e}")
+            context["stats"].papers_by_source["semantic_scholar"] = len(all_papers) - before
 
         papers_list = list(all_papers.values())
         self.logger.info(f"Found {len(papers_list)} unique papers across all sources")
@@ -197,8 +202,13 @@ class ExtractionStage(PipelineStage):
 
         self.logger.info(f"Extracting chains from {len(papers_to_process)} papers")
 
-        # Run batch extraction
-        results = await extract_batch(papers_to_process, max_concurrent=self.max_concurrent)
+        # Run batch extraction (with per-paper progress reporting if the
+        # caller supplied a callback via the pipeline context)
+        results = await extract_batch(
+            papers_to_process,
+            max_concurrent=self.max_concurrent,
+            on_progress=context.get("extract_progress_callback"),
+        )
 
         # Update papers with extracted chains
         chains_count = 0
@@ -404,21 +414,36 @@ class ValidationStage(PipelineStage):
 class Pipeline:
     """Main pipeline orchestrator."""
 
-    def __init__(self, stages: list[PipelineStage]):
+    def __init__(
+        self,
+        stages: list[PipelineStage],
+        on_stage_start=None,
+        extract_progress_callback=None,
+    ):
         self.stages = stages
         self.stats = PipelineStats()
         self.logger = logger.bind(pipeline=True)
+        # Optional progress hooks for live status reporting (e.g. the web
+        # UI's /api/pipeline/status). Signatures:
+        #   on_stage_start(stage_name: str, stats: PipelineStats)
+        #   extract_progress_callback(done: int, total: int)
+        self.on_stage_start = on_stage_start
+        self.extract_progress_callback = extract_progress_callback
 
     async def run(self, initial_context: dict[str, Any] | None = None) -> dict[str, Any]:
         """Run all pipeline stages sequentially."""
         context = initial_context or {}
         context["stats"] = self.stats
+        if self.extract_progress_callback is not None:
+            context["extract_progress_callback"] = self.extract_progress_callback
 
         self.logger.info(f"Starting pipeline with {len(self.stages)} stages")
 
         for stage in self.stages:
             stage_start = datetime.utcnow()
             self.logger.info(f"Running stage: {stage.name}")
+            if self.on_stage_start is not None:
+                self.on_stage_start(stage.name, self.stats)
 
             try:
                 context = await stage.run(context)
@@ -441,6 +466,8 @@ def create_literature_pipeline(
     queries: list[str],
     max_results: int = 50,
     include_pdfs: Path | None = None,
+    on_stage_start=None,
+    extract_progress_callback=None,
 ) -> Pipeline:
     """Create a full literature search and extraction pipeline."""
     stages = [
@@ -460,7 +487,11 @@ def create_literature_pipeline(
         StorageStage(),
     ])
 
-    return Pipeline(stages)
+    return Pipeline(
+        stages,
+        on_stage_start=on_stage_start,
+        extract_progress_callback=extract_progress_callback,
+    )
 
 
 def create_extraction_only_pipeline(
@@ -484,9 +515,17 @@ async def run_full_pipeline(
     queries: list[str],
     max_results: int = 50,
     pdf_dir: Path | None = None,
+    on_stage_start=None,
+    extract_progress_callback=None,
 ) -> dict[str, Any]:
     """Run the complete literature pipeline."""
-    pipeline = create_literature_pipeline(queries, max_results, pdf_dir)
+    pipeline = create_literature_pipeline(
+        queries,
+        max_results,
+        pdf_dir,
+        on_stage_start=on_stage_start,
+        extract_progress_callback=extract_progress_callback,
+    )
     return await pipeline.run()
 
 
