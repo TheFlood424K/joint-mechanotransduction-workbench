@@ -216,7 +216,12 @@ GROUP_RULES_BY_ACCESSION: dict[str, dict[str, list[str]]] = {
 # counts are per group as assigned by the rules above. GSE12021 is
 # wired through its GPL96 series matrix only, and its cohort largely
 # overlaps GSE55235/GSE55457 (same EB/J patient series), so it is a
-# cross-check, not an independent cohort. GSE48780 is wired with its
+# cross-check, not an independent cohort. More precisely (registry
+# notes below): GSE55457 is the Jena-centre partition of the same
+# Woetzel et al. 2014 pool as GSE55235 (linked PMID 24690414 for
+# both), and GSE12021 re-uses the same Jena patient identifiers, so
+# agreement across the three is consistency within one cohort family,
+# never independent replication. GSE48780 is wired with its
 # limitation documented in its registry entry (RA-only, no comparison
 # group). The 2026-12-02 expansion pass added GSE206848, GSE36700 and
 # GSE55584 (all on already-verified platforms, GPL570/GPL96, so the
@@ -243,11 +248,27 @@ DATASETS: dict[str, dict] = {
         "platform": "GPL96",
         "tissue": "Synovial tissue",
         "samples": {"Healthy": 10, "OA": 10, "RA": 10},
+        "note": (
+            "Part of the Jena cohort family: GSE55457 is the Jena-centre "
+            "partition of the same Woetzel et al. 2014 pool as this series "
+            "(linked PMID 24690414 for both; pool total 79 individuals), "
+            "and GSE12021 re-uses the same Jena patient identifiers. Panel "
+            "agreement across GSE55235/GSE55457/GSE12021 counts as "
+            "cross-centre/cross-chip consistency within one cohort family "
+            "only - not independent replication."
+        ),
     },
     "GSE55457": {
         "platform": "GPL96",
         "tissue": "Synovial membrane",
         "samples": {"Healthy": 10, "OA": 10, "RA": 13},
+        "note": (
+            "Jena-centre partition of the same Woetzel et al. 2014 pool "
+            "as GSE55235 (linked PMID 24690414 for both; pool total 79 "
+            "individuals) - a centre split of one study, not an "
+            "independent cohort. GSE12021 re-uses the same Jena patient "
+            "identifiers, so neither counts as independent replication."
+        ),
     },
     "GSE77298": {
         "platform": "GPL570",
@@ -263,6 +284,12 @@ DATASETS: dict[str, dict] = {
         "platform": "GPL96",
         "tissue": "Synovial membrane (GPL96 subset)",
         "samples": {"Healthy": 9, "OA": 10, "RA": 12},
+        "note": (
+            "Earlier analysis of substantially the same Jena cohort: all "
+            "29 patient identifiers in its sample titles also appear in "
+            "GSE55457, and it overlaps the Woetzel et al. 2014 pool "
+            "behind GSE55235/GSE55457 - not independent replication."
+        ),
     },
     "GSE48780": {
         "platform": "GPL570",
