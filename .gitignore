@@ -160,3 +160,6 @@ Mechanotransduction.Workbench.WinUI3/obj/
 *.user
 *.suo
 .vs/
+mechano.exe
+patched-*/
+.patched-*/
