@@ -788,6 +788,25 @@ def honors_prisma_seed(
     console.print(f"[green]Seeded {loaded} new searches[/green] ({len(store.searches)} total in {store_path})")
 
 
+@honors_app.command("prisma-seed-supplementary")
+def honors_prisma_seed_supplementary(
+    store_path: Path = typer.Option(
+        Path("data/honors/prisma_supplementary.json"),
+        "--store",
+        help="Supplementary PRISMA store path (kept separate from the main funnel)",
+    ),
+):
+    """Load the supplementary searches (strings 3a-3c) into their own PRISMA store."""
+    from mechanotransduction_workbench.honors.prisma import PrismaStore, load_seed_supplementary
+
+    store = PrismaStore(store_path)
+    loaded = load_seed_supplementary(store)
+    console.print(
+        f"[green]Seeded {loaded} new supplementary searches[/green] "
+        f"({len(store.searches)} total in {store_path})"
+    )
+
+
 @honors_app.command("prisma-flow")
 def honors_prisma_flow(
     store_path: Path = typer.Option(Path("data/honors/prisma.json"), "--store", help="PRISMA store path"),

@@ -29,6 +29,29 @@
       "query": "TITLE-ABS-KEY(\"barometric pressure\" OR \"atmospheric pressure\" OR \"air pressure\" OR weather) AND TITLE-ABS-KEY(\"joint pain\" OR arthralgia OR arthritis OR osteoarthritis OR \"rheumatoid arthritis\") AND TITLE-ABS-KEY(inflammation OR inflammatory OR synovitis OR pain)"
     }
   ],
+  "supplementary_searches": [
+    {
+      "database": "PubMed",
+      "date_run": "2026-12-05",
+      "hits": 214,
+      "label": "Supplementary String 3a (mechanism sections 5-7): vestibular / inner-ear pressure sensing and HPA axis output",
+      "query": "((\"barometric pressure\"[tiab] OR \"atmospheric pressure\"[tiab] OR hypobaric[tiab]) AND (vestibular[tiab] OR \"inner ear\"[tiab] OR saccule[tiab] OR saccular[tiab] OR \"semicircular canal\"[tiab] OR labyrinth*[tiab])) OR ((\"barometric pressure\"[tiab] OR \"atmospheric pressure\"[tiab] OR hypobaric[tiab]) AND (corticosterone[tiab] OR cortisol[tiab] OR \"hypothalamic-pituitary-adrenal\"[tiab] OR \"HPA axis\"[tiab]))"
+    },
+    {
+      "database": "PubMed",
+      "date_run": "2026-12-05",
+      "hits": 28,
+      "label": "Supplementary String 3b (mechanism sections 5-7): glucocorticoid priming of NLRP3 / IL-1beta responses",
+      "query": "((glucocorticoid*[tiab] OR cortisol[tiab] OR corticosterone[tiab] OR dexamethasone[tiab]) AND (NLRP3[tiab] OR inflammasome[tiab]) AND (priming[tiab] OR primed[tiab] OR sensitiz*[tiab])) OR ((glucocorticoid*[tiab] OR corticosterone[tiab] OR cortisol[tiab]) AND (preexposure[tiab] OR \"pre-exposure\"[tiab]) AND (\"IL-1β\"[tiab] OR \"IL-1beta\"[tiab] OR \"NF-kappa B\"[tiab] OR NLRP3[tiab] OR inflammasome[tiab]))"
+    },
+    {
+      "database": "PubMed",
+      "date_run": "2026-12-05",
+      "hits": 819,
+      "label": "Supplementary String 3c (mechanism sections 5-7): circadian clock in synovial fibroblasts and FKBP5 / glucocorticoid",
+      "query": "(((circadian[tiab] OR Bmal1[tiab] OR ARNTL[tiab] OR NR1D1[tiab] OR \"Rev-erb*\"[tiab] OR \"clock gene*\"[tiab] OR \"biological clock\"[tiab]) AND (synovial[tiab] OR synoviocyte*[tiab] OR \"fibroblast-like\"[tiab])) OR ((FKBP5[tiab]) AND (glucocorticoid*[tiab] OR methylation[tiab] OR demethylation[tiab] OR cortisol[tiab])))"
+    }
+  ],
   "sources": [
     {
       "authors": [

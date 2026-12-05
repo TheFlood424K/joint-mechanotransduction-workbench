@@ -42,6 +42,7 @@ from mechanotransduction_workbench.honors.prisma import (
     ScreeningRecord,
     SearchRecord,
     load_seed,
+    load_seed_supplementary,
 )
 from mechanotransduction_workbench.honors.scaffold import paper_scaffold, scaffold_markdown
 from mechanotransduction_workbench.honors.sources import (
@@ -155,6 +156,28 @@ def test_prisma_seed_loads_real_searches(tmp_path: Path):
     assert scopus and scopus[0].hits is None
     # Idempotent
     assert load_seed(store) == 0
+
+
+def test_prisma_seed_supplementary_strings(tmp_path: Path):
+    # Strings 3a-3c (run 2026-12-05) cover the mechanism sections 5-7
+    # and carry their own funnel, separate from the main Strings 1-2
+    # total of 2,157: they seed into their own store.
+    store = PrismaStore(tmp_path / "prisma_supplementary.json")
+    loaded = load_seed_supplementary(store)
+    assert loaded == 3
+    assert len(store.searches) == 3
+    assert all(s.database == "PubMed" for s in store.searches)
+    assert store.flow_counts()["identified"] == 214 + 28 + 819
+    hits = {s.label.split(":")[0]: s.hits for s in store.searches}
+    assert hits["Supplementary String 3a (mechanism sections 5-7)"] == 214
+    assert hits["Supplementary String 3b (mechanism sections 5-7)"] == 28
+    assert hits["Supplementary String 3c (mechanism sections 5-7)"] == 819
+    # Idempotent
+    assert load_seed_supplementary(store) == 0
+    # The main funnel is untouched by the supplementary seed.
+    main = PrismaStore(tmp_path / "prisma.json")
+    assert load_seed(main) == 4
+    assert main.flow_counts()["identified"] == 1797 + 86 + 274
 
 
 def test_prisma_store_roundtrip(tmp_path: Path):

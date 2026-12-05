@@ -242,3 +242,27 @@ def load_seed(store: PrismaStore, seed_path: Path | str = SEED_PATH) -> int:
         store.save()
     logger.info("Seeded {} PRISMA searches into {}", loaded, store.path)
     return loaded
+
+
+def load_seed_supplementary(store: PrismaStore, seed_path: Path | str = SEED_PATH) -> int:
+    """Load the supplementary searches (seed_data.json) into a store.
+
+    The supplementary strings 3a-3c (run 2026-12-05) cover the mechanism
+    sections 5-7 and carry their OWN PRISMA funnel counts, separate from
+    the main Strings 1-2 funnel (identified = 2,157). Load them into a
+    separate store so the two funnels are never summed together.
+
+    Returns the number of searches loaded. Idempotent, like load_seed.
+    """
+    data = json.loads(Path(seed_path).read_text())
+    existing = {(s.database, s.query, s.date_run) for s in store.searches}
+    loaded = 0
+    for item in data.get("supplementary_searches", []):
+        record = SearchRecord(**item)
+        if (record.database, record.query, record.date_run) not in existing:
+            store.add_search(record)
+            loaded += 1
+    if loaded:
+        store.save()
+    logger.info("Seeded {} supplementary PRISMA searches into {}", loaded, store.path)
+    return loaded
