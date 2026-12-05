@@ -53,7 +53,7 @@ DOSE_LADDER: list[dict] = [
     },
     {
         "key": "dalix_2023",
-        "study": "Dalix et al. 2023 (ACR Convergence abstract 1713)",
+        "study": "Dalix et al. 2023 (ACR Convergence abstract 1713) [UNVERIFIED]",
         "system": "RA fibroblast-like synoviocyte organoids",
         "stimulus": "Compressive load ~13.3 kPa (~100 mmHg), single dose — not hydrostatic pressure",
         "pressure_kpa": 13.3,
@@ -62,7 +62,10 @@ DOSE_LADDER: list[dict] = [
         "response": (
             "IL6 and CCL2 increased; YAP activity unchanged. Abstract-only, "
             "single dose, no n, frequency, or effect size reported: a weak "
-            "benchmark, not a proven rung"
+            "benchmark, not a proven rung. UNVERIFIED (flagged 2026-12-05): "
+            "repeated targeted searches located no bibliographic record for "
+            "this abstract, so this rung is unconfirmed - do not cite it as "
+            "a verified source"
         ),
     },
     {
