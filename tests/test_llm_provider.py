@@ -296,7 +296,7 @@ def test_active_llm_mcc_autodetects_ready_instance(monkeypatch, tmp_path):
         monkeypatch,
         _detection(MCCStatus.READY, "http://127.0.0.1:8082/v1", "detected-model"),
     )
-    s = Settings(llm_provider="mcc", llm_model="fallback-model", mcc_env_file=str(tmp_path / "nonexistent.env"))
+    s = Settings(llm_provider="mcc", llm_model="fallback-model", mcc_env_file=str(tmp_path / "nonexistent.env"), _env_file=None)
     endpoint = s.active_llm()
     assert endpoint.base_url == "http://127.0.0.1:8082/v1"
     assert endpoint.model == "detected-model"
@@ -307,7 +307,7 @@ def test_active_llm_mcc_needs_key_uses_detected_base(monkeypatch, tmp_path):
     _patch_detection(
         monkeypatch, _detection(MCCStatus.NEEDS_KEY, "http://127.0.0.1:8082/v1")
     )
-    s = Settings(llm_provider="mcc", mcc_base_url="http://127.0.0.1:9999/v1", mcc_env_file=str(tmp_path / "nonexistent.env"))
+    s = Settings(llm_provider="mcc", mcc_base_url="http://127.0.0.1:9999/v1", mcc_env_file=str(tmp_path / "nonexistent.env"), _env_file=None)
     endpoint = s.active_llm()
     assert endpoint.base_url == "http://127.0.0.1:8082/v1"
     assert endpoint.api_key is None
@@ -315,7 +315,7 @@ def test_active_llm_mcc_needs_key_uses_detected_base(monkeypatch, tmp_path):
 
 def test_active_llm_mcc_not_found_keeps_configured_endpoint(monkeypatch, tmp_path):
     _patch_detection(monkeypatch, _detection(MCCStatus.NOT_FOUND))
-    s = Settings(llm_provider="mcc", llm_model="fallback-model", mcc_env_file=str(tmp_path / "nonexistent.env"))
+    s = Settings(llm_provider="mcc", llm_model="fallback-model", mcc_env_file=str(tmp_path / "nonexistent.env"), _env_file=None)
     endpoint = s.active_llm()
     assert endpoint.base_url == "http://127.0.0.1:8082/v1"
     assert endpoint.model == "fallback-model"
@@ -344,7 +344,7 @@ def test_active_llm_auto_uses_detected_mcc(monkeypatch, tmp_path):
         monkeypatch,
         _detection(MCCStatus.READY, "http://127.0.0.1:8082/v1", "detected-model"),
     )
-    s = Settings(llm_provider="auto", llm_model="local-model", mcc_env_file=str(tmp_path / "nonexistent.env"))
+    s = Settings(llm_provider="auto", llm_model="local-model", mcc_env_file=str(tmp_path / "nonexistent.env"), _env_file=None)
     endpoint = s.active_llm()
     assert endpoint.base_url == "http://127.0.0.1:8082/v1"
     assert endpoint.model == "detected-model"
@@ -357,6 +357,7 @@ def test_active_llm_auto_falls_back_to_local(monkeypatch, tmp_path):
         llm_base_url="http://local.test:9000/v1",
         llm_model="local-model",
         mcc_env_file=str(tmp_path / "nonexistent.env"),
+        _env_file=None,
     )
     endpoint = s.active_llm()
     assert endpoint.base_url == "http://local.test:9000/v1"
@@ -369,7 +370,7 @@ def test_active_llm_auto_explicit_key_skips_detection(monkeypatch):
         raise AssertionError("detection must not run with explicit config")
 
     monkeypatch.setattr(config_module, "detect_mcc", forbidden)
-    s = Settings(llm_provider="auto", mcc_api_key=TOKEN, mcc_model="mcc-model")
+    s = Settings(llm_provider="auto", mcc_api_key=TOKEN, mcc_model="mcc-model", _env_file=None)
     endpoint = s.active_llm()
     assert endpoint.base_url == "http://127.0.0.1:8082/v1"
     assert endpoint.api_key == TOKEN
@@ -586,6 +587,7 @@ def test_mcc_env_key_sent_as_bearer_in_detection(tmp_path, monkeypatch):
         llm_provider="mcc",
         mcc_base_url="http://127.0.0.1:9999/v1",
         mcc_env_file=str(env_file),
+        _env_file=None,
     )
 
     captured = {}
