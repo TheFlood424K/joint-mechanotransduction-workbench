@@ -23,6 +23,9 @@ class SemanticScholarClient:
         self.rate_limit = settings.semantic_scholar_rate_limit
         self._last_request_time = 0.0
 
+        if not self.api_key:
+            logger.warning("Semantic Scholar API key not configured - requests will be unauthenticated and subject to strict rate limits")
+
         headers = {"User-Agent": "MechanotransductionWorkbench/0.1"}
         if self.api_key:
             headers["x-api-key"] = self.api_key
