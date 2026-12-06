@@ -138,6 +138,9 @@ def _apply_update(update: ModelConfigUpdate) -> ModelConfigResponse:
     if update.timeout is not None:
         settings.llm_timeout = update.timeout
 
+    # Persist all LLM settings to .env so they survive server restarts
+    settings.persist_llm_settings()
+
     return _current_config()
 
 

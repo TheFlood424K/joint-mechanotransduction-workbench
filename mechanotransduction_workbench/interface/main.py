@@ -143,6 +143,7 @@ class ReviewExportRequest(BaseModel):
 
 # Global state
 _vector_store = None
+_pipeline_task: asyncio.Task | None = None
 
 
 @asynccontextmanager
@@ -550,6 +551,242 @@ async def get_chain(chain_id: str, db=Depends(get_db_session)):
     }
 
 
+# PRISMA 2020 flow endpoints
+@app.get("/api/prisma/flow")
+async def prisma_flow():
+    """Get PRISMA 2020 flow counts from the seeded store."""
+    from mechanotransduction_workbench.honors.prisma import PrismaStore, DEFAULT_PRISMA_PATH
+    store = PrismaStore(DEFAULT_PRISMA_PATH)
+    data = store.flow_diagram_data()
+    data["text"] = store.render_flow_text()
+    data["svg"] = store.render_flow_svg()
+    return data
+
+
+@app.post("/api/prisma/seed")
+async def prisma_seed():
+    """Seed the PRISMA store with the honors search strings."""
+    from mechanotransduction_workbench.honors.prisma import PrismaStore, DEFAULT_PRISMA_PATH, load_seed, load_seed_supplementary
+    store = PrismaStore(DEFAULT_PRISMA_PATH)
+    main_loaded = load_seed(store)
+    supp_loaded = load_seed_supplementary(store)
+    return {"main_searches_loaded": main_loaded, "supplementary_searches_loaded": supp_loaded}
+
+
+@app.post("/api/prisma/dedup")
+async def prisma_dedup(main_only: bool = True):
+    """Run PubMed searches from seed, deduplicate by PMID/DOI, and return PRISMA counts."""
+    from mechanotransduction_workbench.honors.prisma import run_prisma_dedup
+    result = await run_prisma_dedup(main_only=main_only)
+    return result
+
+
+@app.get("/api/prisma/flowdiagram")
+async def prisma_flowdiagram():
+    """Export PRISMA flow-diagram JSON compatible with https://estech.shinyapps.io/prisma_flowdiagram/."""
+    from mechanotransduction_workbench.honors.prisma import PrismaStore, DEFAULT_PRISMA_PATH, build_flowdiagram_json
+    store = PrismaStore(DEFAULT_PRISMA_PATH)
+    counts = store.flow_counts()
+    flow = build_flowdiagram_json(
+        identification_total=counts["identified"],
+        duplicates_removed=counts["duplicates_removed"],
+        screening_total=counts["records_screened"],
+        screening_excluded=counts["records_excluded_screening"],
+        screening_reasons=[{"reason": k, "count": v} for k, v in counts.get("exclusion_reasons", {}).items() if k != "manual_removal"],
+        eligibility_total=counts["reports_assessed"],
+        eligibility_excluded=counts["reports_excluded_fulltext"],
+        eligibility_reasons=[],
+        cap_exclusions=counts.get("exclusion_reasons", {}).get("cold_atmospheric_plasma", 0),
+        included_studies=counts["studies_included"],
+    )
+    return flow
+
+
+@app.get("/api/prisma/flowdiagram/export")
+async def prisma_flowdiagram_export():
+    """Export PRISMA flow-diagram JSON to file."""
+    from mechanotransduction_workbench.honors.prisma import PrismaStore, DEFAULT_PRISMA_PATH, build_flowdiagram_json, export_flowdiagram_json
+    store = PrismaStore(DEFAULT_PRISMA_PATH)
+    counts = store.flow_counts()
+    flow = build_flowdiagram_json(
+        identification_total=counts["identified"],
+        duplicates_removed=counts["duplicates_removed"],
+        screening_total=counts["records_screened"],
+        screening_excluded=counts["records_excluded_screening"],
+        screening_reasons=[{"reason": k, "count": v} for k, v in counts.get("exclusion_reasons", {}).items() if k != "manual_removal"],
+        eligibility_total=counts["reports_assessed"],
+        eligibility_excluded=counts["reports_excluded_fulltext"],
+        eligibility_reasons=[],
+        cap_exclusions=counts.get("exclusion_reasons", {}).get("cold_atmospheric_plasma", 0),
+        included_studies=counts["studies_included"],
+    )
+    output_path = DEFAULT_PRISMA_PATH.parent / "prisma_flowdiagram.json"
+    export_flowdiagram_json(output_path, **flow)
+    return {"status": "exported", "path": str(output_path)}
+
+
+# Source library endpoints
+@app.get("/api/sources/stats")
+async def sources_stats():
+    """Get source library statistics against contract requirements."""
+    from mechanotransduction_workbench.honors.sources import SourceStore, DEFAULT_SOURCES_PATH, load_seed_sources
+    store = SourceStore(DEFAULT_SOURCES_PATH)
+    load_seed_sources(store)
+    return store.stats()
+
+
+@app.get("/api/sources/export")
+async def sources_export(format: str = "apa"):
+    """Export bibliography in APA format or as JSON/CSV."""
+    from mechanotransduction_workbench.honors.sources import SourceStore, DEFAULT_SOURCES_PATH, load_seed_sources
+    store = SourceStore(DEFAULT_SOURCES_PATH)
+    load_seed_sources(store)
+
+    if format == "apa":
+        return {"format": "apa", "bibliography": store.export_bibliography()}
+    elif format == "json":
+        return {"format": "json", "sources": [s.model_dump(mode="json") for s in store.sources]}
+    elif format == "csv":
+        import csv
+        from io import StringIO
+        output = StringIO()
+        writer = csv.writer(output)
+        writer.writerow(["authors", "year", "title", "venue", "doi", "pmid", "url", "peer_reviewed", "source_type", "peer_reviewed_basis", "verification_route", "module", "raven_status", "raven_flags"])
+        for s in store.sources:
+            raven_status = s.raven.overall if s.raven else "unassessed"
+            raven_flags = "; ".join(f"{k}: {v}" for k, v in s.raven.flags().items()) if s.raven else ""
+            writer.writerow([
+                "; ".join(s.authors),
+                s.year,
+                s.title,
+                s.venue,
+                s.doi or "",
+                s.pmid or "",
+                s.url or "",
+                s.peer_reviewed,
+                s.source_type,
+                s.peer_reviewed_basis,
+                s.verification_route,
+                s.module or "",
+                raven_status,
+                raven_flags,
+            ])
+        return {"format": "csv", "content": output.getvalue()}
+    else:
+        return {"error": "Invalid format. Use 'apa', 'json', or 'csv'."}
+
+
+@app.get("/api/sources/raven-flagged")
+async def sources_raven_flagged():
+    """Get RAVEN-flagged sources with their failing criteria."""
+    from mechanotransduction_workbench.honors.sources import SourceStore, DEFAULT_SOURCES_PATH, load_seed_sources
+    store = SourceStore(DEFAULT_SOURCES_PATH)
+    load_seed_sources(store)
+
+    flagged = []
+    for source in store.sources:
+        if source.raven and source.raven.overall == "flagged":
+            flagged.append({
+                "label": source.authors[0].split()[-1] + f" ({source.year})" if source.authors else f"({source.year})",
+                "title": source.title,
+                "pmid": source.pmid,
+                "doi": source.doi,
+                "peer_reviewed": source.peer_reviewed,
+                "flags": source.raven.flags(),
+            })
+    return {"flagged_sources": flagged, "count": len(flagged)}
+
+
+# GEO caveats endpoints
+@app.get("/api/geo/caveats")
+async def geo_caveats():
+    """Get caveats and notes for each wired GEO dataset."""
+    from mechanotransduction_workbench.honors.geo import DATASETS, COUNTS_DATASETS
+
+    caveats = {}
+
+    # Jena cohort family caveats
+    for accession in ["GSE55235", "GSE55457", "GSE12021"]:
+        if accession in DATASETS:
+            d = DATASETS[accession]
+            caveats[accession] = {
+                "accession": accession,
+                "platform": d.get("platform"),
+                "tissue": d.get("tissue"),
+                "samples": d.get("samples"),
+                "notes": [
+                    "Part of the Jena cohort family: GSE55235, GSE55457, and GSE12021 share the same Woetzel et al. 2014 patient pool (PMID 24690414).",
+                    "GSE55457 is the Jena-centre partition of the same pool as GSE55235.",
+                    "GSE12021 re-uses the same Jena patient identifiers.",
+                    "Agreement across these three counts as cross-centre/cross-chip consistency within one cohort family — NOT independent replication.",
+                ],
+            }
+
+    # GSE82107 - OA-only caveat
+    if "GSE82107" in DATASETS:
+        d = DATASETS["GSE82107"]
+        caveats["GSE82107"] = {
+            "accession": "GSE82107",
+            "platform": d.get("platform"),
+            "tissue": d.get("tissue"),
+            "samples": d.get("samples"),
+            "notes": [
+                "OA-only cohort: No RA group, so healthy is the reference.",
+                "The 7 healthy controls are titled and described exactly like GSE77298's healthy arm and give identical cytokine means.",
+                "GSE82107 and GSE77298 very likely share the same control samples — do not treat them as independent healthy cohorts.",
+                "This dataset speaks to the OA end of the panel only; the RA question is answered by OA-vs-healthy contrast.",
+            ],
+        }
+
+    # GSE77298 - paired-RA caveat
+    if "GSE77298" in DATASETS:
+        d = DATASETS["GSE77298"]
+        caveats["GSE77298"] = {
+            "accession": "GSE77298",
+            "platform": d.get("platform"),
+            "tissue": d.get("tissue"),
+            "samples": d.get("samples"),
+            "notes": [
+                "Paired RA design: synovial biopsies from paired RA patients (healthy vs RA).",
+                "The 7 healthy controls are likely shared with GSE82107 (identical means).",
+                "Do not treat GSE77298 and GSE82107 healthy arms as independent.",
+            ],
+        }
+
+    # Other datasets
+    for accession in ["GSE1919", "GSE48780", "GSE206848", "GSE36700", "GSE55584"]:
+        if accession in DATASETS:
+            d = DATASETS[accession]
+            caveats[accession] = {
+                "accession": accession,
+                "platform": d.get("platform"),
+                "tissue": d.get("tissue"),
+                "samples": d.get("samples"),
+                "notes": [d.get("note")] if d.get("note") else [],
+            }
+
+    # Counts datasets
+    for accession in ["GSE89408"]:
+        if accession in COUNTS_DATASETS:
+            d = COUNTS_DATASETS[accession]
+            caveats[accession] = {
+                "accession": accession,
+                "platform": d.get("platform"),
+                "type": d.get("type"),
+                "tissue": d.get("tissue"),
+                "samples": d.get("samples"),
+                "notes": [
+                    "RNA-seq dataset using supplementary count matrix (no series matrix expression table).",
+                    "GPL11154 has no GEO FTP annotation file.",
+                    "Gene-symbol indexed; groups assigned by column-name prefix.",
+                    "Values are GEO-distributed normalised counts with log2(x + 1) transform.",
+                    "Also carries arthralgia (AG_tissue, 10) and undifferentiated arthritis (undiff_tissue, 6) columns — excluded from Healthy/OA/RA comparison.",
+                ],
+            }
+
+    return {"caveats": caveats}
+
+
 # Vector search endpoints
 @app.get("/api/search/papers")
 async def search_papers_vector(
@@ -714,6 +951,7 @@ async def pipeline_search_strings():
 @app.post("/api/pipeline/run", response_model=PipelineResponse)
 async def run_pipeline(request: PipelineRequest, background_tasks: BackgroundTasks):
     """Run the full literature pipeline."""
+    global _pipeline_task
     pdf_dir = Path(request.pdf_dir) if request.pdf_dir else None
 
     _pipeline_run_state.update({
@@ -751,18 +989,42 @@ async def run_pipeline(request: PipelineRequest, background_tasks: BackgroundTas
             _pipeline_run_state["duration_seconds"] = stats.duration_seconds()
             _pipeline_run_state["status"] = "completed"
             logger.info(f"Pipeline completed: {stats.__dict__}")
+        except asyncio.CancelledError:
+            _pipeline_run_state["status"] = "cancelled"
+            _pipeline_run_state["errors"] = ["Pipeline cancelled by user"]
+            logger.info("Pipeline cancelled by user")
+            raise
         except Exception as e:
             _pipeline_run_state["status"] = "failed"
             _pipeline_run_state["errors"] = [str(e)]
             logger.error(f"Pipeline failed: {e}")
 
-    background_tasks.add_task(run_pipeline_task)
+    # Use asyncio.create_task (not BackgroundTasks) so the task handle is
+    # retained and /api/pipeline/cancel can actually cancel it.
+    _pipeline_task = asyncio.create_task(run_pipeline_task())
 
     return PipelineResponse(
         success=True,
         stats={"status": "started", "message": "Pipeline running in background"},
         errors=[],
     )
+
+
+@app.post("/api/pipeline/cancel")
+async def cancel_pipeline():
+    """Cancel the currently running pipeline."""
+    global _pipeline_task
+    if _pipeline_task is not None and not _pipeline_task.done():
+        _pipeline_task.cancel()
+        try:
+            await _pipeline_task
+        except asyncio.CancelledError:
+            pass
+        _pipeline_run_state["status"] = "cancelled"
+        _pipeline_run_state["errors"] = ["Pipeline cancelled by user"]
+        logger.info("Pipeline cancelled via API")
+        return {"status": "cancelled", "message": "Pipeline cancellation requested"}
+    return {"status": "idle", "message": "No pipeline running to cancel"}
 
 
 @app.post("/api/pipeline/run-sync", response_model=PipelineResponse)

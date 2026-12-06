@@ -322,7 +322,10 @@ export const ui = {
 
                                 <div>
                                     <label for="setting-ai-api-key" class="block fluent-text-body fluent-font-semibold fluent-text-neutral-l3 mb-20">API Key</label>
-                                    <input type="password" id="setting-ai-api-key" value="" placeholder="Enter API key" autocomplete="off" class="fluent-input w-full fluent-px-30 fluent-py-20 fluent-rounded-md fluent-border fluent-text-neutral-l1 focus:fluent-border-accent-default focus:outline-none focus:ring-1 focus:ring-fluent-accent-default">
+                                    <div class="fluent-flex fluent-gap-20">
+                                        <input type="password" id="setting-ai-api-key" value="" placeholder="Enter API key" autocomplete="off" class="fluent-input fluent-flex-1 fluent-px-30 fluent-py-20 fluent-rounded-md fluent-border fluent-text-neutral-l1 focus:fluent-border-accent-default focus:outline-none focus:ring-1 focus:ring-fluent-accent-default">
+                                        <button id="setting-ai-clear-key" class="fluent-button fluent-button-secondary fluent-text-sm fluent-whitespace-nowrap" type="button">Clear Key</button>
+                                    </div>
                                     <p id="setting-ai-key-hint" class="fluent-text-caption fluent-text-neutral-l3 mt-10"></p>
                                 </div>
 
@@ -424,15 +427,22 @@ export const ui = {
         const modelInput = document.getElementById('setting-ai-model');
         if (modelInput) modelInput.value = config.model || '';
 
-        // The API key itself is never returned by the server and is never
-        // pre-filled; api_key_set only drives the hint text below.
+        // The API key itself is never returned by the server.
+        // Show a masked value when a key is set, allowing the user to
+        // see it's configured while still being able to update/clear it.
         const keyInput = document.getElementById('setting-ai-api-key');
-        if (keyInput) keyInput.value = '';
         const keyHint = document.getElementById('setting-ai-key-hint');
-        if (keyHint) {
-            keyHint.textContent = config.api_key_set
-                ? 'An API key is saved on the server. Leave this blank to keep it, or enter a new key to replace it.'
-                : 'No API key is saved on the server.';
+        if (keyInput && keyHint) {
+            if (config.api_key_set) {
+                // Show masked value to indicate a key exists
+                keyInput.value = '••••••••';
+                keyInput.dataset.hasKey = 'true';
+                keyHint.textContent = 'An API key is saved on the server. Leave masked to keep it, enter a new key to replace it, or clear to remove it.';
+            } else {
+                keyInput.value = '';
+                keyInput.dataset.hasKey = 'false';
+                keyHint.textContent = 'No API key is saved on the server.';
+            }
         }
 
         const providerNames = { local: 'Local', mcc: 'MCC', ollama: 'Ollama', auto: 'Auto' };
@@ -550,14 +560,24 @@ export const ui = {
         document.getElementById('setting-ai-save').addEventListener('click', async () => {
             const btn = document.getElementById('setting-ai-save');
             const saveStatus = document.getElementById('setting-ai-save-status');
+            const keyInput = document.getElementById('setting-ai-api-key');
             const payload = {
                 base_url: document.getElementById('setting-ai-base-url').value.trim(),
                 model: document.getElementById('setting-ai-model').value.trim(),
             };
-            // Only send api_key when a new key was typed: an omitted key
-            // keeps the one saved on the server.
-            const newKey = document.getElementById('setting-ai-api-key').value.trim();
-            if (newKey) payload.api_key = newKey;
+            // Handle API key: masked value means "keep existing", empty means "clear",
+            // any other value means "update to this new key".
+            const keyValue = keyInput.value;
+            const hasKey = keyInput.dataset.hasKey === 'true';
+            if (keyValue === '••••••••' && hasKey) {
+                // User left the masked value - don't send api_key to keep existing
+            } else if (keyValue === '') {
+                // User cleared the field - send empty string to clear on server
+                payload.api_key = '';
+            } else {
+                // User entered a new key
+                payload.api_key = keyValue.trim();
+            }
 
             btn.disabled = true;
             btn.textContent = 'Saving…';
@@ -574,6 +594,17 @@ export const ui = {
                 btn.disabled = false;
                 btn.textContent = 'Save AI Settings';
             }
+        });
+
+        // Clear Key button - clears the API key input and optionally saves
+        document.getElementById('setting-ai-clear-key').addEventListener('click', () => {
+            const keyInput = document.getElementById('setting-ai-api-key');
+            const keyHint = document.getElementById('setting-ai-key-hint');
+            keyInput.value = '';
+            keyInput.dataset.hasKey = 'false';
+            keyInput.type = 'password'; // Ensure it's password type for new entry
+            if (keyHint) keyHint.textContent = 'No API key is saved on the server.';
+            this.showToast('API key cleared. Click Save AI Settings to confirm.', 'info');
         });
 
         // Show the server's current AI configuration when the panel opens.

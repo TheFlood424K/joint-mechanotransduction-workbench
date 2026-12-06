@@ -420,15 +420,16 @@ export const pipeline = {
     },
 
     cancel() {
-        if (this.eventSource) {
-            this.eventSource.close();
-            this.eventSource = null;
-        }
         this.stopProgressPolling();
-        state.pipeline.running = false;
-        this.log('warning', 'Stopped watching the run — the pipeline itself keeps running on the server (there is no server-side cancel)');
-        this.updateUI();
-        ui.updateGlobalStatus('idle');
+        this.log('warning', 'Cancelling pipeline...');
+        api.cancelPipeline().then(result => {
+            this.log('info', `Pipeline cancelled: ${result.message}`);
+            state.pipeline.running = false;
+            this.updateUI();
+            ui.updateGlobalStatus('idle');
+        }).catch(err => {
+            this.log('error', `Failed to cancel pipeline: ${err.message}`);
+        });
     },
 
     startPolling() {
@@ -449,7 +450,10 @@ export const pipeline = {
     },
 
     reset() {
-        this.cancel();
+        this.stopProgressPolling();
+        // Best-effort cancel the server-side run, then clear local state.
+        api.cancelPipeline().catch(() => {});
+        state.pipeline.running = false;
         state.pipeline.progress = 0;
         state.pipeline.total = 0;
         state.pipeline.currentPaper = null;

@@ -172,9 +172,49 @@ export const api = {
         return this.request('/pipeline/status');
     },
 
+    cancelPipeline() {
+        return this.request('/pipeline/cancel', {
+            method: 'POST',
+        });
+    },
+
     // Stored PRISMA search strings (honors seed data), for one-click loading
     getSearchStrings() {
         return this.request('/pipeline/search-strings');
+    },
+
+    // PRISMA 2020 flow counts
+    getPrismaFlow() {
+        return this.request('/prisma/flow');
+    },
+
+    seedPrisma() {
+        return this.request('/prisma/seed', { method: 'POST' });
+    },
+
+    runPrismaDedup(mainOnly = true) {
+        return this.request(`/prisma/dedup?main_only=${mainOnly}`, { method: 'POST' });
+    },
+
+    getPrismaFlowDiagram() {
+        return this.request('/prisma/flowdiagram');
+    },
+
+    exportPrismaFlowDiagram() {
+        return this.request('/prisma/flowdiagram/export');
+    },
+
+    // Source library
+    getSourcesStats() {
+        return this.request('/sources/stats');
+    },
+
+    exportSources(format = 'apa') {
+        return this.request(`/sources/export?format=${format}`);
+    },
+
+    getRavenFlaggedSources() {
+        return this.request('/sources/raven-flagged');
     },
 
     // Extraction
