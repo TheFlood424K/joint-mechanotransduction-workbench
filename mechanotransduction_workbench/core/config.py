@@ -486,7 +486,13 @@ class Settings(BaseSettings):
         A key configured directly on the settings (from the process
         environment, this project's .env, or a manual runtime entry)
         wins; MCC's own .env file only fills the gap when none is set.
+
+        When the user has explicitly entered/cleared connection details
+        via /model/config (``_mcc_manual_entry`` is True), the env-file
+        fallback is disabled — the caller gets exactly what was set.
         """
+        if self._mcc_manual_entry:
+            return self.mcc_api_key
         return self.mcc_api_key or self.mcc_env_file_key()
 
     def mcc_env_file_values(self) -> dict[str, str]:
@@ -535,6 +541,125 @@ class Settings(BaseSettings):
         self._mcc_env_key = None
         self._mcc_env_blocked = False
         self._mcc_env_values = None
+
+    def persist_mcc_settings(self, env_path: str | Path | None = None) -> None:
+        """Persist MCC settings (base_url, api_key, model) to the .env file.
+
+        This ensures settings survive server restarts. The .env file is
+        the same one pydantic-settings reads on startup.
+        """
+        import os
+        import sys
+        # Skip persistence during tests to avoid test pollution
+        if (
+            os.environ.get("PYTEST_CURRENT_TEST")
+            or os.environ.get("TESTING")
+            or "pytest" in sys.modules
+            or "unittest" in sys.modules
+            or any("test" in arg.lower() for arg in sys.argv)
+        ):
+            return
+        from pathlib import Path
+        env_file = Path(env_path) if env_path else Path(self.project_root) / ".env"
+        env_file = env_file.resolve()
+
+        # Read existing .env content
+        lines = []
+        if env_file.exists():
+            try:
+                content = env_file.read_text(encoding="utf-8")
+                lines = content.splitlines()
+            except OSError:
+                lines = []
+
+        # Helper to update or add a key
+        def update_key(key: str, value: str | None) -> None:
+            new_line = f"{key}={value}" if value is not None else None
+            found = False
+            for i, line in enumerate(lines):
+                if line.strip() and not line.strip().startswith("#") and "=" in line:
+                    k, _, _ = line.partition("=")
+                    if k.strip() == key:
+                        if new_line is not None:
+                            lines[i] = new_line
+                        else:
+                            lines.pop(i)
+                        found = True
+                        break
+            if not found and new_line is not None:
+                lines.append(new_line)
+
+        # Persist MCC settings
+        update_key("MCC_BASE_URL", self.mcc_base_url if self.mcc_base_url != DEFAULT_MCC_BASE_URL else None)
+        update_key("MCC_API_KEY", self.mcc_api_key)
+        update_key("MCC_MODEL", self.mcc_model)
+        update_key("LLM_PROVIDER", self.llm_provider if self.llm_provider != "mcc" else None)
+
+        # Write back
+        env_file.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+
+    def persist_llm_settings(self, env_path: str | Path | None = None) -> None:
+        """Persist all LLM provider settings to the .env file.
+
+        Covers local, mcc, ollama, and auto providers.
+        """
+        import os
+        import sys
+        # Skip persistence during tests to avoid test pollution
+        # Check multiple indicators: pytest, unittest, or test runner
+        if (
+            os.environ.get("PYTEST_CURRENT_TEST")
+            or os.environ.get("TESTING")
+            or "pytest" in sys.modules
+            or "unittest" in sys.modules
+            or any("test" in arg.lower() for arg in sys.argv)
+        ):
+            return
+        from pathlib import Path
+        env_file = Path(env_path) if env_path else Path(self.project_root) / ".env"
+        env_file = env_file.resolve()
+
+        # Read existing .env content
+        lines = []
+        if env_file.exists():
+            try:
+                content = env_file.read_text(encoding="utf-8")
+                lines = content.splitlines()
+            except OSError:
+                lines = []
+
+        # Helper to update or add a key
+        def update_key(key: str, value: str | None) -> None:
+            new_line = f"{key}={value}" if value is not None else None
+            found = False
+            for i, line in enumerate(lines):
+                if line.strip() and not line.strip().startswith("#") and "=" in line:
+                    k, _, _ = line.partition("=")
+                    if k.strip() == key:
+                        if new_line is not None:
+                            lines[i] = new_line
+                        else:
+                            lines.pop(i)
+                        found = True
+                        break
+            if not found and new_line is not None:
+                lines.append(new_line)
+
+        # Persist all LLM settings
+        update_key("LLM_PROVIDER", self.llm_provider if self.llm_provider != "mcc" else None)
+        update_key("LLM_BASE_URL", self.llm_base_url if self.llm_base_url != "http://127.0.0.1:50191/v1" else None)
+        update_key("LLM_MODEL", self.llm_model if self.llm_model != "qwen2.5-1.5b-instruct-qnn-npu" else None)
+        update_key("LLM_TEMPERATURE", str(self.llm_temperature) if self.llm_temperature != 0.1 else None)
+        update_key("LLM_MAX_TOKENS", str(self.llm_max_tokens) if self.llm_max_tokens != 4096 else None)
+        update_key("LLM_TIMEOUT", str(self.llm_timeout) if self.llm_timeout != 120.0 else None)
+        update_key("MCC_BASE_URL", self.mcc_base_url if self.mcc_base_url != DEFAULT_MCC_BASE_URL else None)
+        update_key("MCC_API_KEY", self.mcc_api_key)
+        update_key("MCC_MODEL", self.mcc_model)
+        update_key("OLLAMA_BASE_URL", self.ollama_base_url if self.ollama_base_url != "http://localhost:11434" else None)
+        update_key("OLLAMA_MODEL", self.ollama_model if self.ollama_model != "llama3.1:8b" else None)
+
+        # Write back
+        env_file.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
 
     def _mcc_configured_endpoint(
         self,
