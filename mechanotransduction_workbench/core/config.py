@@ -550,6 +550,7 @@ class Settings(BaseSettings):
         """
         import os
         import sys
+        import tempfile
         # Skip persistence during tests to avoid test pollution
         if (
             os.environ.get("PYTEST_CURRENT_TEST")
@@ -562,6 +563,13 @@ class Settings(BaseSettings):
         from pathlib import Path
         env_file = Path(env_path) if env_path else Path(self.project_root) / ".env"
         env_file = env_file.resolve()
+
+        # Security: verify the resolved path is within the allowed directory
+        allowed_base = Path(self.project_root).resolve()
+        try:
+            env_file.relative_to(allowed_base)
+        except ValueError:
+            raise ValueError(f"Path {env_file} is outside allowed directory {allowed_base}")
 
         # Read existing .env content
         lines = []
@@ -595,8 +603,20 @@ class Settings(BaseSettings):
         update_key("MCC_MODEL", self.mcc_model)
         update_key("LLM_PROVIDER", self.llm_provider if self.llm_provider != "mcc" else None)
 
-        # Write back
-        env_file.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+        # Write back with secure permissions (0o600)
+        content = "\n".join(lines) + ("\n" if lines else "")
+        with tempfile.NamedTemporaryFile(
+            mode='w',
+            encoding='utf-8',
+            dir=env_file.parent,
+            delete=False,
+            prefix=env_file.name + '.',
+            suffix='.tmp'
+        ) as tf:
+            tf.write(content)
+            temp_path = tf.name
+        os.chmod(temp_path, 0o600)
+        os.replace(temp_path, env_file)
 
     def persist_llm_settings(self, env_path: str | Path | None = None) -> None:
         """Persist all LLM provider settings to the .env file.
@@ -605,8 +625,8 @@ class Settings(BaseSettings):
         """
         import os
         import sys
+        import tempfile
         # Skip persistence during tests to avoid test pollution
-        # Check multiple indicators: pytest, unittest, or test runner
         if (
             os.environ.get("PYTEST_CURRENT_TEST")
             or os.environ.get("TESTING")
@@ -618,6 +638,13 @@ class Settings(BaseSettings):
         from pathlib import Path
         env_file = Path(env_path) if env_path else Path(self.project_root) / ".env"
         env_file = env_file.resolve()
+
+        # Security: verify the resolved path is within the allowed directory
+        allowed_base = Path(self.project_root).resolve()
+        try:
+            env_file.relative_to(allowed_base)
+        except ValueError:
+            raise ValueError(f"Path {env_file} is outside allowed directory {allowed_base}")
 
         # Read existing .env content
         lines = []
@@ -658,8 +685,20 @@ class Settings(BaseSettings):
         update_key("OLLAMA_BASE_URL", self.ollama_base_url if self.ollama_base_url != "http://localhost:11434" else None)
         update_key("OLLAMA_MODEL", self.ollama_model if self.ollama_model != "llama3.1:8b" else None)
 
-        # Write back
-        env_file.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+        # Write back with secure permissions (0o600)
+        content = "\n".join(lines) + ("\n" if lines else "")
+        with tempfile.NamedTemporaryFile(
+            mode='w',
+            encoding='utf-8',
+            dir=env_file.parent,
+            delete=False,
+            prefix=env_file.name + '.',
+            suffix='.tmp'
+        ) as tf:
+            tf.write(content)
+            temp_path = tf.name
+        os.chmod(temp_path, 0o600)
+        os.replace(temp_path, env_file)
 
     def _mcc_configured_endpoint(
         self,
