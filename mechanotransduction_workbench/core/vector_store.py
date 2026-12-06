@@ -171,7 +171,7 @@ class VectorStore:
             results.sort(key=lambda x: x[1])
             return results[:k]
 
-        results = [(row[0], row[1]) for row in cursor.fetchall()]
+        results = [(row[0], float(row[1])) for row in cursor.fetchall()]
         return results
 
     def search_chains(
@@ -213,7 +213,7 @@ class VectorStore:
             results.sort(key=lambda x: x[1])
             return results[:k]
 
-        results = [(row[0], row[1]) for row in cursor.fetchall()]
+        results = [(row[0], float(row[1])) for row in cursor.fetchall()]
         return results
 
     def get_paper_embedding(self, paper_id: str) -> np.ndarray | None:

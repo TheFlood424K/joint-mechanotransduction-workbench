@@ -8,7 +8,8 @@ from pathlib import Path
 import typer
 from rich.console import Console
 from rich.panel import Panel
-from rich.progress import Progress, SpinnerColumn, TextColumn
+from rich.progress import Progress, TextColumn
+from rich.spinner import Spinner
 from rich.table import Table
 
 from mechanotransduction_workbench.ai.orchestration import (
@@ -69,7 +70,7 @@ def lit_search(
         papers = []
 
         with Progress(
-            SpinnerColumn(),
+            TextColumn("[progress.description]{task.description}"),
             TextColumn("[progress.description]{task.description}"),
             console=console,
         ) as progress:
@@ -149,7 +150,6 @@ def lit_import_pdfs(
     """Import papers from local PDF files."""
 
     with Progress(
-        SpinnerColumn(),
         TextColumn("[progress.description]{task.description}"),
         console=console,
     ) as progress:
@@ -193,7 +193,7 @@ def pipeline_run(
     async def _run():
         if sync:
             with Progress(
-                SpinnerColumn(),
+                TextColumn("[progress.description]{task.description}"),
                 TextColumn("[progress.description]{task.description}"),
                 console=console,
             ) as progress:
@@ -222,7 +222,7 @@ def pipeline_run(
         if result.get("errors"):
             console.print("\n[bold red]Errors:[/bold red]")
             for err in result["errors"]:
-                console.print(f"  • {err}")
+                console.print(f"  - {err}")
 
     asyncio.run(_run())
 
@@ -424,7 +424,7 @@ def synth_review(
         console.print(f"Topic: {topic}")
 
         with Progress(
-            SpinnerColumn(),
+            TextColumn("[progress.description]{task.description}"),
             TextColumn("[progress.description]{task.description}"),
             console=console,
         ) as progress:
@@ -491,7 +491,7 @@ def presentation(
         console.print(f"[bold]Generating symposium presentation for {len(papers)} papers...[/bold]")
 
         with Progress(
-            SpinnerColumn(),
+            TextColumn("[progress.description]{task.description}"),
             TextColumn("[progress.description]{task.description}"),
             console=console,
         ) as progress:
@@ -544,7 +544,7 @@ def compile_review(
         console.print(f"Topic: {topic}")
 
         with Progress(
-            SpinnerColumn(),
+            TextColumn("[progress.description]{task.description}"),
             TextColumn("[progress.description]{task.description}"),
             console=console,
         ) as progress:
@@ -594,7 +594,7 @@ def full_report(
         console.print(f"[bold]Generating final report package for {len(papers)} papers...[/bold]")
 
         with Progress(
-            SpinnerColumn(),
+            TextColumn("[progress.description]{task.description}"),
             TextColumn("[progress.description]{task.description}"),
             console=console,
         ) as progress:
@@ -698,7 +698,7 @@ def search(
 
     finally:
         db.close()
-        vector_store.close()
+        # Do NOT close vector_store — it's a shared singleton used by API endpoints
 
 
 # Pathway tracing command
@@ -834,7 +834,7 @@ def honors_prisma_flow(
     if counts["exclusion_reasons"]:
         console.print("[bold]Full-text exclusion reasons:[/bold]")
         for reason, n in counts["exclusion_reasons"].items():
-            console.print(f"  • {reason}: {n}")
+            console.print(f"  - {reason}: {n}")
 
     console.print("\n" + store.render_flow_text())
 

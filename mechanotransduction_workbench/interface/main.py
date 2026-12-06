@@ -160,8 +160,8 @@ async def lifespan(app: FastAPI):
 
     # Shutdown
     logger.info("Shutting down")
-    if _vector_store:
-        _vector_store.close()
+    # Do NOT close _vector_store — it's a shared singleton used by API endpoints
+    # _vector_store.close()  # removed: causes "closed database" for searches
 
 
 app = FastAPI(
@@ -566,12 +566,14 @@ async def search_papers_vector(
         for paper_id, distance in results:
             paper = db.query(PaperORM).filter(PaperORM.id == paper_id).first()
             if paper:
+                # Ensure distance is native float for JSON serialization
+                dist = float(distance) if distance is not None else 1.0
                 papers.append({
                     "id": paper.id,
                     "title": paper.title,
                     "pmid": paper.pmid,
                     "year": paper.publication_year,
-                    "similarity": 1.0 - distance,  # Convert distance to similarity
+                    "similarity": 1.0 - dist,
                 })
         return {"query": query, "results": papers}
     finally:
@@ -593,13 +595,15 @@ async def search_chains_vector(
         for chain_id, distance in results:
             chain = db.query(CausalChainORM).filter(CausalChainORM.id == chain_id).first()
             if chain:
+                # Ensure distance is native float for JSON serialization
+                dist = float(distance) if distance is not None else 1.0
                 chains.append({
                     "id": chain.id,
                     "paper_id": chain.paper_id,
                     "stimulus": f"{chain.stimulus_type.value} ({chain.stimulus_magnitude} {chain.stimulus_unit})",
                     "channels": [t.channel.value for t in chain.transducers],
                     "cytokines": [c.cytokine.value for c in chain.cytokine_outputs],
-                    "similarity": 1.0 - distance,
+                    "similarity": 1.0 - dist,
                 })
         return {"query": query, "results": chains}
     finally:
