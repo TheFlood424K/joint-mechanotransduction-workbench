@@ -86,7 +86,7 @@ def orm_to_paper_response(orm: PaperORM, chain_count: int = 0) -> PaperResponse:
         title=orm.title,
         authors=orm.authors or [],
         journal=orm.journal,
-        publication_year=orm.publication_year,
+        publication_year=_to_float(orm.publication_year) if orm.publication_year is not None else None,
         abstract=orm.abstract,
         keywords=orm.keywords or [],
         study_type=orm.study_type,
@@ -99,20 +99,29 @@ def orm_to_paper_response(orm: PaperORM, chain_count: int = 0) -> PaperResponse:
     )
 
 
+def _to_float(val):
+    """Convert numpy numeric types to native Python float."""
+    if val is None:
+        return None
+    if hasattr(val, 'item'):  # numpy scalar
+        return val.item()
+    return float(val)
+
+
 def orm_to_paper_detail(orm: PaperORM) -> PaperDetailResponse:
     chains = []
     for chain in orm.causal_chains:
         chains.append({
             "id": chain.id,
             "stimulus_type": chain.stimulus_type.value if chain.stimulus_type else None,
-            "stimulus_magnitude": chain.stimulus_magnitude,
+            "stimulus_magnitude": _to_float(chain.stimulus_magnitude),
             "stimulus_unit": chain.stimulus_unit,
             "cell_type": chain.cell_type.value if chain.cell_type else None,
             "disease_context": chain.disease_context.value if chain.disease_context else None,
             "transducers": [
                 {
                     "channel": t.channel.value if t.channel else None,
-                    "expression_level": t.expression_level,
+                    "expression_level": _to_float(t.expression_level) if t.expression_level is not None else None,
                     "pharmacological_modulation": t.pharmacological_modulation,
                 }
                 for t in chain.transducers
@@ -121,7 +130,7 @@ def orm_to_paper_detail(orm: PaperORM) -> PaperDetailResponse:
                 {
                     "factor": tf.factor.value if tf.factor else None,
                     "activation_method": tf.activation_method,
-                    "fold_change": tf.fold_change,
+                    "fold_change": _to_float(tf.fold_change),
                 }
                 for tf in chain.transcription_factors
             ],
@@ -129,7 +138,7 @@ def orm_to_paper_detail(orm: PaperORM) -> PaperDetailResponse:
                 {
                     "cytokine": c.cytokine.value if c.cytokine else None,
                     "measurement_type": c.measurement_type,
-                    "fold_change": c.fold_change,
+                    "fold_change": _to_float(c.fold_change),
                 }
                 for c in chain.cytokine_outputs
             ],

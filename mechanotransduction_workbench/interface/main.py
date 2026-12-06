@@ -591,16 +591,26 @@ async def search_chains_vector(
 
     db = next(get_db_session())
     try:
+        def _to_float(val):
+            """Convert numpy numeric types to native Python float."""
+            if val is None:
+                return None
+            if hasattr(val, 'item'):  # numpy scalar
+                return val.item()
+            return float(val)
+
         chains = []
         for chain_id, distance in results:
             chain = db.query(CausalChainORM).filter(CausalChainORM.id == chain_id).first()
             if chain:
                 # Ensure distance is native float for JSON serialization
-                dist = float(distance) if distance is not None else 1.0
+                dist = _to_float(distance) if distance is not None else 1.0
+                # Ensure all numeric fields are native Python floats
+                stimulus_magnitude = _to_float(chain.stimulus_magnitude) if chain.stimulus_magnitude is not None else 0.0
                 chains.append({
                     "id": chain.id,
                     "paper_id": chain.paper_id,
-                    "stimulus": f"{chain.stimulus_type.value} ({chain.stimulus_magnitude} {chain.stimulus_unit})",
+                    "stimulus": f"{chain.stimulus_type.value} ({stimulus_magnitude} {chain.stimulus_unit})",
                     "channels": [t.channel.value for t in chain.transducers],
                     "cytokines": [c.cytokine.value for c in chain.cytokine_outputs],
                     "similarity": 1.0 - dist,
