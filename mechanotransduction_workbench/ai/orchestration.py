@@ -246,7 +246,6 @@ class StorageStage(PipelineStage):
 
         # Initialize DB
         init_db()
-        db = next(get_db())
         vector_store = get_vector_store()
 
         stored_chains = 0
@@ -255,6 +254,8 @@ class StorageStage(PipelineStage):
             self.logger.info(f"Processing {len(papers)} papers for storage")
             seen_pmids = set()
             for paper in papers:
+                # Fresh session per paper — avoids "closed database" after rollback
+                db = next(get_db())
                 try:
                     # Check if paper with same PMID already exists in this batch
                     if paper.pmid and paper.pmid in seen_pmids:
@@ -313,28 +314,27 @@ class StorageStage(PipelineStage):
                         # Store chain embedding
                         vector_store.add_chain(chain)
                         stored_chains += 1
+
+                    db.commit()
                 except IntegrityError as e:
                     self.logger.warning(f"Skipping paper {paper.pmid or paper.doi or paper.title[:50]}: {e}")
                     context.setdefault("errors", []).append(f"Storage skip {paper.pmid or paper.doi or paper.title[:50]}: {e}")
                     db.rollback()
-                    continue
                 except Exception as e:
                     self.logger.warning(f"Skipping paper {paper.pmid or paper.doi or paper.title[:50]}: {e}")
                     context.setdefault("errors", []).append(f"Storage skip {paper.pmid or paper.doi or paper.title[:50]}: {e}")
                     db.rollback()
-                    continue
+                finally:
+                    db.close()
 
-            db.commit()
-            self.logger.info(f"Stored {len(papers)} papers and {stored_chains} chains")
+            self.logger.info(f"Stored papers and {stored_chains} chains")
 
         except Exception as e:
-            db.rollback()
             self.logger.error(f"Storage failed: {e}")
             context.setdefault("errors", []).append(f"Storage: {e}")
             raise
-        finally:
-            db.close()
-            vector_store.close()
+        # Do NOT close vector_store — it's a shared singleton used by API endpoints
+        # vector_store.close()  # removed: causes "closed database" for searches
 
         context["stats"].chains_stored = stored_chains
         return context
