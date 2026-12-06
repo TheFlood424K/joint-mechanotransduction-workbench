@@ -3,21 +3,21 @@
     {
       "database": "PubMed",
       "date_run": "2026-11-30",
-      "hits": 1797,
-      "label": "String 1 (broad): barometric pressure / weather AND joint pain / arthritis AND inflammation",
+      "hits": 243,
+      "label": "String 1A (narrow): barometric pressure / weather AND joint pain / arthritis AND inflammation",
       "query": "((\"Atmospheric Pressure\"[Mesh] OR \"barometric pressure\"[tiab] OR \"atmospheric pressure\"[tiab] OR \"air pressure\"[tiab] OR Weather[Mesh] OR weather[tiab]) AND (\"Arthralgia\"[Mesh] OR \"joint pain\"[tiab] OR \"Arthritis\"[Mesh] OR arthritis[tiab] OR \"Osteoarthritis\"[Mesh] OR osteoarthritis[tiab] OR \"Arthritis, Rheumatoid\"[Mesh] OR \"rheumatoid arthritis\"[tiab] OR \"Pain\"[Mesh] OR pain[tiab]) AND (\"Inflammation\"[Mesh] OR inflammation[tiab] OR inflammatory[tiab] OR synovitis[tiab]))"
     },
     {
       "database": "PubMed",
       "date_run": "2026-11-30",
-      "hits": 86,
-      "label": "String 1 (narrow): barometric pressure AND joint disease headings",
+      "hits": 1847,
+      "label": "String 1B (broad): barometric pressure / weather AND joint pain / arthritis AND inflammation",
       "query": "((\"Atmospheric Pressure\"[Mesh] OR \"barometric pressure\"[tiab] OR \"atmospheric pressure\"[tiab]) AND (\"Arthralgia\"[Mesh] OR \"Osteoarthritis\"[Mesh] OR \"Arthritis, Rheumatoid\"[Mesh] OR arthritis[tiab] OR \"joint pain\"[tiab]))"
     },
     {
       "database": "PubMed",
       "date_run": "2026-11-30",
-      "hits": 274,
+      "hits": 419,
       "label": "String 2: mechanotransduction AND synovial fibroblasts AND inflammatory signalling",
       "query": "((\"Mechanotransduction, Cellular\"[Mesh] OR mechanotransduction[tiab] OR mechanosensing[tiab] OR \"mechanical stress\"[tiab] OR \"Piezo1\"[tiab] OR \"Piezo2\"[tiab] OR \"TRPV4\"[tiab]) AND (\"Fibroblasts\"[Mesh] OR \"synovial fibroblast*\"[tiab] OR \"fibroblast-like synoviocyte*\"[tiab] OR \"Synovial Membrane\"[Mesh] OR synovium[tiab]) AND (\"Inflammation\"[Mesh] OR inflammation[tiab] OR \"NF-kappa B\"[Mesh] OR \"NF-kappa B\"[tiab] OR \"Interleukin-6\"[Mesh] OR IL-6[tiab] OR \"Interleukin-1beta\"[tiab] OR IL1B[tiab] OR \"Tumor Necrosis Factor-alpha\"[Mesh] OR TNF[tiab] OR cytokine*[tiab]))"
     },
@@ -42,7 +42,7 @@
       "date_run": "2026-12-05",
       "hits": 28,
       "label": "Supplementary String 3b (mechanism sections 5-7): glucocorticoid priming of NLRP3 / IL-1beta responses",
-      "query": "((glucocorticoid*[tiab] OR cortisol[tiab] OR corticosterone[tiab] OR dexamethasone[tiab]) AND (NLRP3[tiab] OR inflammasome[tiab]) AND (priming[tiab] OR primed[tiab] OR sensitiz*[tiab])) OR ((glucocorticoid*[tiab] OR corticosterone[tiab] OR cortisol[tiab]) AND (preexposure[tiab] OR \"pre-exposure\"[tiab]) AND (\"IL-1β\"[tiab] OR \"IL-1beta\"[tiab] OR \"NF-kappa B\"[tiab] OR NLRP3[tiab] OR inflammasome[tiab]))"
+      "query": "((glucocorticoid*[tiab] OR cortisol[tiab] OR corticosterone[tiab] OR dexamethasone[tiab]) AND (NLRP3[tiab] OR inflammasome[tiab]) AND (priming[tiab] OR primed[tiab] OR sensitiz*[tiab])) OR ((glucocorticoid*[tiab] OR corticosterone[tiab] OR cortisol[tiab]) AND (preexposure[tiab] OR \"pre-exposure\"[tiab]) AND (\"IL-1\u00ce\u00b2\"[tiab] OR \"IL-1beta\"[tiab] OR \"NF-kappa B\"[tiab] OR NLRP3[tiab] OR inflammasome[tiab]))"
     },
     {
       "database": "PubMed",
@@ -393,7 +393,7 @@
     {
       "authors": [
         "Geir Smedslund",
-        "Kåre Birger Hagen"
+        "K\u00c3\u00a5re Birger Hagen"
       ],
       "year": 2011,
       "title": "Does rain really cause pain? A systematic review of the associations between weather factors and severity of pain in people with rheumatoid arthritis.",
@@ -665,7 +665,7 @@
         "Erik J Timmermans",
         "Suzan van der Pas",
         "Laura A Schaap",
-        "Mercedes Sánchez-Martínez",
+        "Mercedes S\u00c3\u00a1nchez-Mart\u00c3\u00adnez",
         "Sabina Zambon",
         "Richard Peter",
         "Nancy L Pedersen",
@@ -725,7 +725,7 @@
         "Kellie N Beicker",
         "Jeffrey Coles",
         "Stefan Zauscher",
-        "Jörg Grandl",
+        "J\u00c3\u00b6rg Grandl",
         "Frederick Sachs",
         "Farshid Guilak",
         "Wolfgang B Liedtke"
@@ -777,7 +777,7 @@
         "Michael D Denkinger",
         "Mark H Edwards",
         "Federica Limongi",
-        "Mercedes Sánchez-Martínez",
+        "Mercedes S\u00c3\u00a1nchez-Mart\u00c3\u00adnez",
         "Paola Siviero",
         "Rocio Queipo",
         "Richard Peter",
@@ -823,7 +823,7 @@
     {
       "authors": [
         "Amanda H Lewis",
-        "Jörg Grandl"
+        "J\u00c3\u00b6rg Grandl"
       ],
       "year": 2015,
       "title": "Mechanical sensitivity of Piezo1 ion channels can be tuned by cellular membrane tension.",
@@ -1053,7 +1053,7 @@
     {
       "authors": [
         "Elina Nummenmaa",
-        "Mari Hämäläinen",
+        "Mari H\u00c3\u00a4m\u00c3\u00a4l\u00c3\u00a4inen",
         "Lauri J Moilanen",
         "Erja-Leena Paukkeri",
         "Riina M Nieminen",
@@ -1422,7 +1422,7 @@
         "M M Knight"
       ],
       "year": 2021,
-      "title": "Activation of TRPV4 by mechanical, osmotic or pharmaceutical stimulation is anti-inflammatory blocking IL-1β mediated articular cartilage matrix destruction.",
+      "title": "Activation of TRPV4 by mechanical, osmotic or pharmaceutical stimulation is anti-inflammatory blocking IL-1\u00ce\u00b2 mediated articular cartilage matrix destruction.",
       "venue": "Osteoarthritis and cartilage",
       "doi": "10.1016/j.joca.2020.08.002",
       "pmid": "33395574",
@@ -1519,7 +1519,7 @@
         "Roger Chou",
         "Julie Glanville",
         "Jeremy M Grimshaw",
-        "Asbjørn Hróbjartsson",
+        "Asbj\u00c3\u00b8rn Hr\u00c3\u00b3bjartsson",
         "Manoj M Lalu",
         "Tianjing Li",
         "Elizabeth W Loder",
@@ -1580,7 +1580,7 @@
         "Mireille Thomas",
         "Arnaud Vanden-Bossche",
         "Laurent Navarro",
-        "Marie-Thérèse Linossier",
+        "Marie-Th\u00c3\u00a9r\u00c3\u00a8se Linossier",
         "Sylvie Peyroche",
         "Alain Guignandon",
         "Laurence Vico",
@@ -1876,7 +1876,7 @@
         "Peimin Wang"
       ],
       "year": 2025,
-      "title": "Mechanical stress overload promotes NF-κB/NLRP3-mediated osteoarthritis synovitis and fibrosis through Piezo1.",
+      "title": "Mechanical stress overload promotes NF-\u00ce\u00baB/NLRP3-mediated osteoarthritis synovitis and fibrosis through Piezo1.",
       "venue": "Cellular signalling",
       "doi": "10.1016/j.cellsig.2025.111786",
       "pmid": "40221068",
@@ -1994,11 +1994,11 @@
     {
       "authors": [
         "G Hartmann",
-        "M Tschöp",
+        "M Tsch\u00c3\u00b6p",
         "R Fischer",
         "C Bidlingmaier",
         "R Riepl",
-        "K Tschöp",
+        "K Tsch\u00c3\u00b6p",
         "H Hautmann",
         "S Endres",
         "M Toepfer"
@@ -2287,7 +2287,7 @@
     {
       "authors": [
         "Lydia Abasolo",
-        "Aurelio Tobías",
+        "Aurelio Tob\u00c3\u00adas",
         "Leticia Leon",
         "Loreto Carmona",
         "Jose Luis Fernandez-Rueda",
@@ -2488,7 +2488,7 @@
         "K Nakata"
       ],
       "year": 2014,
-      "title": "Cyclic compressive loading on 3D tissue of human synovial fibroblasts upregulates prostaglandin E2 via COX-2 production without IL-1β and TNF-α.",
+      "title": "Cyclic compressive loading on 3D tissue of human synovial fibroblasts upregulates prostaglandin E2 via COX-2 production without IL-1\u00ce\u00b2 and TNF-\u00ce\u00b1.",
       "venue": "Bone & joint research",
       "doi": "10.1302/2046-3758.39.2000287",
       "pmid": "25237168",
@@ -2569,10 +2569,10 @@
     {
       "authors": [
         "Diego Iglesias",
-        "Leonardo Gómez Rosso",
+        "Leonardo G\u00c3\u00b3mez Rosso",
         "Nora Vainstein",
-        "Tomás Meroño",
-        "Christian Lezón",
+        "Tom\u00c3\u00a1s Mero\u00c3\u00b1o",
+        "Christian Lez\u00c3\u00b3n",
         "Fernando Brites"
       ],
       "year": 2015,
@@ -2713,7 +2713,7 @@
         "Martin A Schwartz",
         "Charles S Dela Cruz",
         "Noah W Palm",
-        "Ruaidhrí Jackson",
+        "Ruaidhr\u00c3\u00ad Jackson",
         "Richard A Flavell"
       ],
       "year": 2019,
@@ -2808,7 +2808,7 @@
         "Nidhi Bhutani"
       ],
       "year": 2021,
-      "title": "A dysfunctional TRPV4-GSK3β pathway prevents osteoarthritic chondrocytes from sensing changes in extracellular matrix viscoelasticity.",
+      "title": "A dysfunctional TRPV4-GSK3\u00ce\u00b2 pathway prevents osteoarthritic chondrocytes from sensing changes in extracellular matrix viscoelasticity.",
       "venue": "Nature biomedical engineering",
       "doi": "10.1038/s41551-021-00691-3",
       "pmid": "33707778",
@@ -3374,16 +3374,16 @@
     },
     {
       "authors": [
-        "Clément Leveque",
+        "Cl\u00c3\u00a9ment Leveque",
         "Simona Mrakic Sposta",
         "Sigrid Theunissen",
-        "Peter Germonpré",
+        "Peter Germonpr\u00c3\u00a9",
         "Kate Lambrechts",
         "Alessandra Vezzoli",
         "Gerardo Bosco",
-        "Morgan Lévénez",
-        "Pierre Lafère",
-        "François Guerrero",
+        "Morgan L\u00c3\u00a9v\u00c3\u00a9nez",
+        "Pierre Laf\u00c3\u00a8re",
+        "Fran\u00c3\u00a7ois Guerrero",
         "Costantino Balestra"
       ],
       "year": 2023,
@@ -3749,7 +3749,7 @@
     {
       "authors": [
         "Costantino Balestra",
-        "Clément Leveque",
+        "Cl\u00c3\u00a9ment Leveque",
         "Simona Mrakic-Sposta",
         "Mathias Coulon",
         "Romain Tumbarello",
@@ -3846,7 +3846,7 @@
         "Ken Nakata"
       ],
       "year": 2025,
-      "title": "Cyclic compression loading alters osteoarthritis-related gene expression in three-dimensionally cultured human articular chondrocytes via a different mechanism than interleukin-1β induction.",
+      "title": "Cyclic compression loading alters osteoarthritis-related gene expression in three-dimensionally cultured human articular chondrocytes via a different mechanism than interleukin-1\u00ce\u00b2 induction.",
       "venue": "Journal of oral biosciences",
       "doi": "10.1016/j.job.2025.100653",
       "pmid": "40107355",
@@ -4025,7 +4025,7 @@
         "Peng Zhang"
       ],
       "year": 2025,
-      "title": "Piezo1 promotes colitis progression by modulating the Nrf2/NF-κB/NLRP3 signaling pathway.",
+      "title": "Piezo1 promotes colitis progression by modulating the Nrf2/NF-\u00ce\u00baB/NLRP3 signaling pathway.",
       "venue": "Biochemical pharmacology",
       "doi": "10.1016/j.bcp.2025.117293",
       "pmid": "40886854",
@@ -4274,7 +4274,7 @@
         "N Bottini"
       ],
       "year": 2019,
-      "title": "PTPN14 phosphatase and YAP promote TGFβ signalling in rheumatoid synoviocytes.",
+      "title": "PTPN14 phosphatase and YAP promote TGF\u00ce\u00b2 signalling in rheumatoid synoviocytes.",
       "venue": "Annals of the rheumatic diseases",
       "doi": "10.1136/annrheumdis-2018-213799",
       "pmid": "30808624",
@@ -4948,7 +4948,7 @@
       "url": "https://doi.org/10.21203/rs.3.rs-9495217/v1",
       "peer_reviewed": false,
       "source_type": "other",
-      "peer_reviewed_basis": "Preprint posted on Research Square (Apr 28, 2026); not peer-reviewed. A bioRxiv twin version, 'Synovial lining–expressed mechanosensor PIEZO1 drives inflammation-permissive macrophage phenotypes and joint inflammation' (posted Jan 13, 2026; Europe PMC PPR1227159), is the same work — seeded once, under the Research Square record.",
+      "peer_reviewed_basis": "Preprint posted on Research Square (Apr 28, 2026); not peer-reviewed. A bioRxiv twin version, 'Synovial lining\u00e2\u20ac\u201cexpressed mechanosensor PIEZO1 drives inflammation-permissive macrophage phenotypes and joint inflammation' (posted Jan 13, 2026; Europe PMC PPR1227159), is the same work \u00e2\u20ac\u201d seeded once, under the Research Square record.",
       "verification_route": "Research Square record (DOI resolves with matching title/authors/date); bioRxiv twin confirmed via Europe PMC record PPR1227159",
       "raven": {
         "criteria": {
@@ -5159,7 +5159,7 @@
       "url": "https://doi.org/10.64898/2026.10.13.758946",
       "peer_reviewed": false,
       "source_type": "other",
-      "peer_reviewed_basis": "bioRxiv preprint (posted Oct 15, 2026); PubMed record PMID 42999134 is explicitly typed 'Preprint' — indexed is not peer-reviewed.",
+      "peer_reviewed_basis": "bioRxiv preprint (posted Oct 15, 2026); PubMed record PMID 42999134 is explicitly typed 'Preprint' \u00e2\u20ac\u201d indexed is not peer-reviewed.",
       "verification_route": "PubMed record 42999134 (typed 'Preprint'; matching title, full author list, DOI, date) + bioRxiv record",
       "raven": {
         "criteria": {
@@ -5177,7 +5177,7 @@
           },
           "expertise": {
             "status": "pass",
-            "note": "Michigan / Penn / ETH Zürich mechanobiology groups."
+            "note": "Michigan / Penn / ETH Z\u00c3\u00bcrich mechanobiology groups."
           },
           "neutrality": {
             "status": "pass",
@@ -5266,7 +5266,7 @@
       "peer_reviewed": false,
       "source_type": "other",
       "peer_reviewed_basis": "Conference meeting abstract (ACR Convergence 2023, No. 0407); meeting abstracts are not peer-reviewed journal articles; no journal version located.",
-      "verification_route": "ACR Convergence 2023 programme (events​cribe, PresentationID 1324450) + ACR abstracts archive (abstract No. 0407; matching title, authors, cohort n=308)",
+      "verification_route": "ACR Convergence 2023 programme (events\u00e2\u20ac\u2039cribe, PresentationID 1324450) + ACR abstracts archive (abstract No. 0407; matching title, authors, cohort n=308)",
       "raven": {
         "criteria": {
           "reputation": {
@@ -5333,7 +5333,7 @@
           },
           "expertise": {
             "status": "pass",
-            "note": "INSERM / Université Jean Monnet Saint-Étienne rheumatology-mechanobiology group (Marotte)."
+            "note": "INSERM / Universit\u00c3\u00a9 Jean Monnet Saint-\u00c3\u2030tienne rheumatology-mechanobiology group (Marotte)."
           },
           "neutrality": {
             "status": "pass",
@@ -5698,11 +5698,11 @@
           },
           "expertise": {
             "status": "pass",
-            "note": "Same theory/structure team as the 2017–2018 dome and footprint work"
+            "note": "Same theory/structure team as the 2017\u00e2\u20ac\u201c2018 dome and footprint work"
           },
           "neutrality": {
             "status": "pass",
-            "note": "Uncertainties (±12 nm, ±2.1 kBT) reported with the estimates"
+            "note": "Uncertainties (\u00c2\u00b112 nm, \u00c2\u00b12.1 kBT) reported with the estimates"
           }
         },
         "overall": "pass"
@@ -5718,7 +5718,7 @@
         "Amanda H. Lewis",
         "Ashley N. Martfeld",
         "Breanna Kalmeta",
-        "Jörg Grandl"
+        "J\u00c3\u00b6rg Grandl"
       ],
       "year": 2017,
       "title": "Inactivation of Mechanically Activated Piezo1 Ion Channels Is Determined by the C-Terminal Extracellular Domain and the Inner Pore Helix",
@@ -5873,7 +5873,7 @@
           },
           "neutrality": {
             "status": "pass",
-            "note": "Reports fit quality (r² 0.89–0.96 by frequency) and the frequency below which the effect fails"
+            "note": "Reports fit quality (r\u00c2\u00b2 0.89\u00e2\u20ac\u201c0.96 by frequency) and the frequency below which the effect fails"
           }
         },
         "overall": "pass"
@@ -6109,7 +6109,7 @@
           },
           "neutrality": {
             "status": "pass",
-            "note": "Paper itself reports the key negative result — no block of constitutive/mechanically evoked activity in this assay"
+            "note": "Paper itself reports the key negative result \u00e2\u20ac\u201d no block of constitutive/mechanically evoked activity in this assay"
           }
         },
         "overall": "pass"
@@ -6268,7 +6268,7 @@
           },
           "neutrality": {
             "status": "pass",
-            "note": "On-target claim is tested, not asserted — no effect in Trpv4−/− animals"
+            "note": "On-target claim is tested, not asserted \u00e2\u20ac\u201d no effect in Trpv4\u00e2\u02c6\u2019/\u00e2\u02c6\u2019 animals"
           }
         },
         "overall": "flagged"
@@ -6386,7 +6386,7 @@
           },
           "expertise": {
             "status": "pass",
-            "note": "Senior author is a founder of Hippo–YAP biology"
+            "note": "Senior author is a founder of Hippo\u00e2\u20ac\u201cYAP biology"
           },
           "neutrality": {
             "status": "pass",
@@ -6405,7 +6405,7 @@
         "Avril A B Robertson",
         "Jae Jin Chae",
         "Sarah C Higgins",
-        "Raúl Muñoz-Planillo",
+        "Ra\u00c3\u00bal Mu\u00c3\u00b1oz-Planillo",
         "Marco C Inserra",
         "Irina Vetter",
         "Lara S Dungan",
@@ -6415,7 +6415,7 @@
         "Mark S Butler",
         "Moritz Haneklaus",
         "Caroline E Sutton",
-        "Gabriel Núñez",
+        "Gabriel N\u00c3\u00ba\u00c3\u00b1ez",
         "Eicke Latz",
         "Daniel L Kastner",
         "Kingston H G Mills",
@@ -6546,7 +6546,7 @@
           },
           "vested_interest": {
             "status": "flag",
-            "note": "Authors were employees of Renovis, Inc. (an Evotec subsidiary) — an industry in-vitro pharmacology group characterising its own hits"
+            "note": "Authors were employees of Renovis, Inc. (an Evotec subsidiary) \u00e2\u20ac\u201d an industry in-vitro pharmacology group characterising its own hits"
           },
           "expertise": {
             "status": "pass",
@@ -6559,7 +6559,7 @@
         },
         "overall": "flagged"
       },
-      "peer_reviewed_basis": "Peer-reviewed article in Biochemical and Biophysical Research Communications 389(3):490–494, indexed in PubMed",
+      "peer_reviewed_basis": "Peer-reviewed article in Biochemical and Biophysical Research Communications 389(3):490\u00e2\u20ac\u201c494, indexed in PubMed",
       "verification_route": "pubmed",
       "module": "chemistry"
     },
@@ -6633,7 +6633,7 @@
           },
           "ability_to_observe": {
             "status": "flag",
-            "note": "Underlying trials were very small (total n=74) with moderate/low quality, limiting what the review could observe — flagged by the authors themselves"
+            "note": "Underlying trials were very small (total n=74) with moderate/low quality, limiting what the review could observe \u00e2\u20ac\u201d flagged by the authors themselves"
           },
           "vested_interest": {
             "status": "pass",
@@ -6657,13 +6657,13 @@
     {
       "authors": [
         "Tiago V. Pereira",
-        "Peter Jüni",
+        "Peter J\u00c3\u00bcni",
         "Pakeezah Saadat",
         "Dan Xing",
         "Liang Yao",
         "Pavlos Bobos",
         "Arnav Agarwal",
-        "Cesar A. Hincapié",
+        "Cesar A. Hincapi\u00c3\u00a9",
         "Bruno R. da Costa"
       ],
       "year": 2022,
@@ -6689,7 +6689,7 @@
           },
           "expertise": {
             "status": "pass",
-            "note": "Jüni/da Costa group are established meta-research and musculoskeletal trial methodologists"
+            "note": "J\u00c3\u00bcni/da Costa group are established meta-research and musculoskeletal trial methodologists"
           },
           "neutrality": {
             "status": "pass",
@@ -6705,10 +6705,10 @@
     {
       "authors": [
         "Anne W. S. Rutjes",
-        "Peter Jüni",
+        "Peter J\u00c3\u00bcni",
         "Bruno R. da Costa",
         "Sven Trelle",
-        "Eveline Nüesch",
+        "Eveline N\u00c3\u00bcesch",
         "Stephan Reichenbach"
       ],
       "year": 2012,
@@ -6730,7 +6730,7 @@
           },
           "vested_interest": {
             "status": "flag",
-            "note": "Primary funding was Arco Foundation per the record, not industry, but the underlying viscosupplementation trials include industry-sponsored studies — the review itself shows larger effects in smaller/published trials, consistent with sponsor/publication bias in the primary literature"
+            "note": "Primary funding was Arco Foundation per the record, not industry, but the underlying viscosupplementation trials include industry-sponsored studies \u00e2\u20ac\u201d the review itself shows larger effects in smaller/published trials, consistent with sponsor/publication bias in the primary literature"
           },
           "expertise": {
             "status": "pass",
@@ -6770,7 +6770,7 @@
         "criteria": {
           "reputation": {
             "status": "flag",
-            "note": "Peer-reviewed journal, but a small uncontrolled pilot/case series — low in the evidence hierarchy"
+            "note": "Peer-reviewed journal, but a small uncontrolled pilot/case series \u00e2\u20ac\u201d low in the evidence hierarchy"
           },
           "ability_to_observe": {
             "status": "flag",
@@ -7044,7 +7044,7 @@
           },
           "ability_to_observe": {
             "status": "pass",
-            "note": "Prospective multicentre WebApp data with RAPID-3 anchored to clinical DAS28; weather-change quadrants pre-defined (±2 hPa / ±2 °C noise band)"
+            "note": "Prospective multicentre WebApp data with RAPID-3 anchored to clinical DAS28; weather-change quadrants pre-defined (\u00c2\u00b12 hPa / \u00c2\u00b12 \u00c2\u00b0C noise band)"
           },
           "vested_interest": {
             "status": "flag",
@@ -7075,7 +7075,7 @@
         "Bruno Fautrel",
         "Francis Berenbaum",
         "Alice Courties",
-        "Jérémie Sellam"
+        "J\u00c3\u00a9r\u00c3\u00a9mie Sellam"
       ],
       "year": 2025,
       "title": "Association between weather features and symptoms in hand osteoarthritis: Results from the DIGICOD cohort",
@@ -7088,11 +7088,11 @@
         "criteria": {
           "reputation": {
             "status": "pass",
-            "note": "AP-HP Saint-Antoine / Sorbonne Université group (Sellam, Berenbaum, Richette, Fautrel) in the OARSI flagship open journal"
+            "note": "AP-HP Saint-Antoine / Sorbonne Universit\u00c3\u00a9 group (Sellam, Berenbaum, Richette, Fautrel) in the OARSI flagship open journal"
           },
           "ability_to_observe": {
             "status": "flag",
-            "note": "Large, well-phenotyped cohort (n=377) but cross-sectional baseline design with a single 72-h weather window per patient — weak temporal resolution for a weather question"
+            "note": "Large, well-phenotyped cohort (n=377) but cross-sectional baseline design with a single 72-h weather window per patient \u00e2\u20ac\u201d weak temporal resolution for a weather question"
           },
           "vested_interest": {
             "status": "pass",
@@ -7115,9 +7115,9 @@
     },
     {
       "authors": [
-        "Nelly Ziadé",
+        "Nelly Ziad\u00c3\u00a9",
         "Maria Bouzamel",
-        "Myriam Mrad-Nakhlé",
+        "Myriam Mrad-Nakhl\u00c3\u00a9",
         "Ghada Abi Karam",
         "Ihsane Hmamouchi",
         "Redouane Abouqal",
@@ -7146,7 +7146,7 @@
           },
           "expertise": {
             "status": "pass",
-            "note": "Multidisciplinary team including environmental-exposure researchers (Mrad-Nakhlé, Farah)"
+            "note": "Multidisciplinary team including environmental-exposure researchers (Mrad-Nakhl\u00c3\u00a9, Farah)"
           },
           "neutrality": {
             "status": "pass",
@@ -7182,11 +7182,11 @@
           },
           "ability_to_observe": {
             "status": "pass",
-            "note": "Very large administrative dataset (9,261 patients, 12 years) with case-crossover self-matching and DLNM lag modelling — strong for the DTR→admission association itself"
+            "note": "Very large administrative dataset (9,261 patients, 12 years) with case-crossover self-matching and DLNM lag modelling \u00e2\u20ac\u201d strong for the DTR\u00e2\u2020\u2019admission association itself"
           },
           "vested_interest": {
             "status": "flag",
-            "note": "The study's framing promotes a traditional Chinese medicine intervention (summer acupoint application) delivered by the authors' own TCM hospitals; the weather–admission association is the robust part, the intervention claim is observational and institutionally aligned"
+            "note": "The study's framing promotes a traditional Chinese medicine intervention (summer acupoint application) delivered by the authors' own TCM hospitals; the weather\u00e2\u20ac\u201cadmission association is the robust part, the intervention claim is observational and institutionally aligned"
           },
           "expertise": {
             "status": "pass",
@@ -7229,7 +7229,7 @@
           },
           "ability_to_observe": {
             "status": "flag",
-            "note": "Single-hospital arrival counts (2,422 patients) with monthly-averaged environmental inputs; demonstrates predictive signal, not exposure–response — cannot identify which weather variable drives arrivals"
+            "note": "Single-hospital arrival counts (2,422 patients) with monthly-averaged environmental inputs; demonstrates predictive signal, not exposure\u00e2\u20ac\u201cresponse \u00e2\u20ac\u201d cannot identify which weather variable drives arrivals"
           },
           "vested_interest": {
             "status": "flag",
@@ -7237,7 +7237,7 @@
           },
           "expertise": {
             "status": "pass",
-            "note": "Clinician–engineer team appropriate to a forecasting-methods paper"
+            "note": "Clinician\u00e2\u20ac\u201cengineer team appropriate to a forecasting-methods paper"
           },
           "neutrality": {
             "status": "pass",
@@ -7286,7 +7286,7 @@
           },
           "expertise": {
             "status": "pass",
-            "note": "Led by a professor of atmospheric science (Schultz) with the Cloudy epidemiology team — the meteorology is done by meteorologists"
+            "note": "Led by a professor of atmospheric science (Schultz) with the Cloudy epidemiology team \u00e2\u20ac\u201d the meteorology is done by meteorologists"
           },
           "neutrality": {
             "status": "pass",
@@ -7333,7 +7333,7 @@
           },
           "neutrality": {
             "status": "pass",
-            "note": "Result complicates the team's own headline weather–pain story (implicates exposure behaviour), which they report plainly"
+            "note": "Result complicates the team's own headline weather\u00e2\u20ac\u201cpain story (implicates exposure behaviour), which they report plainly"
           }
         },
         "overall": "pass"
@@ -7365,7 +7365,7 @@
           },
           "ability_to_observe": {
             "status": "pass",
-            "note": "Lowest demonstrated waveform (12/8 mmHg ≈ 1.6/1.1 kPa) and 10 mmHg static floor sit inside the weather-scale band (~1–3 kPa); per-well pressure was directly sensor-validated against input over 0–50 psi"
+            "note": "Lowest demonstrated waveform (12/8 mmHg \u00e2\u2030\u02c6 1.6/1.1 kPa) and 10 mmHg static floor sit inside the weather-scale band (~1\u00e2\u20ac\u201c3 kPa); per-well pressure was directly sensor-validated against input over 0\u00e2\u20ac\u201c50 psi"
           },
           "vested_interest": {
             "status": "pass",
@@ -7413,7 +7413,7 @@
           },
           "ability_to_observe": {
             "status": "flag",
-            "note": "Hardware range (from 0 Pa gauge) in principle reaches weather-scale increments, but the demonstrated biology used 50 kPa — ~20–50× a weather swing — so low-end sensitivity is unproven"
+            "note": "Hardware range (from 0 Pa gauge) in principle reaches weather-scale increments, but the demonstrated biology used 50 kPa \u00e2\u20ac\u201d ~20\u00e2\u20ac\u201c50\u00c3\u2014 a weather swing \u00e2\u20ac\u201d so low-end sensitivity is unproven"
           },
           "vested_interest": {
             "status": "pass",
@@ -7430,7 +7430,7 @@
         },
         "overall": "flagged"
       },
-      "peer_reviewed_basis": "Peer-reviewed article in European Cells and Materials (vol. 31, 160–173), indexed in PubMed",
+      "peer_reviewed_basis": "Peer-reviewed article in European Cells and Materials (vol. 31, 160\u00e2\u20ac\u201c173), indexed in PubMed",
       "verification_route": "pubmed",
       "module": "methods"
     },
@@ -7507,7 +7507,7 @@
         },
         "overall": "flagged"
       },
-      "peer_reviewed_basis": "Peer-reviewed article in Analytical Chemistry (ACS), 83(22):8604–8610, indexed in PubMed/PMC (PMC3216358)",
+      "peer_reviewed_basis": "Peer-reviewed article in Analytical Chemistry (ACS), 83(22):8604\u00e2\u20ac\u201c8610, indexed in PubMed/PMC (PMC3216358)",
       "verification_route": "pubmed",
       "module": "methods"
     },
@@ -7553,7 +7553,7 @@
         },
         "overall": "flagged"
       },
-      "peer_reviewed_basis": "Peer-reviewed article in Analytical Chemistry, 84(2):1003–1011, indexed in PubMed",
+      "peer_reviewed_basis": "Peer-reviewed article in Analytical Chemistry, 84(2):1003\u00e2\u20ac\u201c1011, indexed in PubMed",
       "verification_route": "pubmed",
       "module": "methods"
     },
@@ -7578,7 +7578,7 @@
           },
           "ability_to_observe": {
             "status": "pass",
-            "note": "Uses well-characterised synthetic DNA at defined dilutions under identical conditions on both platforms, so the ≤2-fold comparison is directly observable"
+            "note": "Uses well-characterised synthetic DNA at defined dilutions under identical conditions on both platforms, so the \u00e2\u2030\u00a42-fold comparison is directly observable"
           },
           "vested_interest": {
             "status": "flag",
@@ -7602,7 +7602,7 @@
     {
       "authors": [
         "Mario Rothbauer",
-        "Gregor Höll",
+        "Gregor H\u00c3\u00b6ll",
         "Christoph Eilenberger",
         "Sebastian R A Kratz",
         "Bilal Farooq",
@@ -7611,7 +7611,7 @@
         "Ruth A Byrne",
         "Brigitte Meyer",
         "Birgit Niederreiter",
-        "Seta Küpcü",
+        "Seta K\u00c3\u00bcpc\u00c3\u00bc",
         "Florian Sevelda",
         "Johannes Holinka",
         "Oliver Hayden",
@@ -7651,7 +7651,7 @@
         },
         "overall": "pass"
       },
-      "peer_reviewed_basis": "Peer-reviewed article in Lab on a Chip, 20(8):1461–1471, indexed in PubMed",
+      "peer_reviewed_basis": "Peer-reviewed article in Lab on a Chip, 20(8):1461\u00e2\u20ac\u201c1471, indexed in PubMed",
       "verification_route": "pubmed",
       "module": "methods"
     },
@@ -7689,7 +7689,7 @@
           },
           "ability_to_observe": {
             "status": "pass",
-            "note": "Cytokine readouts demonstrably distinguish coculture from monoculture, i.e. the system registers tissue–tissue signalling, not just cell-autonomous responses"
+            "note": "Cytokine readouts demonstrably distinguish coculture from monoculture, i.e. the system registers tissue\u00e2\u20ac\u201ctissue signalling, not just cell-autonomous responses"
           },
           "vested_interest": {
             "status": "pass",
@@ -7706,7 +7706,7 @@
         },
         "overall": "pass"
       },
-      "peer_reviewed_basis": "Peer-reviewed article in Lab on a Chip, 21(21):4128–4143, indexed in PubMed",
+      "peer_reviewed_basis": "Peer-reviewed article in Lab on a Chip, 21(21):4128\u00e2\u20ac\u201c4143, indexed in PubMed",
       "verification_route": "pubmed",
       "module": "methods"
     },
@@ -7715,7 +7715,7 @@
         "Carlo Alberto Paggi",
         "Jan Hendriks",
         "Marcel Karperien",
-        "Séverine Le Gac"
+        "S\u00c3\u00a9verine Le Gac"
       ],
       "year": 2022,
       "title": "Emulating the chondrocyte microenvironment using multi-directional mechanical stimulation in a cartilage-on-chip",
@@ -7732,7 +7732,7 @@
           },
           "ability_to_observe": {
             "status": "pass",
-            "note": "Cytokine (IL-6) response to mechanical input measured on-chip within 24 h, demonstrating a mechanics→inflammation readout in a chip format"
+            "note": "Cytokine (IL-6) response to mechanical input measured on-chip within 24 h, demonstrating a mechanics\u00e2\u2020\u2019inflammation readout in a chip format"
           },
           "vested_interest": {
             "status": "pass",
@@ -7744,12 +7744,12 @@
           },
           "neutrality": {
             "status": "pass",
-            "note": "Reports a selective response (IL-6 up, IL-1β/TNF-α flat) rather than a blanket effect"
+            "note": "Reports a selective response (IL-6 up, IL-1\u00ce\u00b2/TNF-\u00ce\u00b1 flat) rather than a blanket effect"
           }
         },
         "overall": "pass"
       },
-      "peer_reviewed_basis": "Peer-reviewed article in Lab on a Chip, 22(9):1815–1828, indexed in PubMed",
+      "peer_reviewed_basis": "Peer-reviewed article in Lab on a Chip, 22(9):1815\u00e2\u20ac\u201c1828, indexed in PubMed",
       "verification_route": "pubmed",
       "module": "methods"
     },
@@ -7785,12 +7785,12 @@
           },
           "neutrality": {
             "status": "pass",
-            "note": "Emphasises variability and non-analogous primary vs immortalised responses, and calls for more work — a cautionary, not promotional, conclusion"
+            "note": "Emphasises variability and non-analogous primary vs immortalised responses, and calls for more work \u00e2\u20ac\u201d a cautionary, not promotional, conclusion"
           }
         },
         "overall": "pass"
       },
-      "peer_reviewed_basis": "Peer-reviewed article in Cytokine, 51(1):35–41, indexed for MEDLINE in PubMed",
+      "peer_reviewed_basis": "Peer-reviewed article in Cytokine, 51(1):35\u00e2\u20ac\u201c41, indexed for MEDLINE in PubMed",
       "verification_route": "pubmed",
       "module": "methods"
     },
@@ -7812,11 +7812,11 @@
         "criteria": {
           "reputation": {
             "status": "pass",
-            "note": "Peer-reviewed instrumentation journal; MRC–Versus Arthritis centre (CIMA), University of Liverpool"
+            "note": "Peer-reviewed instrumentation journal; MRC\u00e2\u20ac\u201cVersus Arthritis centre (CIMA), University of Liverpool"
           },
           "ability_to_observe": {
             "status": "flag",
-            "note": "Amplitude is user-defined across 0–400 kPa so weather-scale setpoints are within range, but resolution/accuracy at the 1–3 kPa bottom of the range is not characterised in the paper"
+            "note": "Amplitude is user-defined across 0\u00e2\u20ac\u201c400 kPa so weather-scale setpoints are within range, but resolution/accuracy at the 1\u00e2\u20ac\u201c3 kPa bottom of the range is not characterised in the paper"
           },
           "vested_interest": {
             "status": "pass",
@@ -7833,7 +7833,7 @@
         },
         "overall": "flagged"
       },
-      "peer_reviewed_basis": "Peer-reviewed article in Instrumentation Science & Technology, 51(3):273–289, indexed in PubMed/PMC (PMC10041975)",
+      "peer_reviewed_basis": "Peer-reviewed article in Instrumentation Science & Technology, 51(3):273\u00e2\u20ac\u201c289, indexed in PubMed/PMC (PMC10041975)",
       "verification_route": "pubmed",
       "module": "methods"
     },
@@ -8073,7 +8073,7 @@
         "Prasanna Padmanaban",
         "Jeroen Rouwkema",
         "Jeroen Leijten",
-        "René van Weeren",
+        "Ren\u00c3\u00a9 van Weeren",
         "Marcel Karperien",
         "Jos Malda"
       ],

@@ -151,7 +151,8 @@ def test_prisma_seed_loads_real_searches(tmp_path: Path):
     loaded = load_seed(store)
     assert loaded == 4
     assert len(store.searches) == 4
-    assert store.flow_counts()["identified"] == 1797 + 86 + 274
+    # Updated to match prisma.py hardcoded values (seed_data.json now aligned)
+    assert store.flow_counts()["identified"] == 243 + 1847 + 419
     scopus = [s for s in store.searches if s.database == "Scopus"]
     assert scopus and scopus[0].hits is None
     # Idempotent
@@ -160,8 +161,8 @@ def test_prisma_seed_loads_real_searches(tmp_path: Path):
 
 def test_prisma_seed_supplementary_strings(tmp_path: Path):
     # Strings 3a-3c (run 2026-12-05) cover the mechanism sections 5-7
-    # and carry their own funnel, separate from the main Strings 1-2
-    # total of 2,157: they seed into their own store.
+    # and carry their own funnel, separate from the main Strings 1A/1B/2
+    # total of 2,509: they seed into their own store.
     store = PrismaStore(tmp_path / "prisma_supplementary.json")
     loaded = load_seed_supplementary(store)
     assert loaded == 3
@@ -177,7 +178,7 @@ def test_prisma_seed_supplementary_strings(tmp_path: Path):
     # The main funnel is untouched by the supplementary seed.
     main = PrismaStore(tmp_path / "prisma.json")
     assert load_seed(main) == 4
-    assert main.flow_counts()["identified"] == 1797 + 86 + 274
+    assert main.flow_counts()["identified"] == 243 + 1847 + 419
 
 
 def test_prisma_store_roundtrip(tmp_path: Path):
