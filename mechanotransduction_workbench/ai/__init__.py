@@ -89,6 +89,10 @@ from mechanotransduction_workbench.ai.presentation import (
 )
 from mechanotransduction_workbench.ai.pubmed_client import PubMedClient
 from mechanotransduction_workbench.ai.semantic_scholar_client import SemanticScholarClient
+from mechanotransduction_workbench.ai.openalex_client import OpenAlexClient
+from mechanotransduction_workbench.ai.europepmc_client import EuropePMCClient
+from mechanotransduction_workbench.ai.crossref_client import CrossrefClient
+from mechanotransduction_workbench.ai.file_importer import FileImporter, ImportedRecord, import_subscription_files
 from mechanotransduction_workbench.ai.structure import (
     DraftStructure,
     Section1DraftBuilder,
@@ -144,6 +148,12 @@ __all__ = [
     "Section1DraftBuilder",
     "SectionOutline",
     "SemanticScholarClient",
+    "OpenAlexClient",
+    "EuropePMCClient",
+    "CrossrefClient",
+    "FileImporter",
+    "ImportedRecord",
+    "import_subscription_files",
     "Slide",
     "SlideBuilder",
     "StorageStage",

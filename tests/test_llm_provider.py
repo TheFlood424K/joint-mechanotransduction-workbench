@@ -1,7 +1,7 @@
 """Offline tests for LLM provider resolution and client auth headers.
 
 Covers Settings.active_llm() for the local / mcc / ollama providers and
-LocalQwenClient's Authorization header behavior. All HTTP is mocked via
+MCCClient's Authorization header behavior. All HTTP is mocked via
 httpx.MockTransport; no network access is required.
 """
 
@@ -10,7 +10,7 @@ from pathlib import Path
 import httpx
 import pytest
 
-from mechanotransduction_workbench.ai.extraction import ExtractionPrompt, LocalQwenClient
+from mechanotransduction_workbench.ai.extraction import ExtractionPrompt, MCCClient
 from mechanotransduction_workbench.core import config as config_module
 from mechanotransduction_workbench.core.config import (
     MCCDetection,
@@ -88,7 +88,7 @@ def test_active_llm_unknown_provider():
         s.active_llm()
 
 
-# ─── LocalQwenClient header behavior ──────────────────────────────────────────
+# ─── MCCClient header behavior ──────────────────────────────────────────
 
 
 def _completion_handler(captured):
@@ -118,7 +118,7 @@ def _stream_handler(captured):
     return handler
 
 
-def _swap_transport(client: LocalQwenClient, handler) -> LocalQwenClient:
+def _swap_transport(client: MCCClient, handler) -> MCCClient:
     client.client = httpx.AsyncClient(
         transport=httpx.MockTransport(handler),
         timeout=10.0,
@@ -129,7 +129,7 @@ def _swap_transport(client: LocalQwenClient, handler) -> LocalQwenClient:
 async def test_client_sends_authorization_header_on_complete():
     captured = {}
     client = _swap_transport(
-        LocalQwenClient(base_url="http://mcc.test/v1", model="m", api_key=TOKEN),
+        MCCClient(base_url="http://mcc.test/v1", model="m", api_key=TOKEN),
         _completion_handler(captured),
     )
     try:
@@ -143,7 +143,7 @@ async def test_client_sends_authorization_header_on_complete():
 async def test_client_sends_authorization_header_on_stream():
     captured = {}
     client = _swap_transport(
-        LocalQwenClient(base_url="http://mcc.test/v1", model="m", api_key=TOKEN),
+        MCCClient(base_url="http://mcc.test/v1", model="m", api_key=TOKEN),
         _stream_handler(captured),
     )
     try:
@@ -167,7 +167,7 @@ async def test_client_omits_authorization_header_without_key(monkeypatch):
 
     captured = {}
     client = _swap_transport(
-        LocalQwenClient(),
+        MCCClient(),
         _completion_handler(captured),
     )
     try:
@@ -185,7 +185,7 @@ async def test_client_resolves_mcc_defaults_from_settings(monkeypatch):
     monkeypatch.setattr(settings, "mcc_api_key", TOKEN)
     monkeypatch.setattr(settings, "mcc_model", "mcc-model")
 
-    client = LocalQwenClient()
+    client = MCCClient()
     try:
         assert client.base_url == "http://127.0.0.1:8082/v1"
         assert client.model == "mcc-model"
