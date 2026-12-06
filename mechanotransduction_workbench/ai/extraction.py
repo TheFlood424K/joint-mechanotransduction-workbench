@@ -1,4 +1,4 @@
-"""AI-powered extraction of causal chains from biomedical literature using local Qwen."""
+"""AI-powered extraction of causal chains from biomedical literature using MCC."""
 
 from __future__ import annotations
 
@@ -169,14 +169,13 @@ RULES:
         return cls(system=system, user=user)
 
 
-class LocalQwenClient:
-    """Client for an OpenAI-compatible chat completions endpoint.
+class MCCClient:
+    """Client for the MCC (MyClaudeCode) OpenAI-compatible chat completions endpoint.
 
-    Works with any server speaking the OpenAI chat completions API: the
-    local Qwen endpoint (default), the MyClaudeCode (MCC) proxy, Ollama,
-    or another compatible provider. Which one is used is decided by
-    ``settings.active_llm()`` (see ``LLM_PROVIDER`` in the environment);
-    explicit constructor arguments override the resolved values.
+    Uses the MCC proxy at ``127.0.0.1:8082/v1`` with auto-loaded API key
+    from MCC's config. Configuration is decided by ``settings.active_llm()``
+    (see ``LLM_PROVIDER`` in the environment); explicit constructor
+    arguments override the resolved values.
     """
 
     def __init__(
@@ -211,7 +210,7 @@ class LocalQwenClient:
         max_tokens: int | None = None,
         json_mode: bool = True
     ) -> str:
-        """Generate completion from local Qwen."""
+        """Generate completion from MCC."""
         messages = [
             {"role": "system", "content": prompt.system},
             {"role": "user", "content": prompt.user}
@@ -240,13 +239,13 @@ class LocalQwenClient:
             return content
 
         except httpx.TimeoutException:
-            logger.error(f"Qwen request timed out after {self.timeout}s")
+            logger.error(f"MCC request timed out after {self.timeout}s")
             raise
         except httpx.HTTPStatusError as e:
-            logger.error(f"Qwen HTTP error: {e.response.status_code} - {e.response.text}")
+            logger.error(f"MCC HTTP error: {e.response.status_code} - {e.response.text}")
             raise
         except Exception as e:
-            logger.error(f"Qwen request failed: {e}")
+            logger.error(f"MCC request failed: {e}")
             raise
 
     async def stream_complete(
@@ -255,7 +254,7 @@ class LocalQwenClient:
         temperature: float = 0.1,
         max_tokens: int = 4096
     ) -> AsyncGenerator[str, None]:
-        """Stream completion from local Qwen."""
+        """Stream completion from MCC."""
         messages = [
             {"role": "system", "content": prompt.system},
             {"role": "user", "content": prompt.user}
@@ -290,7 +289,7 @@ class LocalQwenClient:
                         except json.JSONDecodeError:
                             continue
         except Exception as e:
-            logger.error(f"Qwen streaming failed: {e}")
+            logger.error(f"MCC streaming failed: {e}")
             raise
 
     async def close(self):
@@ -381,14 +380,19 @@ def _parse_chain_data(data: dict[str, Any]) -> CausalChain:
     # Parse intracellular signals
     signals = []
     for s_data in data.get("intracellular_signals", []):
+        mag = s_data.get("magnitude")
+        ts = s_data.get("time_to_peak_seconds")
+        dur = s_data.get("duration_seconds")
+        inv = s_data.get("inhibitor_used")
+        note = s_data.get("notes")
         signals.append(IntracellularSignal(
             signal_type=s_data.get("signal_type", "OTHER"),
-            magnitude=s_data.get("magnitude"),
+            magnitude=float(mag) if mag is not None else 0.0,
             unit=s_data.get("unit"),
-            time_to_peak_seconds=s_data.get("time_to_peak_seconds"),
-            duration_seconds=s_data.get("duration_seconds"),
-            inhibitor_used=s_data.get("inhibitor_used"),
-            notes=s_data.get("notes"),
+            time_to_peak_seconds=float(ts) if ts is not None else 0.0,
+            duration_seconds=float(dur) if dur is not None else 0.0,
+            inhibitor_used=inv,
+            notes=note,
         ))
 
     # Parse transcription factors
@@ -436,11 +440,11 @@ def _parse_chain_data(data: dict[str, Any]) -> CausalChain:
 
 async def extract_causal_chains(
     paper: PaperMetadata,
-    client: LocalQwenClient | None = None
+    client: MCCClient | None = None
 ) -> ExtractionResult:
-    """Extract causal chains from a paper using local Qwen."""
+    """Extract causal chains from a paper using MCC."""
     if client is None:
-        async with LocalQwenClient() as client:
+        async with MCCClient() as client:
             return await extract_causal_chains(paper, client)
 
     logger.info(f"Extracting causal chains from: {paper.title[:80]}")
@@ -471,7 +475,7 @@ async def extract_batch(
     chain counts, not just paper counts.
     """
     semaphore = asyncio.Semaphore(max_concurrent)
-    client = LocalQwenClient()
+    client = MCCClient()
     completed = 0
     chains_so_far = 0
 
@@ -633,11 +637,11 @@ def parse_expression_response(response: str, channel: ChannelType) -> list[Expre
 async def extract_channel_expression(
     paper: PaperMetadata,
     channel: ChannelType,
-    client: LocalQwenClient | None = None
+    client: MCCClient | None = None
 ) -> list[ExpressionDataPoint]:
     """Extract expression data for a specific channel from a paper."""
     if client is None:
-        async with LocalQwenClient() as client:
+        async with MCCClient() as client:
             return await extract_channel_expression(paper, channel, client)
 
     logger.info(f"Extracting {channel.value} expression from: {paper.title[:80]}")
@@ -657,7 +661,7 @@ async def extract_all_channel_profiles(paper: PaperMetadata) -> dict[str, Channe
     This is the primary entry point for Phase 2 automated expression profiling.
     """
     profiles: dict[str, ChannelExpressionProfile] = {}
-    async with LocalQwenClient() as client:
+    async with MCCClient() as client:
         for channel in EXPRESSION_PROFILE_CHANNELS:
             data_points = await extract_channel_expression(paper, channel, client)
             profile = ChannelExpressionProfile(
@@ -683,7 +687,7 @@ async def extract_channel_profiles_batch(
     """
     channels = channels or EXPRESSION_PROFILE_CHANNELS
     semaphore = asyncio.Semaphore(max_concurrent)
-    client = LocalQwenClient()
+    client = MCCClient()
 
     # Aggregate results per channel
     all_profiles: dict[str, list[ExpressionDataPoint]] = {ch.value: [] for ch in channels}

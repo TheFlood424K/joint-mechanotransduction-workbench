@@ -807,6 +807,44 @@ def honors_prisma_seed_supplementary(
     )
 
 
+@honors_app.command("prisma-dedup")
+def honors_prisma_dedup(
+    main_only: bool = typer.Option(True, "--main-only/--all-searches", help="Use main 3 strings only or all searches"),
+    output: Path | None = typer.Option(None, "--output", "-o", help="Output deduped papers JSON file"),
+):
+    """Run PubMed searches from seed data, deduplicate by PMID/DOI, and print PRISMA counts."""
+    from mechanotransduction_workbench.honors.prisma import run_prisma_dedup
+
+    async def _run():
+        with Progress(
+            TextColumn("[progress.description]{task.description}"),
+            console=console,
+        ) as progress:
+            task = progress.add_task("Running PRISMA deduplication...", total=None)
+            result = await run_prisma_dedup(main_only=main_only)
+            progress.update(task, completed=True)
+            return result
+
+    result = asyncio.run(_run())
+
+    table = Table(title="PRISMA Deduplication Results")
+    table.add_column("Metric", style="cyan")
+    table.add_column("Count", style="white")
+    table.add_row("Identified (total hits)", str(result["identified_total"]))
+    table.add_row("Duplicates removed", str(result["duplicates_removed"]))
+    table.add_row("Records to screen", str(result["records_to_screen"]))
+    console.print(table)
+
+    console.print("\n[bold]Per-search counts:[/bold]")
+    for label, count in result["per_search_counts"].items():
+        console.print(f"  {label}: {count}")
+
+    if output:
+        import json
+        output.write_text(json.dumps(result["papers"], indent=2))
+        console.print(f"\n[green]Deduped papers saved to {output}[/green]")
+
+
 @honors_app.command("prisma-flow")
 def honors_prisma_flow(
     store_path: Path = typer.Option(Path("data/honors/prisma.json"), "--store", help="PRISMA store path"),
@@ -837,6 +875,38 @@ def honors_prisma_flow(
             console.print(f"  - {reason}: {n}")
 
     console.print("\n" + store.render_flow_text())
+
+
+@honors_app.command("prisma-flowdiagram")
+def honors_prisma_flowdiagram(
+    output: Path = typer.Option(Path("data/honors/prisma_flowdiagram.json"), "--output", "-o", help="Output JSON file for https://estech.shinyapps.io/prisma_flowdiagram/"),
+    duplicates_removed: int = typer.Option(None, "--duplicates-removed", help="Duplicates removed (from dedup run)"),
+    screening_total: int = typer.Option(None, "--screening-total", help="Records screened (title/abstract)"),
+    screening_excluded: int = typer.Option(None, "--screening-excluded", help="Records excluded at screening"),
+    eligibility_total: int = typer.Option(None, "--eligibility-total", help="Reports sought for full text"),
+    eligibility_excluded: int = typer.Option(None, "--eligibility-excluded", help="Reports excluded at full text"),
+    included_studies: int = typer.Option(None, "--included-studies", help="Final studies included"),
+    cap_exclusions: int = typer.Option(0, "--cap-exclusions", help="Cold atmospheric plasma exclusions"),
+):
+    """Export PRISMA 2020 flow-diagram JSON for https://estech.shinyapps.io/prisma_flowdiagram/
+
+    Pre-filled identification counts from locked seed strings (3,570 total).
+    Leave screening/eligibility/inclusion counts blank (None) if not yet run.
+    """
+    from mechanotransduction_workbench.honors.prisma import export_flowdiagram_json
+
+    export_flowdiagram_json(
+        output=output,
+        duplicates_removed=duplicates_removed,
+        screening_total=screening_total,
+        screening_excluded=screening_excluded,
+        eligibility_total=eligibility_total,
+        eligibility_excluded=eligibility_excluded,
+        included_studies=included_studies,
+        cap_exclusions=cap_exclusions,
+    )
+    console.print(f"[green]Exported PRISMA flow-diagram JSON to {output}[/green]")
+    console.print("[dim]Upload to https://estech.shinyapps.io/prisma_flowdiagram/[/dim]")
 
 
 @honors_app.command("geo-cytokines")

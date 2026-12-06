@@ -9,7 +9,7 @@ from typing import Any, Literal
 
 from loguru import logger
 
-from mechanotransduction_workbench.ai.extraction import ExtractionPrompt, LocalQwenClient
+from mechanotransduction_workbench.ai.extraction import ExtractionPrompt, MCCClient
 from mechanotransduction_workbench.core.models import (
     ChannelType,
     Cytokine,
@@ -60,8 +60,8 @@ class LiteratureReviewSection:
 class SynthesisAgent:
     """AI agent for synthesizing literature and generating review content."""
 
-    def __init__(self, client: LocalQwenClient | None = None):
-        self.client = client or LocalQwenClient()
+    def __init__(self, client: MCCClient | None = None):
+        self.client = client or MCCClient()
 
     async def generate_comparison_table(
         self,

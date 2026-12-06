@@ -381,16 +381,16 @@ class Settings(BaseSettings):
     anthropic_api_key: str | None = None
     openai_api_key: str | None = None
 
-    # Active LLM provider: "local" (default), "mcc", "ollama", or "auto"
+    # Active LLM provider: "mcc" (default, MyClaudeCode proxy), "ollama", or "auto"
     # ("auto" uses a detected local MCC instance when one is available and
     # falls back to the local endpoint otherwise)
-    llm_provider: str = "local"
+    llm_provider: str = "mcc"
 
-    # Local LLM (Ollama)
+    # Local LLM (Ollama) - optional
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = "llama3.1:8b"
 
-    # Local LLM Endpoint (OpenAI-compatible, e.g. Qwen on NPU)
+    # Local LLM Endpoint (OpenAI-compatible, e.g. Qwen on NPU) - deprecated, use MCC
     llm_base_url: str = "http://127.0.0.1:50191/v1"
     llm_model: str = "qwen2.5-1.5b-instruct-qnn-npu"
     llm_temperature: float = 0.1
