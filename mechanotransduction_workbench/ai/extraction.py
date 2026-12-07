@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import inspect
 import json
 from collections.abc import AsyncGenerator
 from dataclasses import dataclass, field
@@ -489,7 +490,9 @@ async def extract_batch(
         finally:
             completed += 1
             if on_progress is not None:
-                await on_progress(completed, len(papers), chains_so_far)
+                maybe = on_progress(completed, len(papers), chains_so_far)
+                if inspect.isawaitable(maybe):
+                    await maybe
 
     try:
         tasks = [extract_one(p) for p in papers]
